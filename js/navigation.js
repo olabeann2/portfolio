@@ -1,0 +1,219 @@
+import { $, $$, flash } from "./dom.js";
+import { names, shortName, preview } from "./projects.js";
+import { createViewer } from "./viewer.js";
+export function initNavigation() {
+  const { dlg, view, closeView } = createViewer(remember);
+  const pages = $$("main[data-page]"),
+    home = $("#home"),
+    header = $("header");
+  const byID = (id) => document.getElementById(id);
+  const sectionNav = $$(".local-links nav a"),
+    frontNav = $$(".global-links nav a");
+  let current = home,
+    filter = 0,
+    origin = null,
+    observedHash = "",
+    scrollFrame;
+  let currentSections = [];
+  function setFilter(i) {
+    const buttons = $$("[data-filter]");
+    filter = i;
+    buttons.forEach((el, k) => el.setAttribute("aria-pressed", String(i === k)));
+    let n = 0;
+    for (const row of $$("[data-kind]")) {
+      row.hidden = i !== 0 && Number(row.dataset.kind) !== i;
+      if (!row.hidden) n++;
+    }
+    $(".material-count").textContent = buttons[i].textContent + " " + n + "건";
+  }
+  $$("[data-filter]").forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        setFilter(+btn.dataset.filter);
+        remember(btn);
+        highlight();
+      }),
+  );
+  function highlight() {
+    header.classList.toggle("scrolled", scrollY > 4);
+    let active = null;
+    const offset = header.offsetHeight + Math.min(155, innerHeight * 0.24);
+    for (const [el, anchor] of currentSections)
+      if (el.getBoundingClientRect().top <= offset) active = anchor;
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3 && scrollY > 0)
+      active = currentSections.at(-1)?.[1];
+    for (const link of [...frontNav, ...sectionNav]) {
+      if (link === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  function refreshNav(page) {
+    const detail = page !== home,
+      extra = page.id === "more";
+    $(".global-links").hidden = detail;
+    $(".local-links").hidden = !detail;
+    header.classList.toggle("detail-nav", detail && !extra);
+    $(".local-links nav").hidden = extra;
+    const loc = $(".local-links [data-return]");
+    const where = extra ? "others" : origin?.area || "work";
+    loc.href = "#" + where;
+    loc.querySelector("span").textContent = where === "methods" ? "자료 목록" : "목록";
+    loc.setAttribute(
+      "aria-label",
+      where === "methods"
+        ? "기획 자료 목록으로 돌아가기"
+        : extra
+          ? "더 많은 프로젝트 목록으로 돌아가기"
+          : "프로젝트 목록으로 돌아가기",
+    );
+    if (detail) {
+      $(".here").textContent = shortName(page.id);
+      $(".here").href = "#" + page.id;
+    }
+    if (!detail) {
+      currentSections = [
+        [$("#work"), frontNav[0]],
+        [$("#others"), frontNav[0]],
+        [$("#methods"), frontNav[1]],
+        [$("#about"), frontNav[2]],
+      ];
+    } else if (!extra) {
+      for (const a of sectionNav) a.href = "#" + page.id + a.dataset.section;
+      sectionNav[1].textContent = page.id === "egrit" ? "영상" : "시연";
+      currentSections = [
+        [page, sectionNav[0]],
+        [byID(page.id + "-demo"), sectionNav[1]],
+        [byID(page.id + "-process"), sectionNav[2]],
+        [byID(page.id + "-evidence"), sectionNav[3]],
+      ];
+      if (matchMedia("(min-width:851px)").matches) {
+        currentSections.splice(1, 1);
+      }
+      const together = matchMedia("(min-width:851px)").matches;
+      sectionNav[1].hidden = together;
+      sectionNav[0].textContent = together ? (page.id === "egrit" ? "개요·영상" : "개요·시연") : "개요";
+      if (matchMedia("(max-width:340px)").matches && where === "methods") {
+        loc.querySelector("span").textContent = "목록";
+      }
+    } else currentSections = [];
+  }
+  const focusables = $$("a,button:not([data-set]),input,video");
+  // Preserve the active filter, scroll offset and keyboard focus for Back and Forward.
+  function remember(trigger) {
+    const state = history.state || {};
+    const mark = trigger ? focusables.indexOf(trigger) : state.mark;
+    history.replaceState(
+      { ...state, mark, filter, y: Math.round(scrollY), width: innerWidth, origin },
+      "",
+    );
+  }
+  function jump(target, options = {}) {
+    const { restore = false, moveFocus = true } = options;
+    const state = history.state || {};
+    const page = target.closest("main[data-page]") || home;
+    if (dlg.open) closeView();
+    observedHash = location.hash;
+    origin = state.origin || null;
+    setFilter(state.filter || 0);
+    for (const item of pages) {
+      item.hidden = item !== page;
+      if (item.hidden) for (const v of item.querySelectorAll("video")) v.pause();
+    }
+    current = page;
+    document.title = names[page.id];
+    $("[data-top]").href = "#" + page.id;
+    $("[data-skip]").href = "#" + page.id;
+    if (page !== home && page.id !== "more") preview(page.id);
+    refreshNav(page);
+    const previous = restore && focusables[state.mark];
+    const valid = previous && previous.getClientRects().length;
+    const point = valid ? previous : target.closest("main") ? target : page;
+    if (moveFocus) {
+      if (!point.matches("button,a,input,video,[tabindex]")) point.tabIndex = -1;
+      point.focus({ preventScroll: true });
+    }
+    if (restore && Number.isFinite(state.y) && Math.abs((state.width || innerWidth) - innerWidth) < 40)
+      window.scrollTo(0, state.y);
+    else if (valid) point.scrollIntoView({ block: "center" });
+    else if (point === page) window.scrollTo(0, 0);
+    else point.scrollIntoView({ block: "start" });
+    if (state.image && $$(".enlarge")[state.image - 1]) view($$(".enlarge")[state.image - 1]);
+    highlight();
+  }
+  function navigate(a) {
+    const id = a.getAttribute("href").slice(1),
+      target = byID(id);
+    if (!target) return;
+    const to = target.closest("main") || home,
+      from = current;
+    const returnTo =
+      origin &&
+      id === origin.area &&
+      (a.hasAttribute("data-return") || a.classList.contains("listlink"));
+    remember(a);
+    let nextOrigin = origin;
+    if (to === home) nextOrigin = null;
+    else if (from === home) {
+      const area = a.closest("#methods,#others,#work")?.id || "work";
+      nextOrigin = {
+        area,
+        y: Math.round(scrollY),
+        mark: focusables.indexOf(a),
+        width: innerWidth,
+        filter,
+      };
+    } else if (to !== from) nextOrigin = null;
+    const next = returnTo ? { ...origin, origin: null } : { filter, origin: nextOrigin };
+    const url = "#" + id;
+    if (location.hash === url) history.replaceState(next, "", url);
+    else history.pushState(next, "", url);
+    jump(target, { restore: !!returnTo });
+  }
+  function currentTarget() {
+    return byID(location.hash.slice(1)) || home;
+  }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("popstate", () => {
+    if (dlg.open && !history.state?.image && location.hash === observedHash) {
+      closeView();
+      highlight();
+      return;
+    }
+    jump(currentTarget(), { restore: true });
+  });
+  window.addEventListener("hashchange", () => {
+    if (observedHash !== location.hash) jump(currentTarget());
+  });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        highlight();
+      });
+    },
+    { passive: true },
+  );
+  window.addEventListener("resize", () => {
+    refreshNav(current);
+    highlight();
+  });
+  window.addEventListener("scrollend", () => {
+    if (!dlg.open && location.hash === observedHash) remember();
+  });
+  window.addEventListener("pagehide", () => {
+    if (!dlg.open) remember();
+  });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return;
+    e.preventDefault();
+    navigate(a);
+  });
+  jump(currentTarget(), { moveFocus: false, restore: true });
+  $$("a[download]").forEach((link) =>
+    link.addEventListener("click", () => flash("PDF 다운로드를 요청했어요. 26쪽 · 7.4 MB")),
+  );
+}

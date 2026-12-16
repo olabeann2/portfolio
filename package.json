@@ -1,0 +1,8 @@
+{
+  "name": "dabin-lim-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/check.mjs"
+  }
+}
