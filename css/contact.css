@@ -283,69 +283,167 @@
   font-weight: 650;
   color: var(--quiet);
 }
+/* Keep a direct link alongside the form, including for keyboard navigation. */
 .chat-area {
-  max-width: 23rem;
-  margin-top: 26px;
-  padding-top: 22px;
-  border-top: 1px solid var(--hair);
-}
-.chat-area h3 {
-  font-size: 1.1rem;
-  letter-spacing: -0.045em;
-  line-height: 1.45;
-}
-.chat-area p {
-  margin: 6px 0 15px;
-  font-size: 0.935rem;
-  line-height: 1.6;
-  text-wrap: pretty;
+  margin-top: 14px;
 }
 .chat-area a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 9px;
-  min-height: 48px;
-  max-width: 18rem;
-  padding: 12px 16px;
-  border-radius: 10px;
-  margin-top: 8px;
-  font-size: 0.965rem;
+  gap: 7px;
+  margin-right: 12px;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: 0.98rem;
   font-weight: 700;
 }
-.chat-area a > span[aria-hidden] {
-  margin-left: auto;
-  font-size: 1.1rem;
-  line-height: 1;
+.chat-area a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-#kakao-link {
+
+/* The launcher takes no space in the document, even when its panel opens. */
+#coffee-chat {
+  --chat-edge: clamp(16px, 2.4vw, 36px);
+  position: fixed;
+  right: calc(var(--chat-edge) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--chat-edge) + env(safe-area-inset-bottom, 0px));
+  z-index: 24;
+}
+#coffee-toggle,
+#coffee-kakao,
+#coffee-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  font-weight: 700;
+}
+#coffee-toggle {
+  padding: 0 19px 0 16px;
+  min-height: 50px;
+  border-radius: 28px;
+  color: white;
+  background: var(--blue);
+  font-size: 0.98rem;
+  box-shadow: 0 4px 16px #10284b29, 0 1px 4px #10284b1c;
+}
+#coffee-toggle:hover,
+#coffee-toggle[aria-expanded="true"] {
+  opacity: 1;
+  background: #1044af;
+}
+#coffee-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: min(330px, 100vw - 2 * var(--chat-edge) - env(safe-area-inset-right, 0px) - env(safe-area-inset-left, 0px) - 16px);
+  max-height: calc(100vh - 114px);
+  max-height: calc(100dvh - 114px - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 22px;
+  border: 1px solid var(--hair);
+  background: white;
+  box-shadow: 0 12px 44px #10284b24, 0 2px 10px #10284b0d;
+  padding: 18px;
+}
+.coffee-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.coffee-head img {
+  border-radius: 50%;
+}
+.coffee-head strong,
+.coffee-head span {
+  display: block;
+}
+.coffee-head strong {
+  font-size: 1.06rem;
+}
+.coffee-head span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+#coffee-close {
+  width: 44px;
+  margin: 0 -7px 0 auto;
+  color: var(--quiet);
+  border-radius: 50%;
+}
+#coffee-close:hover {
+  background: #f1f5fa;
+}
+.coffee-bubble {
+  background: #f0f5ff;
+  padding: 15px;
+  border-radius: 4px 16px 16px;
+  margin: 16px 0;
+}
+#coffee-title {
+  font-size: 1.02rem;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+}
+#coffee-message {
+  font-size: 0.915rem;
+  line-height: 1.65;
+  color: #405674;
+  margin-top: 6px;
+  text-wrap: pretty;
+}
+#coffee-kakao {
   background: #fee500;
   color: #231a16;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 10px;
+  width: 100%;
+  font-size: 0.96rem;
 }
-#kakao-link:hover {
+#coffee-kakao:hover {
   background: #f7df00;
   opacity: 1;
 }
+@media (max-width: 550px) {
+  #coffee-chat {
+    --chat-edge: 12px;
+  }
+  #coffee-toggle {
+    min-height: 46px;
+    padding-inline: 13px 15px;
+    font-size: 0.9rem;
+    gap: 6px;
+  }
+  #coffee-toggle svg {
+    width: 20px;
+  }
+  #coffee-panel {
+    padding: 15px;
+  }
+}
 @media screen and (prefers-reduced-motion: no-preference) {
-  .chat-area a {
+  #coffee-toggle,
+  #coffee-kakao {
     transition: background-color 140ms ease-out;
   }
-}
-@media (max-width: 850px) {
-  .chat-area {
-    max-width: none;
-    margin-top: 20px;
-    padding-block: 18px 22px;
-    border-bottom: 1px solid var(--hair);
+  #coffee-panel:not([hidden]) {
+    animation: coffee-open 150ms ease-out;
+  }
+  @keyframes coffee-open {
+    from {
+      opacity: 0.64;
+      transform: translateY(4px);
+    }
   }
 }
-@media (max-width: 550px) {
-  .chat-area a {
-    max-width: none;
+@media print {
+  #coffee-chat {
+    display: none;
   }
-}
-#channel-link {
-  background: #ede9ff;
-  color: #5236bc;
 }
 
 @media (max-width: 1000px) {
