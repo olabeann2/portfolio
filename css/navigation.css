@@ -321,3 +321,85 @@ footer a,
     padding-top: 27px;
   }
 }
+
+/* The first three cases have a second, direct route on touch layouts. */
+.covercopy .cover-pdf,
+.demo-shortcut {
+  display: none;
+}
+.featured .choice .domain {
+  color: #315bb5;
+  font-weight: 650;
+}
+.featured .choice .mini {
+  --icon-ink: #234dba;
+  --icon-surface: #ebf2ff;
+}
+.featured:last-of-type {
+  border-bottom: 1px solid #b3c5de;
+}
+@media (max-width: 990px) {
+  .mast .wide-label {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .featured .choice {
+    border: 0;
+  }
+  .featured .choice > svg {
+    display: none;
+  }
+  .demo-shortcut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    gap: 5px;
+    border-radius: 12px;
+    background: #edf3ff;
+    color: #174ab7;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+  .demo-shortcut:active {
+    background: #dbe7ff;
+  }
+}
+@media (max-width: 700px) {
+  .covercopy .cover-pdf {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 6px;
+    background: transparent;
+    color: var(--quiet);
+    padding: 0;
+    margin-top: 4px;
+    font-size: 0.86rem;
+    font-weight: 650;
+  }
+  .cover-pdf span {
+    font-size: 0.81rem;
+    font-weight: 500;
+  }
+}
+@media (max-width: 375px) {
+  .demo-shortcut {
+    padding-inline: 9px;
+    gap: 3px;
+    font-size: 0.8rem;
+  }
+  .featured .choice {
+    gap: 8px;
+  }
+}
+.featured small span { white-space: nowrap; }

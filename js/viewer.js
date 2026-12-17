@@ -48,7 +48,7 @@ export function createViewer(remember) {
     const im = new Image();
     im.alt = source.alt;
     im.draggable = false;
-    $("#viewer-project").textContent = shortName(item.closest("main").id) + " · 기획 자료";
+    $("#viewer-project").textContent = shortName(item.closest("main").id) + " · 산출물";
     $("#viewer-title").textContent = label;
     $("#viewer-page").textContent = n + 1 + " / " + gallery.length;
     $(".pager").hidden = gallery.length < 2;

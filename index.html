@@ -62,7 +62,7 @@
           </a>
           <nav aria-label="주요 메뉴">
             <a href="#work">프로젝트</a>
-            <a href="#methods" class="navprocess">기획 자료</a>
+            <a href="#methods" class="navprocess">기획 자료<span class="wide-label">&nbsp;모아보기</span></a>
             <a href="#about">경력</a>
           </nav>
         </div>
@@ -80,7 +80,7 @@
             <a data-section="" href="#home">개요</a>
             <a data-section="-demo" href="#home">시연</a>
             <a data-section="-process" href="#home">기획 과정</a>
-            <a data-section="-evidence" href="#home">기획 자료</a>
+            <a data-section="-evidence" href="#home"><span class="wide-label">프로젝트&nbsp;</span>산출물</a>
           </nav>
         </div>
         <a
@@ -141,12 +141,18 @@
                 </svg>
               </a>
               <a href="#methods">
-                기획 자료 보기
+                기획 자료 모아보기
                 <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
                   <use href="assets/icons/ui.svg#forward" />
                 </svg>
               </a>
             </div>
+            <a class="cover-pdf" href="assets/docs/dabin-lim-portfolio.pdf" download="dabin-lim-portfolio.pdf">
+              <svg class="ui-icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="assets/icons/ui.svg#download" />
+              </svg>
+              PDF 저장 <span>26쪽 · 7.4 MB</span>
+            </a>
           </div>
           <div class="coverpic" aria-hidden="true">
             <img src="assets/images/home/services.jpg" width="2700" height="1688" alt="" fetchpriority="high" />
@@ -159,77 +165,101 @@
             대표 프로젝트
             <span>.</span>
           </h2>
-          <p>프로젝트별 시연과 기획 자료를 살펴보세요.</p>
+          <p>프로젝트 시연 7개 · 실제 앱 영상 1개</p>
           <div class="choices">
-            <a href="#pony" data-choice="pony" class="choice pony selected">
-              <span class="mini" aria-hidden="true">
-                <svg
-                  class="project-illustration"
-                  width="40"
-                  height="40"
-                  viewBox="0 0 40 40"
-                  aria-hidden="true"
-                  focusable="false"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <use href="assets/icons/projects.svg#pony" />
+            <div class="featured">
+              <a href="#pony" data-choice="pony" class="choice pony selected">
+                <span class="mini" aria-hidden="true">
+                  <svg
+                    class="project-illustration"
+                    width="40"
+                    height="40"
+                    viewBox="0 0 40 40"
+                    aria-hidden="true"
+                    focusable="false"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <use href="assets/icons/projects.svg#pony" />
+                  </svg>
+                </span>
+                <div>
+                  <b>렛츠런플레이</b>
+                  <span class="domain">예약 사업 수주</span>
+                  <small>예약률 약 99% · 후속 수주</small>
+                </div>
+                <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="assets/icons/ui.svg#next" />
                 </svg>
-              </span>
-              <div>
-                <b>렛츠런플레이</b>
-                <span class="domain">체험 예약</span>
-                <small>예약률 약 99% · 후속 수주</small>
-              </div>
-              <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="assets/icons/ui.svg#next" />
-              </svg>
-            </a>
-            <a href="#jamfit" data-choice="jamfit" class="choice jamfit">
-              <span class="mini" aria-hidden="true">
-                <svg
-                  class="project-illustration"
-                  width="40"
-                  height="40"
-                  viewBox="0 0 40 40"
-                  aria-hidden="true"
-                  focusable="false"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <use href="assets/icons/projects.svg#jamfit" />
+              </a>
+              <a class="demo-shortcut" href="#pony-demo" aria-label="렛츠런플레이 직접 체험하기">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2 2a1 1 0 0 1 1.5-.87l7 4a1 1 0 0 1 0 1.74l-7 4A1 1 0 0 1 2 10Z" fill="currentColor" />
                 </svg>
-              </span>
-              <div>
-                <b>잼핏</b>
-                <span class="domain">방탈출 동행</span>
-                <small>메인 진입 직후 이탈률 2.28%p 감소</small>
-              </div>
-              <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="assets/icons/ui.svg#next" />
-              </svg>
-            </a>
-            <a href="#plants" data-choice="plants" class="choice plants">
-              <span class="mini" aria-hidden="true">
-                <svg
-                  class="project-illustration"
-                  width="40"
-                  height="40"
-                  viewBox="0 0 40 40"
-                  aria-hidden="true"
-                  focusable="false"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <use href="assets/icons/projects.svg#plants" />
+                체험
+              </a>
+            </div>
+            <div class="featured">
+              <a href="#jamfit" data-choice="jamfit" class="choice jamfit">
+                <span class="mini" aria-hidden="true">
+                  <svg
+                    class="project-illustration"
+                    width="40"
+                    height="40"
+                    viewBox="0 0 40 40"
+                    aria-hidden="true"
+                    focusable="false"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <use href="assets/icons/projects.svg#jamfit" />
+                  </svg>
+                </span>
+                <div>
+                  <b>잼핏</b>
+                  <span class="domain">동행 탐색 개선</span>
+                  <small>메인 진입 직후 이탈률 <span>2.28%p 감소</span></small>
+                </div>
+                <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="assets/icons/ui.svg#next" />
                 </svg>
-              </span>
-              <div>
-                <b>모두의 식물</b>
-                <span class="domain">AI 식물 관리</span>
-                <small>출시 5주 만에 500명 가입</small>
-              </div>
-              <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="assets/icons/ui.svg#next" />
-              </svg>
-            </a>
+              </a>
+              <a class="demo-shortcut" href="#jamfit-demo" aria-label="잼핏 직접 체험하기">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2 2a1 1 0 0 1 1.5-.87l7 4a1 1 0 0 1 0 1.74l-7 4A1 1 0 0 1 2 10Z" fill="currentColor" />
+                </svg>
+                체험
+              </a>
+            </div>
+            <div class="featured">
+              <a href="#plants" data-choice="plants" class="choice plants">
+                <span class="mini" aria-hidden="true">
+                  <svg
+                    class="project-illustration"
+                    width="40"
+                    height="40"
+                    viewBox="0 0 40 40"
+                    aria-hidden="true"
+                    focusable="false"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <use href="assets/icons/projects.svg#plants" />
+                  </svg>
+                </span>
+                <div>
+                  <b>모두의 식물</b>
+                  <span class="domain">AI 서비스 출시</span>
+                  <small>출시 5주 만에 500명 가입</small>
+                </div>
+                <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="assets/icons/ui.svg#next" />
+                </svg>
+              </a>
+              <a class="demo-shortcut" href="#plants-demo" aria-label="모두의 식물 직접 체험하기">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2 2a1 1 0 0 1 1.5-.87l7 4a1 1 0 0 1 0 1.74l-7 4A1 1 0 0 1 2 10Z" fill="currentColor" />
+                </svg>
+                체험
+              </a>
+            </div>
             <a href="#knowhow" data-choice="knowhow" class="choice knowhow">
               <span class="mini" aria-hidden="true">
                 <svg
@@ -543,7 +573,7 @@
       </section>
       <section class="wrap library" id="methods" data-role="methods">
         <div>
-          <h2>기획 자료</h2>
+          <h2>기획 자료 모아보기</h2>
           <p class="material-count" role="status">전체 11건</p>
         </div>
         <div class="catalog">
@@ -764,12 +794,14 @@
             <div class="pitch-field">
               <div class="pitch-label">
                 <label for="proposal-body">채용 제안 내용</label>
+                <span id="message-hint">10자 이상</span>
                 <span id="counter">0 / 1,500</span>
               </div>
               <div class="linked-work" hidden>
                 <span></span>
                 <button type="button" aria-label="관련 프로젝트 빼기">×</button>
               </div>
+              <button type="button" id="change-project" hidden></button>
               <textarea
                 id="proposal-body"
                 name="message"
@@ -777,7 +809,7 @@
                 rows="5"
                 minlength="10"
                 maxlength="1500"
-                aria-describedby="message-tip"
+                aria-describedby="message-hint message-tip"
                 placeholder="채용 중인 포지션과 팀의 목표, 기대하는 역할을 알려주세요."
               ></textarea>
               <span id="message-tip" class="field-error"></span>
@@ -865,9 +897,9 @@
             어떻게 설계했을까?
           </h1>
           <p>
-            한국마사회의 포니 체험 예약 화면과 관리자 프로그램을 각각 기획했습니다. 같은 계정으로 같은
-            시간에 두 체험을 예약할 수 없도록 하고, 직원이 입장 가능한 티켓을 한눈에 알아보도록 입장
-            시간에만 티켓이 움직이게 했습니다.
+            현장에서만 가능했던 포니 체험 예약을 온라인으로 전환하자고 한국마사회에 제안했습니다.
+            결제까지 시연할 수 있는 웹 프로토타입을 직접 만들어 사업을 수주하고, 이용자 예약 화면과
+            관리자 프로그램을 각각 기획했습니다.
           </p>
           <dl>
             <dt>기간</dt>
@@ -909,7 +941,7 @@
             </button>
           </div>
           <div id="pony-stage" data-type="pony" data-role="stage"></div>
-          <small>시연을 위해 예약 시간과 화면을 예시로 재구성했습니다.</small>
+          <small>실제 예약이 진행되지 않는 시연용 화면입니다.</small>
         </div>
       </section>
       <section class="section" id="pony-process" data-role="process">
@@ -965,7 +997,7 @@
         <div class="wrap spread">
           <div>
             <h2>
-              기획 자료
+              프로젝트 산출물
               <span>.</span>
             </h2>
             <p class="hint">자료 2장 · 선택하면 확대해서 볼 수 있어요.</p>
@@ -1199,7 +1231,7 @@
         <div class="wrap spread">
           <div>
             <h2>
-              기획 자료
+              프로젝트 산출물
               <span>.</span>
             </h2>
             <p class="hint">자료 5장 · 선택하면 확대해서 볼 수 있어요.</p>
@@ -1483,7 +1515,7 @@
         <div class="wrap spread">
           <div>
             <h2>
-              기획 자료
+              프로젝트 산출물
               <span>.</span>
             </h2>
             <p class="hint">자료 6장 · 선택하면 확대해서 볼 수 있어요.</p>
@@ -1798,7 +1830,7 @@
         <div class="wrap spread">
           <div>
             <h2>
-              기획 자료
+              프로젝트 산출물
               <span>.</span>
             </h2>
             <p class="hint">자료 8장 · 선택하면 확대해서 볼 수 있어요.</p>
@@ -2142,7 +2174,7 @@
         <div class="wrap spread">
           <div>
             <h2>
-              기획 자료
+              프로젝트 산출물
               <span>.</span>
             </h2>
             <p class="hint">자료 3장 · 선택하면 확대해서 볼 수 있어요.</p>
@@ -2370,7 +2402,7 @@
         <div class="wrap spread">
           <div>
             <h2>
-              기획 자료
+              프로젝트 산출물
               <span>.</span>
             </h2>
             <p class="hint">자료 1장 · 선택하면 확대해서 볼 수 있어요.</p>
@@ -2552,7 +2584,7 @@
         <div class="wrap spread">
           <div>
             <h2>
-              기획 자료
+              프로젝트 산출물
               <span>.</span>
             </h2>
             <p class="hint">자료 4장 · 선택하면 확대해서 볼 수 있어요.</p>
@@ -2811,7 +2843,7 @@
         <div class="wrap spread">
           <div>
             <h2>
-              기획 자료
+              프로젝트 산출물
               <span>.</span>
             </h2>
             <p class="hint">자료 9장 · 선택하면 확대해서 볼 수 있어요.</p>
@@ -3157,6 +3189,7 @@
     <aside id="coffee-chat" aria-label="커피챗" hidden>
       <button
         id="coffee-toggle"
+        aria-label="커피챗"
         type="button"
         aria-expanded="false"
         aria-controls="coffee-panel"
@@ -3175,7 +3208,8 @@
             <circle cx="16" cy="12" r="1.12" />
           </g>
         </svg>
-        커피챗
+        <span>커피챗</span>
+        <img src="assets/icons/apple-touch-icon.png" alt="" width="44" height="44" />
       </button>
       <div
         id="coffee-panel"
