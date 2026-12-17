@@ -190,15 +190,55 @@ function initCoffeeChat(url) {
   const viewer = get("dialog");
   get("#coffee-kakao").href = url;
 
+  // Keep this invitation local to the current browsing tab; no tracking or server writes.
+  const title = get("#coffee-title");
+  const message = get("#coffee-message");
+  const defaultTitle = title.textContent;
+  const defaultMessage = message.textContent;
+  const seenKey = "portfolio-coffee-seen";
+  const invitedKey = "portfolio-coffee-invited";
+  let seen = new Set();
+  let invited = false;
+  let inviteTimer = 0;
+  try {
+    const previous = JSON.parse(sessionStorage.getItem(seenKey) || "[]");
+    if (Array.isArray(previous)) seen = new Set(previous.filter((value) => typeof value === "string"));
+    invited = sessionStorage.getItem(invitedKey) === "1";
+  } catch {
+    // In private or restricted browsing, the in-memory state still works.
+  }
+  function markInvited() {
+    invited = true;
+    try {
+      sessionStorage.setItem(invitedKey, "1");
+    } catch {}
+  }
+  function rememberProject() {
+    const page = get("main.detail[data-page]:not([hidden])");
+    if (!page || seen.has(page.dataset.page)) return;
+    seen.add(page.dataset.page);
+    try {
+      sessionStorage.setItem(seenKey, JSON.stringify([...seen]));
+    } catch {}
+  }
+  function stopInviteTimer() {
+    if (inviteTimer) clearTimeout(inviteTimer);
+    inviteTimer = 0;
+  }
+
   function close(restoreFocus = false) {
     if (panel.hidden) return;
     panel.hidden = true;
+    title.textContent = defaultTitle;
+    message.textContent = defaultMessage;
     toggle.setAttribute("aria-expanded", "false");
     if (restoreFocus) toggle.focus({ preventScroll: true });
   }
 
   toggle.addEventListener("click", () => {
     if (!panel.hidden) return close(true);
+    stopInviteTimer();
+    markInvited();
     panel.hidden = false;
     toggle.setAttribute("aria-expanded", "true");
     closeButton.focus({ preventScroll: true });
@@ -231,12 +271,36 @@ function initCoffeeChat(url) {
     return true;
   }
 
+  function canInvite() {
+    return !invited && seen.size >= 3 && panel.hidden && !root.hidden &&
+      shouldShow() && !document.activeElement?.matches("input,textarea,select,video,[contenteditable=true]");
+  }
+  function scheduleInvitation() {
+    if (!canInvite()) {
+      stopInviteTimer();
+      return;
+    }
+    if (inviteTimer) return;
+    inviteTimer = setTimeout(() => {
+      inviteTimer = 0;
+      if (!canInvite()) return;
+      markInvited();
+      title.textContent = "커피 한 잔 어떠세요? ☕";
+      message.textContent = "프로젝트에 궁금한 점이 있다면 편하게 이야기 나눠요.";
+      panel.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      // Unlike a manual open, keep the current keyboard focus where it is.
+    }, 1000);
+  }
+
   let frame = 0;
   function sync() {
     frame = 0;
+    rememberProject();
     const hidden = !shouldShow();
     if (hidden) close();
     if (root.hidden !== hidden) root.hidden = hidden;
+    scheduleInvitation();
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(sync);
