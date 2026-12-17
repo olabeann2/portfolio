@@ -47,6 +47,7 @@
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/viewer.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/contact.css" />
     <noscript><link rel="stylesheet" href="css/noscript.css" /></noscript>
     <script type="module" src="js/main.js"></script>
   </head>
@@ -96,6 +97,23 @@
             PDF
             <span class="save">저장</span>
           </span>
+        </a>
+        <a class="pitch-nav" href="#contact" aria-label="채용 제안하기">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2.7" y="4.7" width="18.6" height="14.6" rx="3" />
+            <path d="m4 6.5 6.7 5.15c.76.6 1.84.6 2.6 0L20 6.5" />
+          </svg>
+          <span>채용 제안</span>
         </a>
       </div>
     </header>
@@ -674,6 +692,141 @@
           </div>
         </div>
       </section>
+      <section class="wrap contact" id="contact" aria-labelledby="contact-heading">
+        <div class="pitch-intro">
+          <div class="pitch-eyebrow">CONTACT</div>
+          <h2 id="contact-heading">
+            함께할 포지션을
+            <br />
+            제안해 주세요
+            <span>.</span>
+          </h2>
+          <p>
+            PM·서비스 기획자를 찾고 계신가요? 팀과 포지션을 소개해 주시면 남겨주신 이메일로 답변드릴게요.
+          </p>
+          <div class="chat-area" hidden>
+            <p>채팅으로도 이야기할 수 있어요.</p>
+            <a id="kakao-link" target="_blank" rel="noopener noreferrer" hidden>
+              카카오톡으로 대화하기
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a id="channel-link" target="_blank" rel="noopener noreferrer" hidden>
+              채널톡으로 대화하기
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="pitch-body">
+          <p id="contact-loader" role="status">
+            제안 양식을 준비하고 있어요. 화면이 열리지 않으면 새로고침해 주세요.
+          </p>
+          <form id="pitch" method="post" hidden novalidate>
+            <input type="hidden" name="kind" value="recruit" />
+            <div class="pitch-row">
+              <div>
+                <label for="sender">
+                  회사명 또는 이름
+                  <em>선택</em>
+                </label>
+                <input
+                  placeholder="소속이나 이름"
+                  type="text"
+                  autocomplete="organization"
+                  name="sender"
+                  id="sender"
+                  maxlength="60"
+                />
+              </div>
+              <div>
+                <label for="reply-email">답변받을 이메일</label>
+                <input
+                  type="email"
+                  placeholder="name@company.com"
+                  autocomplete="email"
+                  name="email"
+                  id="reply-email"
+                  maxlength="160"
+                  required
+                  aria-describedby="email-tip"
+                />
+                <span id="email-tip" class="field-error"></span>
+              </div>
+            </div>
+            <div class="pitch-field">
+              <div class="pitch-label">
+                <label for="proposal-body">채용 제안 내용</label>
+                <span id="counter">0 / 1,500</span>
+              </div>
+              <div class="linked-work" hidden>
+                <span></span>
+                <button type="button" aria-label="관련 프로젝트 빼기">×</button>
+              </div>
+              <textarea
+                id="proposal-body"
+                name="message"
+                required
+                rows="5"
+                minlength="10"
+                maxlength="1500"
+                aria-describedby="message-tip"
+                placeholder="채용 중인 포지션과 팀의 목표, 기대하는 역할을 알려주세요."
+              ></textarea>
+              <span id="message-tip" class="field-error"></span>
+            </div>
+            <div class="hidden-field" aria-hidden="true">
+              <label for="portfolio-url">웹 주소</label>
+              <input name="url" id="portfolio-url" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="agreement">
+              <label>
+                <input
+                  name="consent"
+                  id="consent"
+                  type="checkbox"
+                  required
+                  aria-describedby="consent-tip"
+                />
+                <span>제안 확인과 회신을 위한 개인정보 수집·이용에 동의합니다.</span>
+              </label>
+              <details>
+                <summary>수집 항목과 보관 기간</summary>
+                <p>
+                  임다빈이 채용 제안에 답변하기 위해 이메일과 제안 내용을 수집합니다. 회사명 또는 이름과
+                  관련 프로젝트는 입력한 경우에만 수집합니다. 입력한 정보는 Supabase 서울 리전에
+                  저장됩니다. 접수 후 90일이 지나면 열람할 수 없으며 다음 사이트 접속 시 삭제합니다.
+                  동의를 거부할 수 있으며, 동의하지 않으면 제안을 보낼 수 없습니다. 민감한 개인정보나
+                  회사 기밀은 적지 마세요.
+                </p>
+              </details>
+              <span id="consent-tip" class="field-error"></span>
+            </div>
+            <p id="send-error" role="alert"></p>
+            <button class="pitch-send" type="submit">채용 제안 보내기</button>
+          </form>
+          <div id="sent" role="status" tabindex="-1" hidden>
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="24" fill="#e4edff" />
+              <path
+                d="m14 24 7 7 13-14"
+                stroke="#2149f1"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <h3>채용 제안이 접수됐어요.</h3>
+            <p>
+              소중한 제안 감사합니다. 확인 후
+              <b></b>
+              주소로 답변드릴게요.
+            </p>
+            <div>
+              <a href="#work">프로젝트 더 보기</a>
+              <button type="button" id="new-pitch">새 제안 작성</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- pony -->
@@ -871,6 +1024,26 @@
           </div>
         </div>
       </section>
+      <div class="wrap pitch-end">
+        <strong>이 경험이 팀에 필요하신가요?</strong>
+        <a href="#contact">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2.7" y="4.7" width="18.6" height="14.6" rx="3" />
+            <path d="m4 6.5 6.7 5.15c.76.6 1.84.6 2.6 0L20 6.5" />
+          </svg>
+          채용 제안하기
+        </a>
+      </div>
       <div class="wrap next">
         <a href="#work" class="listlink">
           <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
@@ -1145,6 +1318,26 @@
           </div>
         </div>
       </section>
+      <div class="wrap pitch-end">
+        <strong>이 경험이 팀에 필요하신가요?</strong>
+        <a href="#contact">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2.7" y="4.7" width="18.6" height="14.6" rx="3" />
+            <path d="m4 6.5 6.7 5.15c.76.6 1.84.6 2.6 0L20 6.5" />
+          </svg>
+          채용 제안하기
+        </a>
+      </div>
       <div class="wrap next">
         <a href="#work" class="listlink">
           <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
@@ -1421,6 +1614,26 @@
           </div>
         </div>
       </section>
+      <div class="wrap pitch-end">
+        <strong>이 경험이 팀에 필요하신가요?</strong>
+        <a href="#contact">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2.7" y="4.7" width="18.6" height="14.6" rx="3" />
+            <path d="m4 6.5 6.7 5.15c.76.6 1.84.6 2.6 0L20 6.5" />
+          </svg>
+          채용 제안하기
+        </a>
+      </div>
       <div class="wrap next">
         <a href="#work" class="listlink">
           <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
@@ -1768,6 +1981,26 @@
           </div>
         </div>
       </section>
+      <div class="wrap pitch-end">
+        <strong>이 경험이 팀에 필요하신가요?</strong>
+        <a href="#contact">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2.7" y="4.7" width="18.6" height="14.6" rx="3" />
+            <path d="m4 6.5 6.7 5.15c.76.6 1.84.6 2.6 0L20 6.5" />
+          </svg>
+          채용 제안하기
+        </a>
+      </div>
       <div class="wrap next">
         <a href="#work" class="listlink">
           <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
@@ -1982,6 +2215,26 @@
           </div>
         </div>
       </section>
+      <div class="wrap pitch-end">
+        <strong>이 경험이 팀에 필요하신가요?</strong>
+        <a href="#contact">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2.7" y="4.7" width="18.6" height="14.6" rx="3" />
+            <path d="m4 6.5 6.7 5.15c.76.6 1.84.6 2.6 0L20 6.5" />
+          </svg>
+          채용 제안하기
+        </a>
+      </div>
       <div class="wrap next">
         <a href="#work" class="listlink">
           <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
@@ -2143,6 +2396,26 @@
           </div>
         </div>
       </section>
+      <div class="wrap pitch-end">
+        <strong>이 경험이 팀에 필요하신가요?</strong>
+        <a href="#contact">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2.7" y="4.7" width="18.6" height="14.6" rx="3" />
+            <path d="m4 6.5 6.7 5.15c.76.6 1.84.6 2.6 0L20 6.5" />
+          </svg>
+          채용 제안하기
+        </a>
+      </div>
       <div class="wrap next">
         <a href="#work" class="listlink">
           <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
@@ -2373,6 +2646,26 @@
           </div>
         </div>
       </section>
+      <div class="wrap pitch-end">
+        <strong>이 경험이 팀에 필요하신가요?</strong>
+        <a href="#contact">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2.7" y="4.7" width="18.6" height="14.6" rx="3" />
+            <path d="m4 6.5 6.7 5.15c.76.6 1.84.6 2.6 0L20 6.5" />
+          </svg>
+          채용 제안하기
+        </a>
+      </div>
       <div class="wrap next">
         <a href="#work" class="listlink">
           <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
@@ -2726,6 +3019,26 @@
           </div>
         </div>
       </section>
+      <div class="wrap pitch-end">
+        <strong>이 경험이 팀에 필요하신가요?</strong>
+        <a href="#contact">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2.7" y="4.7" width="18.6" height="14.6" rx="3" />
+            <path d="m4 6.5 6.7 5.15c.76.6 1.84.6 2.6 0L20 6.5" />
+          </svg>
+          채용 제안하기
+        </a>
+      </div>
       <div class="wrap next">
         <a href="#work" class="listlink">
           <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
@@ -2898,7 +3211,7 @@
         <b>·</b>
         PM 포트폴리오
       </span>
-      <a class="hiring" href="https://dabin-lim.zzangoo12.chatgpt.site/#contact">채용 제안</a>
+      <a class="hiring" href="#contact">채용 제안</a>
       <a href="#home" data-top="">
         맨 위로
         <svg class="ui-icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24">
