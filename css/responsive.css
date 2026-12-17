@@ -669,3 +669,139 @@
     }
   }
 }
+
+/* Interaction polish: quick, local feedback with no continuous motion. */
+.choice > div {
+  min-width: 0;
+}
+.choice small,
+.otherlinks a span {
+  overflow-wrap: anywhere;
+}
+.choice:focus-visible,
+.otherlinks a:focus-visible {
+  background-color: #f0f5ff;
+  color: var(--blue);
+  opacity: 1;
+}
+.enlarge:focus-visible,
+.hero-art:focus-visible {
+  outline-offset: 4px;
+}
+.bio .jumps a,
+.story .jumps a {
+  text-underline-offset: 4px;
+}
+.bio .jumps a:hover,
+.story .jumps a:hover {
+  text-decoration: underline;
+}
+#pitch textarea:focus-visible {
+  outline: 3px solid #376dfa;
+}
+@media screen and (max-width: 700px) {
+  .choice > div {
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  }
+  .choice b {
+    white-space: normal;
+  }
+  .choice .domain {
+    overflow-wrap: anywhere;
+  }
+  header.detail-nav .mast .pitch-nav {
+    min-width: 44px;
+  }
+  .otherlinks a {
+    min-height: 56px;
+  }
+  html:has(#coffee-chat:not([hidden])) {
+    scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media screen and (hover: hover) and (pointer: fine) {
+  .choice:hover,
+  .otherlinks a:hover {
+    background-color: #f0f5ff;
+    opacity: 1;
+  }
+  .choice:hover > svg,
+  .otherlinks a:hover > svg {
+    color: var(--blue);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #home:not([hidden]) .covercopy {
+    animation: portfolio-intro 340ms cubic-bezier(.2,.7,.2,1);
+  }
+  #home:not([hidden]) .coverpic {
+    animation: portfolio-image 420ms ease-out;
+  }
+  .hero-art:not([hidden]) :is(.art-title, .art-products) {
+    animation: portfolio-preview 220ms ease-out;
+  }
+  .choice,
+  .otherlinks a,
+  .enlarge {
+    transition: background-color 160ms ease-out, color 160ms ease-out,
+      box-shadow 160ms ease-out;
+  }
+  .choice > svg,
+  .otherlinks a > svg,
+  .blackbtn > svg,
+  .entry a > svg,
+  .zoom-badge {
+    transition: transform 160ms ease-out, color 160ms ease-out,
+      background-color 160ms ease-out;
+  }
+  .choice:active,
+  .otherlinks a:active {
+    background-color: #e1ebff;
+  }
+  #coffee-chat #coffee-toggle,
+  #coffee-chat #coffee-kakao {
+    transition: background-color 160ms ease-out, box-shadow 160ms ease-out,
+      transform 120ms ease-out;
+  }
+  #coffee-chat #coffee-toggle:active,
+  #coffee-chat #coffee-kakao:active {
+    transform: scale(.97);
+  }
+  #coffee-chat #coffee-panel:not([hidden]) {
+    transform-origin: bottom right;
+    animation: portfolio-chat 240ms cubic-bezier(.2,.75,.25,1);
+  }
+  @keyframes portfolio-intro {
+    from { opacity: .8; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes portfolio-image {
+    from { opacity: .85; }
+    to { opacity: 1; }
+  }
+  @keyframes portfolio-preview {
+    from { opacity: .72; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes portfolio-chat {
+    from { opacity: .65; transform: translateY(8px) scale(.97); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .choice:hover > svg,
+  .otherlinks a:hover > svg,
+  .hero-art:hover .blackbtn > svg,
+  .entry a + a:hover > svg {
+    transform: translateX(3px);
+  }
+  .entry a:first-child:hover > svg {
+    transform: translateY(3px);
+  }
+  .enlarge:hover .zoom-badge {
+    transform: scale(1.1);
+  }
+  #coffee-chat #coffee-toggle:hover {
+    box-shadow: 0 6px 20px #10284b36, 0 2px 5px #10284b20;
+  }
+}
