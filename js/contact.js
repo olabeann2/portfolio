@@ -33,23 +33,34 @@ export function initContact() {
     consent = form.elements.consent;
   const send = one(".pitch-send"),
     err = one("#send-error"),
-    related = one(".linked-work");
+    related = one(".linked-work"),
+    changeProject = one("#change-project");
   let sending = false,
     project = "",
+    projectChosen = false,
     sentContent = "",
     sentID = "";
   function context(name) {
     project = name;
+    changeProject.hidden = true;
     related.hidden = !name;
     related.querySelector("span").textContent = name ? "관련 프로젝트  ·  " + name : "";
   }
 
+  // An explicit choice (including removing the tag) belongs to this draft.
+  changeProject.onclick = () => {
+    projectChosen = true;
+    context(changeProject.dataset.project);
+    msg.focus();
+  };
   related.querySelector("button").onclick = () => {
+    projectChosen = true;
     context("");
     msg.focus();
   };
   function reset() {
     form.reset();
+    projectChosen = false;
     context("");
     sentContent = "";
     sentID = "";
@@ -165,14 +176,21 @@ export function initContact() {
       }
     })
     .catch(() => {});
-  return function selectProject(name) {
+  return function selectProject(name, opening) {
     if (sending) return;
     if (!complete.hidden) {
+      if (!opening) return;
       complete.hidden = true;
       form.hidden = false;
       complete.querySelector("b").textContent = "";
     }
-    context(name);
+    const drafting = projectChosen || msg.value || mail.value || form.elements.sender.value || consent.checked;
+    if (!drafting) return context(name);
+    changeProject.hidden = !name || project === name;
+    if (!changeProject.hidden) {
+      changeProject.dataset.project = name;
+      changeProject.textContent = (project ? "관련 프로젝트 변경" : "관련 프로젝트 연결") + " · " + name;
+    }
   };
 }
 
@@ -187,6 +205,7 @@ function initCoffeeChat(url) {
   const closeButton = get("#coffee-close");
   const home = get("#home");
   const contact = get("#contact");
+  const work = get("#work");
   const viewer = get("dialog");
   get("#coffee-kakao").href = url;
 
@@ -226,6 +245,13 @@ function initCoffeeChat(url) {
     inviteTimer = 0;
   }
 
+  let openY = 0;
+  function open() {
+    markInvited();
+    openY = window.scrollY;
+    panel.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+  }
   function close(restoreFocus = false) {
     if (panel.hidden) return;
     panel.hidden = true;
@@ -238,9 +264,7 @@ function initCoffeeChat(url) {
   toggle.addEventListener("click", () => {
     if (!panel.hidden) return close(true);
     stopInviteTimer();
-    markInvited();
-    panel.hidden = false;
-    toggle.setAttribute("aria-expanded", "true");
+    open();
     closeButton.focus({ preventScroll: true });
   });
   closeButton.addEventListener("click", () => close(true));
@@ -256,18 +280,20 @@ function initCoffeeChat(url) {
   document.addEventListener("click", dismissOutside);
   document.addEventListener("focusin", dismissOutside);
 
-  // Show on the home cover immediately, but keep demos, documents and the form clear.
+  // Keep the first impression, active demos and the contact form unobstructed.
   function shouldShow() {
     if (viewer.open) return false;
     const height = window.innerHeight;
-    if (!home.hidden) return contact.getBoundingClientRect().top > height;
+    if (!home.hidden)
+      return window.scrollY > 60 && work.getBoundingClientRect().top < height * 0.55 &&
+        contact.getBoundingClientRect().top > height;
 
     const page = get("main:not([hidden])");
     if (!page || window.scrollY < Math.min(640, height * 0.85)) return false;
     const end = page.querySelector(".pitch-end") || get("footer");
     if (end.getBoundingClientRect().top <= height) return false;
     const demo = page.querySelector(".sim");
-    if (demo && demo.getBoundingClientRect().bottom > height - 98) return false;
+    if (demo && demo.getBoundingClientRect().bottom > 0) return false;
     return true;
   }
 
@@ -284,28 +310,58 @@ function initCoffeeChat(url) {
     inviteTimer = setTimeout(() => {
       inviteTimer = 0;
       if (!canInvite()) return;
-      markInvited();
       title.textContent = "커피 한 잔 어떠세요? ☕";
       message.textContent = "프로젝트에 궁금한 점이 있다면 편하게 이야기 나눠요.";
-      panel.hidden = false;
-      toggle.setAttribute("aria-expanded", "true");
+      open();
       // Unlike a manual open, keep the current keyboard focus where it is.
     }, 1000);
   }
 
+  // Check only the area under the launcher, after scrolling has stopped.
+  // A paragraph may extend across the screen even if its last line is short.
+  function coversContent() {
+    const box = toggle.getBoundingClientRect();
+    const overlaps = (r) => r.right > box.left - 4 && r.left < box.right + 4 &&
+      r.bottom > box.top - 4 && r.top < box.bottom + 4;
+    const page = get("main:not([hidden])");
+    const text = document.createRange();
+    for (const el of page.querySelectorAll(
+      "h2,h3,p,li,dd,dt,small,button,.otherlinks a,.choice > svg,.demo-shortcut,.jumps a,.blackbtn,.filters"
+    )) {
+      if (!overlaps(el.getBoundingClientRect())) continue;
+      if (el.matches("a,button,svg,.blackbtn,.filters")) return true;
+      text.selectNodeContents(el);
+      if (Array.from(text.getClientRects()).some(overlaps)) return true;
+    }
+    return false;
+  }
+
   let frame = 0;
+  let scrollTimer = 0;
   function sync() {
     frame = 0;
     rememberProject();
-    const hidden = !shouldShow();
-    if (hidden) close();
-    if (root.hidden !== hidden) root.hidden = hidden;
+    if (scrollTimer) return;
+    root.hidden = !shouldShow();
+    if (!root.hidden && panel.hidden && !root.matches(":focus-within") && coversContent())
+      root.hidden = true;
+    if (root.hidden) close();
     scheduleInvitation();
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(sync);
   }
-  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("scroll", () => {
+    if (!panel.hidden && Math.abs(window.scrollY - openY) < 48 && shouldShow()) return;
+    stopInviteTimer();
+    close();
+    if (!root.hidden) root.hidden = true;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      scrollTimer = 0;
+      schedule();
+    }, 180);
+  }, { passive: true });
   window.addEventListener("resize", schedule);
   window.addEventListener("pageshow", schedule);
   const observer = new window.MutationObserver(schedule);
