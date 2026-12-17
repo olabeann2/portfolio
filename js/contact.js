@@ -186,7 +186,6 @@ function initCoffeeChat(url) {
   const panel = get("#coffee-panel");
   const closeButton = get("#coffee-close");
   const home = get("#home");
-  const work = get("#work");
   const contact = get("#contact");
   const viewer = get("dialog");
   get("#coffee-kakao").href = url;
@@ -217,16 +216,11 @@ function initCoffeeChat(url) {
   document.addEventListener("click", dismissOutside);
   document.addEventListener("focusin", dismissOutside);
 
-  // Keep the cover, interactive demos, documents and hiring form clear.
+  // Show on the home cover immediately, but keep demos, documents and the form clear.
   function shouldShow() {
-    if (viewer.open || window.scrollY < 120) return false;
+    if (viewer.open) return false;
     const height = window.innerHeight;
-    if (!home.hidden) {
-      return (
-        work.getBoundingClientRect().top <= Math.min(140, height * 0.22) &&
-        contact.getBoundingClientRect().top > height
-      );
-    }
+    if (!home.hidden) return contact.getBoundingClientRect().top > height;
 
     const page = get("main:not([hidden])");
     if (!page || window.scrollY < Math.min(640, height * 0.85)) return false;
