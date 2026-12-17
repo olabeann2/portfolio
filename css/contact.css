@@ -317,7 +317,15 @@
   text-underline-offset: 4px;
 }
 
-/* The launcher takes no space in the document, even when its panel opens. */
+/* Leave the footer links and keyboard targets clear of the fixed launcher. */
+@media screen {
+  html {
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  footer.wrap {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
 #coffee-chat {
   --chat-edge: clamp(16px, 2.4vw, 36px);
   position: fixed;
@@ -426,6 +434,9 @@
   opacity: 1;
 }
 @media (max-width: 850px) {
+  footer.wrap {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
   #coffee-chat {
     --chat-edge: 12px;
   }
