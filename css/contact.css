@@ -163,12 +163,27 @@
 }
 .pitch-label {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
 }
+#message-hint,
 #counter {
   font-size: 0.84rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+#counter {
+  margin-left: auto;
+}
+#change-project {
+  display: block;
+  min-height: 44px;
+  padding-inline: 4px;
+  margin: -6px 0 4px;
+  font-size: 0.9rem;
+  color: var(--blue);
+  font-weight: 650;
 }
 #pitch .agreement label {
   display: flex;
@@ -244,8 +259,8 @@
   margin-bottom: 8px;
 }
 .linked-work button {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   font-size: 1.3rem;
 }
 .hidden-field {
@@ -329,6 +344,9 @@
   font-size: 0.98rem;
   box-shadow: 0 4px 16px #10284b29, 0 1px 4px #10284b1c;
 }
+#coffee-toggle img {
+  display: none;
+}
 #coffee-toggle:hover,
 #coffee-toggle[aria-expanded="true"] {
   opacity: 1;
@@ -408,18 +426,36 @@
   background: #f7df00;
   opacity: 1;
 }
-@media (max-width: 550px) {
+@media (max-width: 850px) {
   #coffee-chat {
     --chat-edge: 12px;
   }
   #coffee-toggle {
-    min-height: 46px;
-    padding-inline: 13px 15px;
-    font-size: 0.9rem;
-    gap: 6px;
+    position: relative;
+    display: flex;
+    width: 48px;
+    min-height: 48px;
+    padding: 2px;
+    background: white;
+    box-shadow: 0 2px 12px #10284b26, 0 0 0 1px #d4e1f8;
+  }
+  #coffee-toggle span {
+    display: none;
+  }
+  #coffee-toggle img {
+    display: block;
+    border-radius: 50%;
   }
   #coffee-toggle svg {
-    width: 20px;
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 22px;
+    height: 22px;
+    padding: 2px;
+    background: var(--blue);
+    border-radius: 50%;
+    border: 1px solid white;
   }
   #coffee-panel {
     padding: 15px;
@@ -429,6 +465,12 @@
   #coffee-toggle,
   #coffee-kakao {
     transition: background-color 140ms ease-out;
+  }
+  #coffee-chat:not([hidden]) {
+    animation: coffee-appear 140ms ease-out;
+  }
+  @keyframes coffee-appear {
+    from { opacity: 0; }
   }
   #coffee-panel:not([hidden]) {
     animation: coffee-open 150ms ease-out;
