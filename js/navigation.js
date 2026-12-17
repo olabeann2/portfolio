@@ -123,6 +123,10 @@ export function initNavigation() {
       item.hidden = item !== page;
       if (item.hidden) for (const v of item.querySelectorAll("video")) v.pause();
     }
+    if (page === home) {
+      const opening = target.id === "contact";
+      selectProject(opening ? state.project || "" : "", opening);
+    }
     current = page;
     document.title = names[page.id];
     $("[data-top]").href = "#" + page.id;
@@ -150,8 +154,6 @@ export function initNavigation() {
     if (!target) return;
     const to = target.closest("main") || home,
       from = current;
-    if (id === "contact" && current !== home && current.id !== "more")
-      selectProject(shortName(current.id));
     const returnTo =
       origin &&
       id === origin.area &&
@@ -170,6 +172,10 @@ export function initNavigation() {
       };
     } else if (to !== from) nextOrigin = null;
     const next = returnTo ? { ...origin, origin: null } : { filter, origin: nextOrigin };
+    if (id === "contact") {
+      if (from !== home && from.id !== "more") next.project = shortName(from.id);
+      else if (location.hash === "#contact") next.project = history.state?.project;
+    }
     const url = "#" + id;
     if (location.hash === url) history.replaceState(next, "", url);
     else history.pushState(next, "", url);
