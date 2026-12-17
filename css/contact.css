@@ -360,7 +360,6 @@
   max-height: calc(100vh - 114px);
   max-height: calc(100dvh - 114px - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px));
   overflow-y: auto;
-  overscroll-behavior: contain;
   border-radius: 22px;
   border: 1px solid var(--hair);
   background: white;
