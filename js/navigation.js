@@ -1,7 +1,10 @@
 import { $, $$, flash } from "./dom.js";
 import { names, shortName, preview } from "./projects.js";
 import { createViewer } from "./viewer.js";
+import { initContact } from "./contact.js";
+
 export function initNavigation() {
+  const selectProject = initContact();
   const { dlg, view, closeView } = createViewer(remember);
   const pages = $$("main[data-page]"),
     home = $("#home"),
@@ -42,7 +45,7 @@ export function initNavigation() {
       if (el.getBoundingClientRect().top <= offset) active = anchor;
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3 && scrollY > 0)
       active = currentSections.at(-1)?.[1];
-    for (const link of [...frontNav, ...sectionNav]) {
+    for (const link of [...frontNav, ...sectionNav, $(".pitch-nav")]) {
       if (link === active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
@@ -76,6 +79,7 @@ export function initNavigation() {
         [$("#others"), frontNav[0]],
         [$("#methods"), frontNav[1]],
         [$("#about"), frontNav[2]],
+        [$("#contact"), $(".pitch-nav")],
       ];
     } else if (!extra) {
       for (const a of sectionNav) a.href = "#" + page.id + a.dataset.section;
@@ -146,6 +150,8 @@ export function initNavigation() {
     if (!target) return;
     const to = target.closest("main") || home,
       from = current;
+    if (id === "contact" && current !== home && current.id !== "more")
+      selectProject(shortName(current.id));
     const returnTo =
       origin &&
       id === origin.area &&
