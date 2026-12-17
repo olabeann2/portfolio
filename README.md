@@ -2,7 +2,7 @@
 
 사용자 불편을 사업 기회로 바꿉니다. 신규 서비스 5개를 출시하고 한국마사회 사업 2건을 수주했습니다.
 
-[웹 포트폴리오](https://olabeann2.github.io/portfolio/) · [포트폴리오 PDF](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://dabin-lim.zzangoo12.chatgpt.site/#contact)
+[웹 포트폴리오](https://olabeann2.github.io/portfolio/) · [포트폴리오 PDF](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://olabeann2.github.io/portfolio/#contact)
 
 [![임다빈 서비스 기획자 포트폴리오](assets/images/home/share.jpg)](https://olabeann2.github.io/portfolio/)
 
@@ -58,4 +58,11 @@ npm test
 - 자료를 확대해 본 뒤 뒤로 가기를 누르면 원래 목록과 선택한 필터가 유지되는지 확인합니다.
 - GitHub Pages의 `/portfolio/` 경로에서 동작하도록 정적 파일에는 상대 경로를 사용합니다. 저장소 주소를 바꾸면 공유용 이미지와 대표 주소의 절대 URL도 변경합니다.
 
-시연은 브라우저 안에서만 동작합니다. 실제 예약, 결제, OTP 인증을 처리하지 않습니다. 채용 제안은 별도로 운영하는 [포트폴리오 접수 화면](https://dabin-lim.zzangoo12.chatgpt.site/#contact)으로 연결하며 이 저장소에는 제안 데이터나 관리자 설정을 보관하지 않습니다.
+시연은 브라우저 안에서만 동작합니다. 실제 예약, 결제, OTP 인증을 처리하지 않습니다. 채용 제안 양식은 운영 중인 Supabase에 연결됩니다. 로컬에서 입력을 확인할 때도 실제 연락처로 테스트를 전송하지 마세요.
+
+## 배포와 채용 제안
+
+- 공개 화면은 GitHub Pages에서 제공합니다. 변경 사항을 main에 병합하면 Pages 빌드가 실행됩니다. GitHub Actions의 pages build and deployment 실행 결과에서 성공 여부를 확인합니다.
+- [채용 제안](https://olabeann2.github.io/portfolio/#contact)은 브라우저에서 바로 작성합니다. 프로젝트 상세에서 열면 관련 프로젝트가 자동으로 선택되며 전송 전에 뺄 수 있습니다.
+- [양식과 전송 처리](js/contact.js)는 공개용 키로 Supabase의 `portfolio_info`와 `portfolio_submit`만 호출합니다. [화면 스타일](css/contact.css)과 [탐색 처리](js/navigation.js)는 따로 관리합니다.
+- 관리자 로그인과 제안함은 별도 주소에서 운영합니다. 접수된 데이터와 서버 비밀 키는 저장소에 포함하지 않습니다. 관리자 화면이나 데이터베이스 정책을 바꿀 때는 해당 서비스에 따로 배포합니다.
