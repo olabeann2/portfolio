@@ -512,3 +512,160 @@
     border: 2px solid Highlight;
   }
 }
+
+/* Reserve the space described by the image proportions before lazy images arrive. */
+.bio img {
+  height: auto;
+}
+.enlarge img[class*="ratio-"] {
+  width: 100%;
+  height: auto;
+}
+.enlarge {
+  min-height: 44px;
+}
+
+@media screen and (max-width: 850px) {
+  /* Keep the label and error context in view when the keyboard opens. */
+  #pitch :is(.pitch-row input, textarea, #consent) {
+    scroll-margin-block: 2.5rem;
+  }
+  #pitch .linked-work button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  #pitch .agreement summary {
+    min-height: 44px;
+    padding-block: 12px;
+  }
+  #pitch .agreement label {
+    min-height: 44px;
+    align-items: center;
+  }
+  #pitch .agreement input {
+    margin: 0;
+    width: 21px;
+    height: 21px;
+  }
+  #new-pitch,
+  header .mast .pitch-nav {
+    min-height: 44px;
+  }
+  .filters {
+    flex-wrap: wrap;
+  }
+  .filters button {
+    min-width: 44px;
+  }
+  .mast nav a {
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  /* Use the gap between short labels as part of the tap target. */
+  .mast .global-links nav {
+    gap: clamp(5px, 2.2vw, 14px);
+  }
+  header.detail-nav .mast {
+    width: min(100% - 16px, 100% - var(--side) * 1.2);
+    gap: 4px;
+  }
+  header.detail-nav .mast .pitch-nav {
+    min-width: 44px;
+    margin-right: -4px;
+  }
+  .detail-nav .local-links {
+    gap: 4px;
+    min-width: 0;
+  }
+  .detail-nav .crumb [data-return] {
+    min-width: 44px;
+    justify-content: center;
+  }
+  header.detail-nav .local-links nav {
+    flex: 1;
+    justify-content: end;
+    gap: clamp(4px, 1.65vw, 12px);
+  }
+  .detail-nav .local-links nav a {
+    flex: 0 1 44px;
+    min-width: min-content;
+  }
+  .detail-nav .local-links nav a[aria-current]::after {
+    inset-inline: 4px;
+  }
+  .sim .tabs button {
+    overflow-wrap: anywhere;
+  }
+  #pitch .linked-work {
+    max-width: 100%;
+  }
+}
+@media screen and (max-width: 375px) {
+  header.detail-nav .mast {
+    width: calc(100% - 16px);
+  }
+  header.detail-nav .local-links nav {
+    gap: 3px;
+    font-size: 0.835rem;
+  }
+}
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --bar: 52px;
+  }
+  .viewer-head,
+  .viewer-bar {
+    padding-block: 4px;
+  }
+  #viewer-title {
+    font-size: 0.95rem;
+  }
+}
+
+/* Short, local feedback only. Navigation, focus and scrolling stay immediate. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .filters button,
+  .entry a,
+  .mast .pitch-nav,
+  .pitch-end a,
+  .pitch-send,
+  .sim .act,
+  .viewer button {
+    transition:
+      background-color 140ms ease-out,
+      border-color 140ms ease-out,
+      color 140ms ease-out,
+      transform 110ms ease-out;
+  }
+  .entry a:active,
+  .filters button:active,
+  .sim .act:active,
+  .pitch-end a:active,
+  .pitch-send:enabled:active,
+  .viewer button:not([aria-disabled="true"]):active {
+    transform: scale(0.98);
+  }
+  .mast nav [aria-current]::after {
+    animation: nav-indicator 140ms ease-out;
+  }
+  .sim :is(.check-state, .gate-time, .status b, .sum, .note),
+  dialog[open] .viewer,
+  #sent:not([hidden]) {
+    animation: reveal-state 160ms ease-out;
+  }
+  @keyframes nav-indicator {
+    from {
+      opacity: 0.55;
+      transform: scaleX(0.7);
+    }
+  }
+  @keyframes reveal-state {
+    from {
+      opacity: 0.72;
+    }
+  }
+}
