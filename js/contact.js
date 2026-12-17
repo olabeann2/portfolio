@@ -156,6 +156,8 @@ export function initContact() {
   });
   one("#contact-loader").hidden = true;
   form.hidden = false;
+  // Make the launcher usable immediately, even if the contact settings request fails.
+  initCoffeeChat("https://pf.kakao.com/_BpKDX/chat");
   rpc("portfolio_info", {})
     .then((links) => {
       for (const key of ["kakao", "channel"]) {
@@ -172,7 +174,7 @@ export function initContact() {
         a.href = url.href;
         a.hidden = false;
         one(".chat-area").hidden = false;
-        if (key === "kakao") initCoffeeChat(a.href);
+        if (key === "kakao") one("#coffee-kakao").href = a.href;
       }
     })
     .catch(() => {});
@@ -194,7 +196,6 @@ export function initContact() {
   };
 }
 
-// Use the same validated Kakao address as the direct link beside the form.
 function initCoffeeChat(url) {
   const get = (selector) => document.querySelector(selector);
   const root = get("#coffee-chat");
@@ -208,6 +209,7 @@ function initCoffeeChat(url) {
   const work = get("#work");
   const viewer = get("dialog");
   get("#coffee-kakao").href = url;
+  root.hidden = false;
 
   // Keep this invitation local to the current browsing tab; no tracking or server writes.
   const title = get("#coffee-title");
@@ -280,9 +282,10 @@ function initCoffeeChat(url) {
   document.addEventListener("click", dismissOutside);
   document.addEventListener("focusin", dismissOutside);
 
-  // Keep the first impression, active demos and the contact form unobstructed.
-  function shouldShow() {
-    if (viewer.open) return false;
+  // Only the automatic invitation waits for a suitable reading position.
+  function canInvite() {
+    if (invited || seen.size < 3 || !panel.hidden || viewer.open) return false;
+    if (document.activeElement?.matches("input,textarea,select,video,[contenteditable=true]")) return false;
     const height = window.innerHeight;
     if (!home.hidden)
       return window.scrollY > 60 && work.getBoundingClientRect().top < height * 0.55 &&
@@ -297,10 +300,6 @@ function initCoffeeChat(url) {
     return true;
   }
 
-  function canInvite() {
-    return !invited && seen.size >= 3 && panel.hidden && !root.hidden &&
-      shouldShow() && !document.activeElement?.matches("input,textarea,select,video,[contenteditable=true]");
-  }
   function scheduleInvitation() {
     if (!canInvite()) {
       stopInviteTimer();
@@ -317,45 +316,22 @@ function initCoffeeChat(url) {
     }, 1000);
   }
 
-  // Check only the area under the launcher, after scrolling has stopped.
-  // A paragraph may extend across the screen even if its last line is short.
-  function coversContent() {
-    const box = toggle.getBoundingClientRect();
-    const overlaps = (r) => r.right > box.left - 4 && r.left < box.right + 4 &&
-      r.bottom > box.top - 4 && r.top < box.bottom + 4;
-    const page = get("main:not([hidden])");
-    const text = document.createRange();
-    for (const el of page.querySelectorAll(
-      "h2,h3,p,li,dd,dt,small,button,.otherlinks a,.choice > svg,.demo-shortcut,.jumps a,.blackbtn,.filters"
-    )) {
-      if (!overlaps(el.getBoundingClientRect())) continue;
-      if (el.matches("a,button,svg,.blackbtn,.filters")) return true;
-      text.selectNodeContents(el);
-      if (Array.from(text.getClientRects()).some(overlaps)) return true;
-    }
-    return false;
-  }
-
   let frame = 0;
   let scrollTimer = 0;
   function sync() {
     frame = 0;
     rememberProject();
+    if (viewer.open) close();
     if (scrollTimer) return;
-    root.hidden = !shouldShow();
-    if (!root.hidden && panel.hidden && !root.matches(":focus-within") && coversContent())
-      root.hidden = true;
-    if (root.hidden) close();
     scheduleInvitation();
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(sync);
   }
   window.addEventListener("scroll", () => {
-    if (!panel.hidden && Math.abs(window.scrollY - openY) < 48 && shouldShow()) return;
+    if (!panel.hidden && Math.abs(window.scrollY - openY) >= 48) close();
+    if (invited || seen.size < 3) return;
     stopInviteTimer();
-    close();
-    if (!root.hidden) root.hidden = true;
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(() => {
       scrollTimer = 0;
