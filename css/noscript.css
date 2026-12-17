@@ -4,3 +4,6 @@ main[hidden] {
 .sim:not(.film) {
   display: none !important;
 }
+.demo-shortcut {
+  display: none;
+}
