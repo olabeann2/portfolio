@@ -161,6 +161,7 @@ export function initContact() {
         a.href = url.href;
         a.hidden = false;
         one(".chat-area").hidden = false;
+        if (key === "kakao") initCoffeeChat(a.href);
       }
     })
     .catch(() => {});
@@ -173,4 +174,91 @@ export function initContact() {
     }
     context(name);
   };
+}
+
+// Use the same validated Kakao address as the direct link beside the form.
+function initCoffeeChat(url) {
+  const get = (selector) => document.querySelector(selector);
+  const root = get("#coffee-chat");
+  if (!root) return;
+
+  const toggle = get("#coffee-toggle");
+  const panel = get("#coffee-panel");
+  const closeButton = get("#coffee-close");
+  const home = get("#home");
+  const work = get("#work");
+  const contact = get("#contact");
+  const viewer = get("dialog");
+  get("#coffee-kakao").href = url;
+
+  function close(restoreFocus = false) {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus) toggle.focus({ preventScroll: true });
+  }
+
+  toggle.addEventListener("click", () => {
+    if (!panel.hidden) return close(true);
+    panel.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    closeButton.focus({ preventScroll: true });
+  });
+  closeButton.addEventListener("click", () => close(true));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hidden) {
+      event.preventDefault();
+      close(true);
+    }
+  });
+  function dismissOutside(event) {
+    if (!panel.hidden && !root.contains(event.target)) close();
+  }
+  document.addEventListener("click", dismissOutside);
+  document.addEventListener("focusin", dismissOutside);
+
+  // Keep the cover, interactive demos, documents and hiring form clear.
+  function shouldShow() {
+    if (viewer.open || window.scrollY < 120) return false;
+    const height = window.innerHeight;
+    if (!home.hidden) {
+      return (
+        work.getBoundingClientRect().top <= Math.min(140, height * 0.22) &&
+        contact.getBoundingClientRect().top > height
+      );
+    }
+
+    const page = get("main:not([hidden])");
+    if (!page || window.scrollY < Math.min(640, height * 0.85)) return false;
+    const end = page.querySelector(".pitch-end") || get("footer");
+    if (end.getBoundingClientRect().top <= height) return false;
+    const demo = page.querySelector(".sim");
+    if (demo && demo.getBoundingClientRect().bottom > height - 98) return false;
+    return true;
+  }
+
+  let frame = 0;
+  function sync() {
+    frame = 0;
+    const hidden = !shouldShow();
+    if (hidden) close();
+    if (root.hidden !== hidden) root.hidden = hidden;
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("pageshow", schedule);
+  const observer = new window.MutationObserver(schedule);
+  observer.observe(viewer, { attributes: true, attributeFilter: ["open"] });
+  for (const page of document.querySelectorAll("main[data-page]")) {
+    observer.observe(page, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  observer.observe(get("#method-list"), {
+    attributes: true,
+    attributeFilter: ["hidden"],
+    subtree: true,
+  });
+  sync();
 }
