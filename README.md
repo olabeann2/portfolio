@@ -1,68 +1,125 @@
-# 임다빈 · PM / 서비스 기획 포트폴리오
+# 임다빈 | PM · 서비스 기획 포트폴리오
 
-사용자 불편을 사업 기회로 바꿉니다. 신규 서비스 5개를 출시하고 한국마사회 사업 2건을 수주했습니다.
+> **사용자 불편을 사업 기회로 바꿉니다.**
 
-[웹 포트폴리오](https://olabeann2.github.io/portfolio/) · [포트폴리오 PDF](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://olabeann2.github.io/portfolio/#contact)
+교육, 결제, 예약, 커머스, 커뮤니티 서비스를 기획해 온 PM·서비스 기획자 임다빈입니다. 사용자 조사와 문제 정의에서 시작해 MVP 설계, 화면·운영 정책, 개발 협업, QA, 출시 및 성과 검증까지 제품의 전 과정을 경험했습니다. 프로토타입을 직접 제작해 이해관계자의 합의를 이끌고, 사업 기회와 제품 요구사항을 구체화합니다.
 
-[![임다빈 서비스 기획자 포트폴리오](assets/images/home/share.jpg)](https://olabeann2.github.io/portfolio/)
+**[웹 포트폴리오](https://dabin-lim.com/) · [포트폴리오 PDF (26쪽)](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://dabin-lim.com/#contact)**
+
+![임다빈 PM · 서비스 기획 포트폴리오](assets/images/home/share.jpg)
+
+## 주요 성과
+
+| 사업 기회 발굴 | 제품 출시 | 사용자 행동 개선 |
+| --- | --- | --- |
+| 한국마사회 사업 2건 수주 | 신규 서비스 5개 출시 | 잼핏 메인 진입 직후 이탈률 2.28%p 감소 |
+| 온라인 예약 제안 → 후속 굿즈 스토어 | 모두의 식물 출시 5주 만에 500명 가입 | 3.24% → 0.96% |
+
+## 이 포트폴리오에서 확인할 수 있는 것
+
+완성된 화면만 나열하는 대신, **어떤 문제를 발견했고, 어떤 정책과 선택으로 해결했는지** 확인할 수 있도록 구성했습니다.
+
+- **8개 대표 프로젝트** — 문제 정의, 기획 의사결정, 담당 역할, 결과 및 기획 자료
+- **7개 인터랙티브 시연 + 1개 실제 앱 영상** — 조건에 따른 정책 분기와 UI 피드백 체험
+- **기획 산출물 11건** — 화면 설계, 운영 정책, QA 및 검증·분석 자료를 유형별로 탐색
+- **채용 제안 및 커피챗** — 프로젝트 상세에서 관련 프로젝트를 포함해 문의할 수 있는 양식과 카카오톡 연결
 
 ## 대표 프로젝트
 
-각 사례에서 문제를 정의한 과정, 화면과 정책을 연결한 이유, 실제 기획 자료를 확인할 수 있습니다. 브라우저에서 조건을 바꿔 보는 7개 시연과 실제 앱 영상 1개로 구성했습니다.
-
-| 프로젝트 | 확인할 수 있는 기획 판단 | 구현 |
+| 프로젝트 | 주요 기획 판단 | 성과 및 검토 결과 |
 | --- | --- | --- |
-| [렛츠런플레이](https://olabeann2.github.io/portfolio/#pony) | 같은 시간에 다른 체험을 예약하면 어떻게 안내할까? 직원은 입장 가능한 티켓을 어떻게 구분할까? | [예약 · 검표 · 관리자 인증](js/demos/pony.js) |
-| [잼핏](https://olabeann2.github.io/portfolio/#jamfit) | 동행을 찾을 때 어떤 취향과 활동 조건을 먼저 보여줄까? | [동행 프로필](js/demos/jamfit.js) |
-| [모두의 식물](https://olabeann2.github.io/portfolio/#plants) | 사진이 흐릴 때는 사용자에게 무엇을 다시 요청할까? | [사진 상담](js/demos/plants.js) |
-| [노하우집](https://olabeann2.github.io/portfolio/#knowhow) | 결제와 환불이 다른 달에 발생하면 정산 내역을 어떻게 보여줄까? | [환불액 조정](js/demos/knowhow.js) |
-| [Egrit](https://olabeann2.github.io/portfolio/#egrit) | 출석 직후 어떤 피드백을 보여주고 참여 변화를 어떻게 확인할까? | [실제 앱 영상](assets/videos/attendance-demo.mp4) |
-| [나마네페이](https://olabeann2.github.io/portfolio/#namane) | 앱 설치, 가입, 잔액 조건에 따라 결제를 어디로 연결할까? | [결제 분기](js/demos/namane.js) |
-| [말마프렌즈](https://olabeann2.github.io/portfolio/#store) | 판매가와 배송비에 따라 최종 결제 금액이 어떻게 바뀔까? | [주문 금액 계산](js/demos/store.js) |
-| [릴트립](https://olabeann2.github.io/portfolio/#reeltrip) | 예약 확정 전후에 여행자에게 어떤 행동을 허용할까? | [예약과 채팅](js/demos/reeltrip.js) |
+| [렛츠런플레이](https://dabin-lim.com/#pony) · 예약 | 중복 예약 방지, 현장 검표 및 관리자 인증 정책 | 예약률 약 99% · 후속 사업 수주 |
+| [잼핏](https://dabin-lim.com/#jamfit) · 커뮤니티 | 모집글 중심 구조에서 취향 기반 동행 탐색으로 개편 | 메인 진입 직후 이탈률 2.28%p 감소 |
+| [모두의 식물](https://dabin-lim.com/#plants) · AI | 사진 품질에 따른 AI 응답과 50·60대 사용자 경험 설계 | 출시 5주 만에 500명 가입 |
+| [노하우집](https://dabin-lim.com/#knowhow) · 콘텐츠 | 결제월과 환불월이 다를 때의 매출·정산 정책 설계 | 강사 누적 정산액 600만 원 초과 |
+| [Egrit](https://dabin-lim.com/#egrit) · 교육 | 출석 미션과 학습 성취 피드백 설계 | 업데이트 후 새 미션 버튼 클릭 증가 |
+| [NAMANE Pay](https://dabin-lim.com/#namane) · 결제 | 앱 설치·가입·잔액 상태별 결제 예외 흐름 설계 | 화면설계서 및 관리자 정책에 결제 순서 반영 |
+| [말마프렌즈](https://dabin-lim.com/#store) · 커머스 | 기존 기능 재사용 범위, 상품 가격과 배송비 정책 결정 | 개발 3주 만에 굿즈 스토어 출시 |
+| [릴트립](https://dabin-lim.com/#reeltrip) · 여행 | 여행자·메이트 역할별 예약 상태 및 채팅 연결 조건 설계 | 출시 전 · 시안을 통한 정책 검토 |
 
-## 로컬 실행
+## 웹 포트폴리오 설계
 
-HTML, CSS, JavaScript 모듈 기반의 정적 사이트입니다. 빌드나 패키지 설치 없이 저장소 루트에서 실행할 수 있습니다.
+이 사이트 자체도 기획을 실제 인터페이스로 구현하고 검증하는 프로젝트입니다.
+
+| 설계 목적 | 적용한 방식 |
+| --- | --- |
+| 빠른 탐색 | 프로젝트별 요약 및 성과, 상세 화면 바로가기, 자료 유형별 필터 |
+| 정책을 직접 이해 | 입력 조건을 바꾸면 화면과 상태가 달라지는 프로젝트별 시연 |
+| 탐색 맥락 유지 | 브라우저 뒤로 가기, 목록 복귀 시 스크롤·필터·키보드 초점 복원 |
+| 자료 가독성 | 화면설계서 이미지 확대·축소, 이전·다음 자료 전환 |
+| 접근성과 반응형 | 모바일 터치 영역, 키보드 초점 표시, 동작 줄이기 설정 존중 |
+| 문의 진입 장벽 완화 | 첫 화면 커피챗 버튼, 서로 다른 대표 프로젝트 3개 열람 후 안전한 시점에 세션당 한 번 안내, 상세 프로젝트 연동 채용 제안 |
+| 자연스러운 인터랙션 | 짧은 화면 전환, 프로젝트 미리보기, 버튼 피드백 및 커피챗 모션 |
+
+## 기술 구성
+
+| 영역 | 기술 및 구성 |
+| --- | --- |
+| 프런트엔드 | HTML5, CSS, Vanilla JavaScript (ES Modules) |
+| 배포 | GitHub Pages · GitHub Actions · 개인 도메인 `dabin-lim.com` |
+| 데이터 | Supabase — 채용 제안 접수 및 공개 연락 경로 조회 |
+| 검증 | Node.js 기반 정적 검사 및 시뮬레이션 조건 테스트 |
+
+프레임워크나 별도 빌드 단계 없이 실행되는 정적 웹 구조입니다. 시연 로직과 탐색·자료 뷰어·문의 기능을 분리해 수정 범위를 명확히 했습니다. 프로젝트 시연은 실제 서비스에 연결되지 않으며, 예약·결제·OTP 등은 브라우저에서만 재현하는 프로토타입입니다.
+
+<details>
+<summary><strong>프로젝트 구조 및 로컬 실행</strong></summary>
+
+```text
+portfolio/
+├── index.html          # 홈, 프로젝트별 상세, 기획 자료
+├── css/                # 공통 스타일, 반응형, 시연, 연락 UI
+├── js/
+│   ├── main.js         # 초기화
+│   ├── navigation.js   # 해시 기반 탐색, 기록 및 초점 복원
+│   ├── projects.js     # 프로젝트 미리보기
+│   ├── viewer.js       # 기획 자료 확대 뷰어
+│   ├── contact.js      # 채용 제안 및 커피챗
+│   └── demos/          # 프로젝트별 시연 로직
+├── assets/             # 이미지, 아이콘, 영상, PDF
+├── tests/check.mjs     # 정적 및 주요 조건 검사
+└── CNAME               # 사용자 지정 도메인
+```
+
+저장소 루트에서 HTTP 서버를 실행합니다. JavaScript 모듈과 SVG 아이콘이 정상적으로 로드되도록 파일을 직접 열지 않고 아래 주소로 접속합니다.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-[로컬 첫 화면](http://127.0.0.1:8000/) 또는 [예약 시연](http://127.0.0.1:8000/#pony-demo)을 엽니다. 모듈과 SVG 아이콘을 불러오려면 로컬 HTTP 서버로 접속하세요.
+[로컬 첫 화면](http://127.0.0.1:8000/) · [예약 시연](http://127.0.0.1:8000/#pony-demo)
 
-## 코드를 수정할 때
-
-| 수정할 내용 | 파일과 폴더 |
-| --- | --- |
-| 소개 문구, 프로젝트별 본문, 공유 미리보기 | [index.html](index.html)의 `head`와 각 `main[data-page]` |
-| 공통 색상, 글자, 화면 배치 | [base.css](css/base.css), [portfolio.css](css/portfolio.css), [responsive.css](css/responsive.css) |
-| 상단 메뉴, 기획 자료, 시연, 이미지 확대 | [navigation.css](css/navigation.css), [components.css](css/components.css), [demos.css](css/demos.css), [viewer.css](css/viewer.css) |
-| 초기화, 목록 미리보기, 뒤로 가기와 초점 복원 | [main.js](js/main.js), [projects.js](js/projects.js), [navigation.js](js/navigation.js) |
-| 확대, 축소, 이전·다음 자료 이동 | [viewer.js](js/viewer.js) |
-| 시연 상태와 조작, 공통 UI, 프로젝트별 화면 | [demos/index.js](js/demos/index.js), [ui.js](js/demos/ui.js), [프로젝트별 모듈](js/demos/) |
-| 프로젝트 화면과 프로필 사진 | [assets/images/](assets/images/) 아래 프로젝트별 폴더 |
-| 아이콘, 영상, 문서 | [assets/icons/](assets/icons/), [assets/videos/](assets/videos/), [assets/docs/](assets/docs/) |
-
-예를 들어 입장 가능한 시간의 안내를 수정할 때는 [포니 타기 시연](js/demos/pony.js)과 [상세 본문](index.html)의 `#pony-process`를 함께 확인합니다. 프로젝트 ID는 상세 주소, 시연 함수, 아이콘 이름을 연결합니다.
-
-## 검증과 배포
-
-Node.js 20 이상에서 다음 명령으로 내부 링크, 이미지와 문서 경로, 모듈 문법과 주요 시연 조건을 점검합니다.
+Node.js 20 이상에서 내부 링크, 자산 경로, 모듈 문법 및 주요 시연 조건을 점검합니다.
 
 ```sh
 npm test
 ```
 
-- 작은 화면에서는 시연 탭과 상단 메뉴가 겹치지 않는지 확인합니다.
-- 자료를 확대해 본 뒤 뒤로 가기를 누르면 원래 목록과 선택한 필터가 유지되는지 확인합니다.
-- GitHub Pages의 `/portfolio/` 경로에서 동작하도록 정적 파일에는 상대 경로를 사용합니다. 저장소 주소를 바꾸면 공유용 이미지와 대표 주소의 절대 URL도 변경합니다.
+채용 제안 양식은 운영 중인 Supabase와 연결되어 있으므로 로컬에서도 실제 연락처를 입력하거나 테스트 제안을 전송하지 않습니다.
 
-시연은 브라우저 안에서만 동작합니다. 실제 예약, 결제, OTP 인증을 처리하지 않습니다. 채용 제안 양식은 운영 중인 Supabase에 연결됩니다. 로컬에서 입력을 확인할 때도 실제 연락처로 테스트를 전송하지 마세요.
+</details>
 
-## 배포와 채용 제안
+<details>
+<summary><strong>유지보수 및 배포</strong></summary>
 
-- 공개 화면은 GitHub Pages에서 제공합니다. 변경 사항을 main에 병합하면 Pages 빌드가 실행됩니다. GitHub Actions의 pages build and deployment 실행 결과에서 성공 여부를 확인합니다.
-- [채용 제안](https://olabeann2.github.io/portfolio/#contact)은 브라우저에서 바로 작성합니다. 프로젝트 상세에서 열면 관련 프로젝트가 자동으로 선택되며 전송 전에 뺄 수 있습니다.
-- [양식과 전송 처리](js/contact.js)는 공개용 키로 Supabase의 `portfolio_info`와 `portfolio_submit`만 호출합니다. [화면 스타일](css/contact.css)과 [탐색 처리](js/navigation.js)는 따로 관리합니다.
-- 관리자 로그인과 제안함은 별도 주소에서 운영합니다. 접수된 데이터와 서버 비밀 키는 저장소에 포함하지 않습니다. 관리자 화면이나 데이터베이스 정책을 바꿀 때는 해당 서비스에 따로 배포합니다.
+- 본문과 메타데이터: [index.html](index.html)
+- 공통 디자인 및 반응형: [css/base.css](css/base.css), [css/portfolio.css](css/portfolio.css), [css/responsive.css](css/responsive.css)
+- 화면 탐색: [js/navigation.js](js/navigation.js), [js/projects.js](js/projects.js)
+- 프로젝트 시연: [js/demos/](js/demos/)
+- 자료 확대: [js/viewer.js](js/viewer.js)
+- 문의 및 카카오톡 연결: [js/contact.js](js/contact.js), [css/contact.css](css/contact.css)
+- 이미지, 영상, PDF: [assets/](assets/)
+
+변경사항을 `main`에 반영하면 GitHub Pages 배포가 실행됩니다. Actions의 Pages 빌드·배포 결과와 실제 브라우저에서의 접속 및 기능 동작을 별도로 확인합니다.
+
+정적 파일은 상대 경로를 사용합니다. 도메인 변경 시 `CNAME`과 HTML의 대표 주소 및 공유 메타데이터를 함께 점검합니다.
+
+문의 양식은 공개용 키와 제한된 Supabase RPC를 이용합니다. 관리자 제안함과 데이터베이스 정책은 별도로 관리하며, 접수 데이터와 서버 비밀 키는 저장소에 포함하지 않습니다.
+
+</details>
+
+---
+
+**채용 및 협업 문의** · [포트폴리오에서 제안하기](https://dabin-lim.com/#contact)
+
+도메인 전환 또는 인증서 발급 중 웹 접속이 원활하지 않은 경우에도 [PDF 포트폴리오](assets/docs/dabin-lim-portfolio.pdf)는 이 저장소에서 열람할 수 있습니다.
