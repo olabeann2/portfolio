@@ -17,7 +17,8 @@ for (const ref of refs) {
     assert.ok(ids.includes(ref.slice(1)), "Broken section " + ref);
   } else if (!/^[a-z]+:/i.test(ref)) {
     assert(!ref.startsWith("/"), "GitHub Pages requires a project-relative path: " + ref);
-    const [path, fragment] = ref.split("#");
+    const [resource, fragment] = ref.split("#");
+    const [path] = resource.split("?");
     assert(existsSync(join(root, path)), "Missing asset " + path);
     if (fragment) assert(read(path).includes('id="' + fragment + '"'), "Missing icon " + ref);
     localRefs.add(path);
