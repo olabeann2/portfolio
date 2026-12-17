@@ -1,0 +1,6 @@
+main[hidden] {
+  display: block !important;
+}
+.sim:not(.film) {
+  display: none !important;
+}

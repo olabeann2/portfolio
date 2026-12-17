@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="pony" viewBox="0 0 40 40"><rect width="40" height="40" rx="11.5" fill="var(--icon-surface,#F2F5FA)"/>
+<g fill="none" stroke="var(--icon-ink,#364A68)" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round">
+<path d="M11.5 12.5h17a2 2 0 0 1 2 2v2.85a2.65 2.65 0 0 0 0 5.3v2.85a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-2.85a2.65 2.65 0 0 0 0-5.3V14.5a2 2 0 0 1 2-2Z" fill="var(--icon-paper,#FFFFFF)"/>
+<path d="M24 13v2.8m0 3v2.4m0 3V27" stroke="var(--icon-ink,#364A68)"/>
+<path d="m15.3 19.9 2.15 2.05 3.65-4.1" stroke="var(--icon-accent,#5276BB)" stroke-width="1.9"/>
+</g></symbol>
+<symbol id="jamfit" viewBox="0 0 40 40"><rect width="40" height="40" rx="11.5" fill="var(--icon-surface,#F2F5FA)"/>
+<g fill="none" stroke="var(--icon-ink,#364A68)" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17.3 23.8c1.1 2.3 3.5 3.7 6.4 3.7h2.6l3.7 2-.65-4.94a7.12 7.12 0 0 0-4.15-10.02" fill="var(--icon-tint,#E1EBFF)" stroke="var(--icon-accent,#5276BB)"/>
+<path d="M17.25 10.8h2.45a7.3 7.3 0 0 1 0 14.6h-2.45a9.34 9.34 0 0 1-2.72-.4L10 27.25l.85-5.45a7.3 7.3 0 0 1 6.4-11Z" fill="var(--icon-paper,#FFFFFF)"/>
+<g fill="var(--icon-accent,#5276BB)" stroke="none"><circle cx="14.8" cy="18.2" r="1.07"/><circle cx="18.5" cy="18.2" r="1.07"/><circle cx="22.2" cy="18.2" r="1.07"/></g>
+</g></symbol>
+<symbol id="plants" viewBox="0 0 40 40"><rect width="40" height="40" rx="11.5" fill="var(--icon-surface,#F2F5FA)"/>
+<g fill="none" stroke="var(--icon-ink,#364A68)" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round">
+<path d="M19.5 21.15C19.5 14.05 23.4 10.3 30 10.3c0 6.8-3.7 10.85-10.5 10.85Z" fill="var(--icon-tint,#E1EBFF)" stroke="var(--icon-accent,#5276BB)"/>
+<path d="M19.5 22.9c0-5.9-3.15-9.3-9.6-9.3 0 6.05 3.25 9.3 9.6 9.3Z" fill="var(--icon-paper,#FFFFFF)"/>
+<path d="M19.5 29.25v-6.8c0-2.2 1.45-3.93 4.67-6.41M14 29.5h11"/>
+</g></symbol>
+<symbol id="knowhow" viewBox="0 0 40 40"><rect width="40" height="40" rx="11.5" fill="var(--icon-surface,#F2F5FA)"/>
+<g fill="none" stroke="var(--icon-ink,#364A68)" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round">
+<rect x="9.5" y="10.9" width="21" height="15.6" rx="3.15" fill="var(--icon-paper,#FFFFFF)"/>
+<path d="M17.8 15.25 23.55 18.7l-5.75 3.45Z" fill="var(--icon-tint,#E1EBFF)" stroke="var(--icon-accent,#5276BB)"/>
+<path d="M14.3 29.5h11.4" stroke="var(--icon-accent,#5276BB)"/>
+</g></symbol>
+<symbol id="egrit" viewBox="0 0 40 40"><rect width="40" height="40" rx="11.5" fill="var(--icon-surface,#F2F5FA)"/>
+<g fill="none" stroke="var(--icon-ink,#364A68)" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round">
+<rect x="10.5" y="12.25" width="19" height="17.75" rx="3" fill="var(--icon-paper,#FFFFFF)"/>
+<path d="M10.5 17.5h19M15.5 10v4.4m9-4.4v4.4"/>
+<path d="m16.6 23.55 2.35 2.35 4.75-5" stroke="var(--icon-accent,#5276BB)" stroke-width="1.95"/>
+</g></symbol>
+<symbol id="namane" viewBox="0 0 40 40"><rect width="40" height="40" rx="11.5" fill="var(--icon-surface,#F2F5FA)"/>
+<g fill="none" stroke="var(--icon-ink,#364A68)" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round">
+<rect x="9.2" y="12" width="21.6" height="16" rx="3" fill="var(--icon-paper,#FFFFFF)"/>
+<path d="M9.7 16.8h20.6"/>
+<path d="M13.5 23.35h4.8m3.1 0h1.5" stroke="var(--icon-accent,#5276BB)" stroke-width="2"/>
+</g></symbol>
+<symbol id="store" viewBox="0 0 40 40"><rect width="40" height="40" rx="11.5" fill="var(--icon-surface,#F2F5FA)"/>
+<g fill="none" stroke="var(--icon-ink,#364A68)" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12.1 15.3h15.8l1.29 11.12a2.75 2.75 0 0 1-2.74 3.08h-12.9a2.75 2.75 0 0 1-2.74-3.08Z" fill="var(--icon-paper,#FFFFFF)"/>
+<path d="M15.85 17.95v-3.82a4.15 4.15 0 0 1 8.3 0v3.82" stroke="var(--icon-accent,#5276BB)" stroke-width="1.8"/>
+</g></symbol>
+<symbol id="reeltrip" viewBox="0 0 40 40"><rect width="40" height="40" rx="11.5" fill="var(--icon-surface,#F2F5FA)"/>
+<g fill="none" stroke="var(--icon-ink,#364A68)" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round">
+<path d="m29.6 10.25-6.28 19.23a.8.8 0 0 1-1.47.1l-4.02-7.8-7.78-3.97a.8.8 0 0 1 .1-1.47l18.94-6.6a.4.4 0 0 1 .51.51Z" fill="var(--icon-paper,#FFFFFF)"/>
+<path d="m18.9 21.95 8.88-9.01-5.34 15.35Z" fill="var(--icon-tint,#E1EBFF)" stroke="none"/>
+<path d="m17.83 21.78 8.62-8.55" stroke="var(--icon-accent,#5276BB)" stroke-width="1.85"/>
+</g></symbol>
+</svg>

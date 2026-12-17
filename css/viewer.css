@@ -1,0 +1,139 @@
+dialog {
+  border: 0;
+  border-radius: 18px;
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: 12px 18px 18px;
+}
+dialog::backdrop {
+  background: #11141bd1;
+}
+dialog form {
+  text-align: right;
+}
+dialog button {
+  font-size: 0.94rem;
+  font-weight: 600;
+  padding: 5px 8px 12px;
+}
+.zoom img {
+  max-height: 79dvh;
+  max-width: 86vw;
+  object-fit: contain;
+  margin: auto;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  width: min(92vw, 1280px);
+  max-width: 100vw;
+  height: 92vh;
+  height: 92dvh;
+  max-height: 100dvh;
+  border-radius: 18px;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: rgba(10, 17, 31, 0.76);
+}
+.viewer {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  width: 100%;
+}
+.viewer-head,
+.viewer-bar,
+.pager,
+.scaler,
+.viewer button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.viewer-head,
+.viewer-bar {
+  gap: 16px;
+  padding: 13px 24px;
+}
+#viewer-project {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+#viewer-title {
+  line-height: 1.42;
+  font-size: 1.13rem;
+  margin-top: 2px;
+}
+.viewer button {
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  gap: 5px;
+  padding: 0 6px;
+  flex: none;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.viewer button:focus-visible {
+  outline-offset: 0;
+}
+.viewer button[aria-disabled="true"] {
+  color: #8994a6;
+  cursor: default;
+}
+.viewer button:hover:not([aria-disabled="true"]) {
+  background: #eaf0fe;
+  color: var(--blue);
+  opacity: 1;
+}
+.pager,
+.scaler {
+  gap: 8px;
+}
+#viewer-page {
+  text-align: center;
+  min-width: 50px;
+  font-size: 0.96rem;
+  font-weight: 650;
+}
+.viewer-bar {
+  padding-block: 9px;
+}
+.viewer button[data-op="fit"] {
+  min-width: 80px;
+}
+.viewer button[data-op="fit"] svg {
+  color: var(--muted);
+}
+.pager[hidden] + .scaler {
+  margin-inline: auto;
+}
+.zoom {
+  display: flex;
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #f0f2f6;
+  outline-offset: -3px;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.zoom img {
+  max-height: none;
+  max-width: none;
+  flex: none;
+  margin: auto;
+  display: block;
+  user-select: none;
+  cursor: zoom-in;
+}
+.zoom.expanded img {
+  cursor: grab;
+}
+.zoom.moving img {
+  cursor: grabbing;
+}
