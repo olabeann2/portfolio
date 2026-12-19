@@ -471,6 +471,35 @@
     padding: 15px;
   }
 }
+/* Keep the launcher reachable without covering the right edge of the demo. */
+@media screen and (max-width: 510px) {
+  body:has(.local-links:not([hidden]) [data-section="-demo"][aria-current]) #coffee-chat {
+    right: env(safe-area-inset-right, 0px);
+  }
+  body:has(.local-links:not([hidden]) [data-section="-demo"][aria-current]) #coffee-toggle {
+    width: 44px;
+    justify-content: flex-end;
+    padding: 0 1px 0 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  body:has(.local-links:not([hidden]) [data-section="-demo"][aria-current]) #coffee-toggle img {
+    width: 31px;
+    height: 31px;
+    background: white;
+    border: 1px solid white;
+    box-shadow: 0 2px 8px #10284b24, 0 0 0 1px #d4e1f8;
+  }
+  body:has(.local-links:not([hidden]) [data-section="-demo"][aria-current]) #coffee-toggle svg {
+    width: 17px;
+    height: 17px;
+    right: 0;
+    bottom: 3px;
+  }
+  body:has(.local-links:not([hidden]) [data-section="-demo"][aria-current]) #coffee-panel {
+    right: var(--chat-edge);
+  }
+}
 @media screen and (prefers-reduced-motion: no-preference) {
   #coffee-toggle,
   #coffee-kakao {
