@@ -10,7 +10,7 @@ const html = read("index.html");
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
 assert.equal(new Set(ids).size, ids.length, "Two elements use the same ID");
 assert.doesNotMatch(html, /;base64,|<style[\s>]|<script>|\sstyle="/);
-const refs = [...html.matchAll(/\s(?:src|poster|href)="([^"]+)"/g)].map((match) => match[1]);
+const refs = [...html.matchAll(/\s(?:src|poster|href|data)="([^"]+)"/g)].map((match) => match[1]);
 const localRefs = new Set();
 for (const ref of refs) {
   if (ref.startsWith("#")) {
@@ -85,6 +85,30 @@ for (const path of [
 ]) {
   assert.ok(existsSync(join(root, path)), "Missing demo resource " + path);
 }
+// The already-loaded folder and all cards must restart together, even mid-flight.
+const { bindFolderReplay } = await import("../js/cover.js");
+const art = new EventTarget();
+const replay = new EventTarget();
+const tracks = [200, 252, 216].map((delay) => ({
+  effect: { getTiming: () => ({ delay }) },
+  starts: [],
+  play() {
+    this.starts.push(this.currentTime);
+  },
+}));
+bindFolderReplay(art, replay);
+assert.equal(replay.hidden, true);
+art.contentDocument = { contentType: "image/svg+xml", getAnimations: () => tracks };
+art.dispatchEvent(new Event("load"));
+assert.equal(replay.hidden, false);
+for (const time of [2000, 540, 980]) {
+  for (const track of tracks) track.currentTime = time;
+  replay.dispatchEvent(new Event("click"));
+}
+for (const track of tracks) assert.deepEqual(track.starts, [200, 200, 200]);
+art.contentDocument.getAnimations = () => [];
+replay.dispatchEvent(new Event("click"));
+
 const { default: booking } = await import("../js/demos/pony.js");
 assert.match(booking({ slot: 0 }), /10:00은 이미 예약/);
 assert.match(booking({ slot: 2 }), /11:00은 예약할 수/);

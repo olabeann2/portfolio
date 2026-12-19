@@ -911,18 +911,36 @@ figcaption {
 }
 .coverpic {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0 calc(50% - 50vw);
   overflow: hidden;
 }
-.coverpic img {
+.coverpic object {
+  display: block;
   width: 100%;
-  max-width: none;
   height: auto;
+  aspect-ratio: 2700 / 1688;
+  pointer-events: none;
   position: absolute;
-  top: -7.1vw;
+  top: -3.6vw;
+  left: 0;
+}
+.folder-replay {
+  position: absolute;
+  inset: 4% 4% 1% 46%;
+  border-radius: 6%;
+}
+.folder-replay:focus-visible {
+  outline-offset: -4px;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .folder-replay {
+    display: none;
+  }
 }
 .covercopy {
+  position: relative;
+  z-index: 1;
   padding: 3vw 0 3vw 1.1vw;
 }
 .covercopy h1 {
@@ -1120,14 +1138,11 @@ nav .pdf:hover {
   font-weight: 650;
 }
 @media (min-width: 1600px) {
-  .coverpic img {
-    top: -7.3vw;
-  }
   .coverpic {
     inset: 0 calc(50% - 800px);
   }
-  .coverpic img {
-    top: -112px;
+  .coverpic object {
+    top: -58px;
   }
   .cover {
     max-width: 1600px;
@@ -1208,19 +1223,17 @@ nav .pdf:hover {
     position: relative;
     inset: auto;
     margin: 0 calc(50% - 50vw);
-    height: 78vw;
-    z-index: 0;
+    height: 80vw;
   }
-  .coverpic img {
-    width: 173%;
-    left: -76%;
-    top: -14vw;
+  .folder-replay {
+    inset: 2% 3%;
   }
   .coverpic:after {
+    pointer-events: none;
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(#edf4ff 0%, transparent 19%);
+    background: linear-gradient(#edf4ff 0%, transparent 10%);
   }
   .cover {
     background: linear-gradient(#fafcff 0%, #edf4ff 37%);
@@ -1295,27 +1308,8 @@ nav .pdf:hover {
   }
 }
 @media (min-width: 651px) {
-  .coverpic img {
-    top: -3.6vw;
-  }
   .cover > .wrap {
     min-height: min(46.5vw, 744px);
-  }
-}
-@media (min-width: 1600px) {
-  .coverpic img {
-    top: -58px;
-  }
-}
-@media (max-width: 650px) {
-  .coverpic img {
-    top: -8.5vw;
-  }
-  .coverpic {
-    height: 80vw;
-  }
-  .coverpic:after {
-    background: linear-gradient(#edf4ff 0%, transparent 10%);
   }
 }
 @media (max-width: 550px) {

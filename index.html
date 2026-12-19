@@ -36,14 +36,14 @@
     <meta name="twitter:image" content="https://dabin-lim.com/assets/images/home/share.jpg" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/demos.css?v=20261219" />
-    <link rel="stylesheet" href="css/portfolio.css" />
+    <link rel="stylesheet" href="css/portfolio.css?v=1d93e68e" />
     <link rel="stylesheet" href="css/navigation.css?v=5a242a89" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/viewer.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/responsive.css?v=1fc554bb" />
     <link rel="stylesheet" href="css/contact.css?v=d5cce669" />
     <noscript><link rel="stylesheet" href="css/noscript.css?v=20261219" /></noscript>
-    <script type="module" src="js/main.js?v=20261219"></script>
+    <script type="module" src="js/main.js?v=0376db7a"></script>
   </head>
   <body class="portfolio">
     <a class="skip" href="#home" data-skip>본문으로 이동</a>
@@ -159,14 +159,23 @@
               <span>26쪽 · 7.4 MB</span>
             </a>
           </div>
-          <div class="coverpic" aria-hidden="true">
-            <img
-              src="assets/images/home/services-motion.svg"
+          <div class="coverpic">
+            <object
+              data="assets/images/home/services-motion.svg"
+              type="image/svg+xml"
               width="2700"
               height="1688"
-              alt=""
-              fetchpriority="high"
-            />
+              aria-hidden="true"
+              tabindex="-1"
+            >
+              <img src="assets/images/home/services.jpg" alt="" />
+            </object>
+            <button
+              type="button"
+              class="folder-replay"
+              aria-label="프로젝트 폴더 애니메이션 다시 재생"
+              hidden
+            ></button>
           </div>
         </div>
       </section>

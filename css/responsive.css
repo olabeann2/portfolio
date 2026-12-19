@@ -465,7 +465,7 @@
   text-wrap: balance;
 }
 @media (max-width: 650px) {
-  .coverpic img {
+  .coverpic object {
     width: 176%;
     left: -75%;
     top: -9.5vw;
