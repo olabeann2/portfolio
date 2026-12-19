@@ -4,6 +4,8 @@ main[hidden] {
 .sim:not(.film) {
   display: none !important;
 }
+.film [data-role=reset],
+.film [data-role=film],
 .demo-shortcut {
   display: none;
 }

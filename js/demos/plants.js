@@ -1,21 +1,157 @@
-import { tabs, note } from "./ui.js";
-export default function plants(state) {
-  const clear = state.mode;
+import { app, tap, link, check, box, title, muted, hint } from "./ui.js?v=20261219";
+
+const question = "식물을 어떤 방식으로 찾고 싶으세요?";
+const methods = ["", "📷 사진으로 찾기", "🔍 이름으로 찾기"];
+const sample = '<span role="img" class="mp-tree" aria-label="몬스테라 예시 사진"></span>';
+const mine = (text) => '<div class="mp-mine">' + text + "</div>";
+const bot = (text) =>
+  '<div class="mp-person"><span class="mp-avatar" aria-hidden="true"></span>모식이</div><div class="mp-answer">' +
+  text +
+  "</div>";
+const opt = (text, changes) => tap(text, changes, "mp-option");
+const resetChat = { view: 0, method: 0, result: 0, decision: 0, query: "" };
+const guide = `몬스테라에 대해 설명드릴게요!
+${sample}
+<b>몬스테라</b>
+Monstera deliciosa<br>swiss cheese plant · window plant · cut leaf philodendron · fruit salad plant
+<b>🔍 한눈에 보기</b>
+<ul><li>난이도 · 보통 (약간 잘 견딤)</li><li>빛 요구도 · 중간 광도 / 높은 광도</li><li>적정 온도 · 16~20℃</li><li>겨울 최저 온도 · 13℃ 이상</li><li>습도 · 70% 이상</li><li>냄새 · 약함</li><li>물주기<ul><li>봄 · 흙을 촉촉하게 유지 (과습 주의)</li><li>여름 · 흙을 촉촉하게 유지</li><li>가을 · 흙을 촉촉하게 유지</li><li>겨울 · 표면이 말랐을 때 충분히 관수</li></ul></li></ul>
+<b>🌱 비료</b>비료를 보통 요구함 (봄·여름 2주 1회 수용성 비료)
+<b>🪴 토양</b>산성 또는 중성 / 양질토·모래 토양
+<b>🏡 잘 자라는 장소</b>
+<ul><li>거실 창측 (150~300cm)</li><li>발코니 내측 (50~150cm)</li><li>발코니 창측 (0~50cm)</li></ul>
+<b>⚠️ 조심할 점 (병해충)</b><ul><li>응애</li><li>깍지벌레</li><li>가정·온실 반입 시 해충 유입 주의</li></ul>
+<b>💡 TMI POINT</b>몬스테라는 대형 관엽 덩굴식물로 최대 6~8m까지 자랄 수 있어요. 큰 잎의 구멍과 독특한 형태는 폭우와 바람을 견디는 데 도움을 줘요. 직사광선을 피하면 실내에서도 잘 자라요.`;
+export default function plants({
+  view = 0,
+  method = 0,
+  result = 0,
+  decision = 0,
+  saved = 0,
+  water = 0,
+  query = "",
+}) {
+  if (view === 1)
+    return app(
+      "모두의 식물",
+      '<div class="m-cactus">' +
+        tap('<span class="sr-only">대화 시작</span>', resetChat, "m-cactus-start") +
+        tap('<span class="sr-only">대화 목록</span>', { view: 2 }, "m-cactus-list") +
+        "</div>" +
+        tap("모식이와 대화 시작", resetChat) +
+        title("내 식물 · " + saved) +
+        (saved
+          ? box(
+              '<div class="mp-collection">' +
+                sample +
+                "<b>몬스테라</b></div>" +
+                check("물주기", "water", water) +
+                link("관리법 다시 보기", { view: 0, method: 2, result: 1, decision: 0, query: "" }),
+              "m-tasks",
+            )
+          : hint("모식이와 식물을 찾아 내 식물에 추가해 보세요.")) +
+        link("대화 목록", { view: 2 }),
+    );
+  if (view === 2)
+    return app(
+      "대화 목록",
+      tap(
+        "식물을 검색하고 싶어" + muted(result ? "몬스테라" : methods[method] || "모식이와의 대화"),
+        { view: 0 },
+        "m-secondary",
+      ) + tap("새 대화 시작", resetChat),
+      { view: 1 },
+    );
+  const lookup =
+    method === 1
+      ? bot("찾고 싶은 식물의 사진을 보내 주세요.") +
+        (!result ? opt(sample + "예시 사진 보내기", { result: 1, decision: 0 }) : "")
+      : (query && !result ? mine('<span class="mp-query"></span>') : "") +
+        bot("동일 식물명은 나오지 않았어요.<br>혹시 아래에 있나요?") +
+        (!result ? opt("몬스테라", { result: 1, decision: 0, query: "" }) : "");
+  const add = decision
+    ? mine(decision === 1 ? "응!" : "아니!") +
+      bot(decision === 1 ? "몬스테라를 내 식물에 추가했어요." : "알겠어요. 다른 식물도 찾아볼까요?") +
+      (decision === 1 ? opt("내 식물 보기", { view: 1 }) : "") +
+      opt("다시 찾기", resetChat)
+    : saved
+      ? bot("몬스테라는 내 식물에 있어요.") +
+        opt("내 식물 보기", { view: 1 }) +
+        opt("다시 찾기", resetChat)
+      : bot("내 식물에 추가해드릴까요?") +
+        opt("응!", { decision: 1, saved: 1 }) +
+        opt("아니!", { decision: 2 });
   return (
-    tabs(["흐릿한 사진", "증상이 보이는 사진"], clear) +
-    '<div class="paper plant"><div class="leafpic ' +
-    (clear ? "" : "blur") +
-    '"><svg aria-hidden="true" width="108" height="94" viewBox="0 0 120 100"><path d="M26 80C10 43 41 10 99 11Q107 91 26 80" fill="#44923c"/><path d="M26 80Q14 46 99 11L26 80" fill="#70ae40"/><path d="M11 93L86 24M44 63L46 37M58 51L81 54" fill="none" stroke="#2f6b38" stroke-linecap="round" stroke-width="4"/><path d="M78 13Q91 20 99 32L99 11Z" fill="#925027"/><circle cx="80" cy="31" r="5" fill="#bf743f"/></svg></div><small>예시 질문 · 잎 끝이 왜 이럴까요?</small><strong>' +
-    (clear ? "잎 끝에 갈색 부분이 보여요." : "잎 끝이 잘 보이지 않아요.") +
-    "</strong><p>" +
-    (clear
-      ? "건조하거나 물 주는 간격이 영향을 줬을 수 있어요. 흙 상태를 살펴보고 며칠 뒤 같은 잎을 다시 찍어 비교해 보세요."
-      : "아직 원인을 판단하기 어려워요. 밝은 곳에서 잎 끝에 초점을 맞춰 한 장 더 찍어 주세요.") +
-    "</p></div>" +
-    note(
-      clear
-        ? "보이는 증상에 한해 가능한 원인과 다음 관리 행동을 제안합니다."
-        : "정보가 부족할 때는 병명을 추측하지 않고 사진을 다시 요청합니다.",
-    )
+    '<div class="m-app mp-chat"><h3 class="sr-only" tabindex="-1">모식이와 식물 검색</h3>' +
+    tap(
+      '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+      { view: 1 },
+      "mp-close",
+      'aria-label="대화 닫기"',
+    ) +
+    '<div class="mp-log" role="region" tabindex="0" aria-label="모식이와의 대화">' +
+    mine("식물을 검색하고 싶어") +
+    bot(question) +
+    '<div class="mp-options">' +
+    [1, 2].map((i) => opt(methods[i], { method: i, result: 0, decision: 0, query: "" })).join("") +
+    "</div>" +
+    (method ? '<div class="mp-request">' + mine(methods[method]) + lookup + "</div>" : "") +
+    (result
+      ? '<div class="mp-description" tabindex="-1">' +
+        mine(method === 1 ? sample : "몬스테라") +
+        bot(guide) +
+        '</div><div class="mp-decision">' +
+        add +
+        "</div>"
+      : "") +
+    "</div>" +
+    (result
+      ? '<button type="button" class="mp-down" aria-label="대화 맨 아래로" hidden>↓</button>'
+      : "") +
+    '<form class="mp-compose"><input type="text" maxlength="42" autocomplete="off" placeholder="' +
+    (method === 2 && !result ? "식물 이름을 입력해 주세요" : "") +
+    '" aria-label="식물 이름 입력"><button type="submit" aria-label="보내기" hidden>↑</button></form></div>'
   );
 }
+
+plants.bindStage = (stage, s, paint) => {
+  const log = stage.querySelector(".mp-log");
+  if (!log) return;
+  const form = stage.querySelector("form"),
+    field = form.querySelector("input"),
+    send = form.querySelector("button"),
+    down = stage.querySelector(".mp-down");
+  const typed = stage.querySelector(".mp-query");
+  if (typed) typed.textContent = s.query;
+  field.oninput = () => (send.hidden = !field.value.trim());
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const query = field.value.trim();
+    if (!query) return;
+    const found = /^(몬스테라(델리시오사)?|monstera(deliciosa)?)$/i.test(query.replace(/\s/g, ""));
+    paint({ method: 2, result: +found, decision: 0, query: found ? "" : query });
+  };
+  const scroll = () => {
+    if (s.decision || s.query) log.scrollTop = log.scrollHeight;
+    else if (s.result) log.scrollTop = stage.querySelector(".mp-description").offsetTop - 6;
+    else if (s.method) log.scrollTop = Math.max(0, log.scrollHeight - log.clientHeight);
+    if (down) down.hidden = log.scrollHeight - log.scrollTop - log.clientHeight < 45;
+  };
+  if (down) {
+    down.onclick = () => {
+      log.scrollTop = log.scrollHeight;
+      stage.querySelector(".mp-decision button")?.focus({ preventScroll: true });
+    };
+    log.onscroll = () => (down.hidden = log.scrollHeight - log.scrollTop - log.clientHeight < 45);
+  }
+  if (s.result && !s.decision) {
+    stage.querySelector(".mp-description").setAttribute("data-next-focus", "");
+  } else if (s.method) {
+    stage
+      .querySelector(s.decision ? ".mp-decision button" : ".mp-request button")
+      ?.setAttribute("data-next-focus", "");
+  }
+  scroll();
+  const frame = window.requestAnimationFrame(scroll);
+  return () => window.cancelAnimationFrame(frame);
+};

@@ -1,5 +1,5 @@
 import { $, $$, flash } from "./dom.js";
-import { names, shortName, preview } from "./projects.js";
+import { names, shortName, preview } from "./projects.js?v=20261219";
 import { createViewer } from "./viewer.js";
 import { initContact } from "./contact.js";
 
@@ -83,7 +83,7 @@ export function initNavigation() {
       ];
     } else if (!extra) {
       for (const a of sectionNav) a.href = "#" + page.id + a.dataset.section;
-      sectionNav[1].textContent = page.id === "egrit" ? "영상" : "시연";
+      sectionNav[1].textContent = "체험";
       currentSections = [
         [page, sectionNav[0]],
         [byID(page.id + "-demo"), sectionNav[1]],
@@ -95,7 +95,7 @@ export function initNavigation() {
       }
       const together = matchMedia("(min-width:851px)").matches;
       sectionNav[1].hidden = together;
-      sectionNav[0].textContent = together ? (page.id === "egrit" ? "개요·영상" : "개요·시연") : "개요";
+      sectionNav[0].textContent = together ? "개요·체험" : "개요";
       if (matchMedia("(max-width:340px)").matches && where === "methods") {
         loc.querySelector("span").textContent = "목록";
       }

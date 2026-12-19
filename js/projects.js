@@ -9,6 +9,7 @@ export const names = {
   namane: "NAMANE Pay · 임다빈 PM 포트폴리오",
   store: "말마프렌즈 · 임다빈 PM 포트폴리오",
   reeltrip: "릴트립 · 임다빈 PM 포트폴리오",
+  baseball: "승승야구 · 임다빈 PM 포트폴리오",
   more: "더 많은 프로젝트 · 임다빈 PM 포트폴리오",
 };
 export const shortName = (key) => names[key].split(" · 임다빈")[0];

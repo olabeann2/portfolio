@@ -35,7 +35,7 @@ for (const path of modules) {
   execFileSync(process.execPath, ["--check", join(root, path)]);
   const script = read(path);
   for (const [, source] of script.matchAll(/from\s+["'](\.[^"']+)["']/g)) {
-    assert(existsSync(resolve(root, dirname(path), source)), path + " imports " + source);
+    assert(existsSync(resolve(root, dirname(path), source.split("?")[0])), path + " imports " + source);
   }
   for (const [, image] of script.matchAll(/src="(assets\/[^"]+)"/g)) {
     assert(existsSync(join(root, image)), "Missing demo image " + image);
@@ -43,44 +43,98 @@ for (const path of modules) {
 }
 const projects = [...html.matchAll(/data-choice="([\w-]+)"/g)].map((match) => match[1]);
 const shortcuts = [...html.matchAll(/class="demo-shortcut" href="#([\w-]+)-demo"/g)];
-assert.deepEqual(shortcuts.map((match) => match[1]), projects.slice(0, 3));
-assert.match(html, /class="cover-pdf" href="assets\/docs\/dabin-lim-portfolio.pdf" download=/);
+assert.deepEqual(
+  shortcuts.map((match) => match[1]),
+  projects.slice(0, 3),
+);
+assert.match(html, /class="cover-pdf"\s+href="assets\/docs\/dabin-lim-portfolio.pdf"\s+download=/);
 for (const name of projects) {
   for (const suffix of ["", "-demo", "-process", "-evidence"])
     assert(ids.includes(name + suffix), name + suffix);
-  if (name === "egrit") continue;
+  assert(html.includes('id="' + name + '-stage" data-type="' + name + '"'), "Missing demo " + name);
   const { default: render } = await import("../js/demos/" + name + ".js");
-  const initial = {
-    mode: 0,
-    step: 0,
-    region: 1,
-    hours: 1,
-    theme: 0,
-    refund: 30000,
-    price: 0,
-    delivery: 0,
-    balance: 0,
-    chat: 0,
-  };
-  for (const state of [initial, { ...initial, mode: 1, step: 1 }]) {
-    const example = render(state);
-    assert.match(example, /class="paper/);
-    assert.doesNotMatch(example, /undefined|NaN/);
-  }
+  const initial = render({});
+  assert.match(initial, /class="m-app/);
+  assert.match(initial, name === "baseball" ? /data-daily-baseball/ : /data-set=/);
+  assert.doesNotMatch(initial, /undefined|NaN/);
+}
+for (const [, ref] of read("css/demos.css").matchAll(/url\("([^"]+)"\)/g)) {
+  assert(existsSync(resolve(root, "css", ref)), "Missing demo asset " + ref);
 }
 
+// Every project can be entered directly by hash on mobile.
+assert.equal(projects.length, 9);
+assert.equal(new Set(projects).size, projects.length);
+assert.ok(html.includes("프로젝트 " + projects.length + "건"));
+for (const slug of projects) {
+  assert.ok(html.includes('href="#' + slug + '-demo"'), "Missing shortcut for " + slug);
+  assert.ok(html.includes('data-scene="' + slug + '"'), "Missing desktop preview for " + slug);
+}
+const baseballSource = read("js/demos/baseball.js");
+const teamLogos = [...baseballSource.matchAll(/logo:\s*"(assets\/images\/baseball\/[^"]+\.png)"/g)].map(
+  (match) => match[1],
+);
+assert.equal(new Set(teamLogos).size, 10);
+for (const path of [
+  ...teamLogos,
+  "css/baseball.css",
+  "assets/fonts/daily-jua.woff",
+  "assets/fonts/Jua-OFL.txt",
+  "assets/images/baseball/seunggu.png",
+  "assets/videos/knowhow-sample.mp4",
+]) {
+  assert.ok(existsSync(join(root, path)), "Missing demo resource " + path);
+}
 const { default: booking } = await import("../js/demos/pony.js");
-assert.match(booking({ mode: 0, step: 0 }), /10:00은 이미 예약/);
-assert.match(booking({ mode: 0, step: 0 }), /data-set="step" data-v="1">11:00/);
-assert.match(booking({ mode: 0, step: 1 }), /11:00은 예약할 수/);
-assert.match(booking({ mode: 0, step: 1 }), /data-set="mode" data-v="1">입장 티켓 체험하기/);
-assert.match(booking({ mode: 1, step: 0 }), /입장 대기/);
-assert.match(booking({ mode: 1, step: 2 }), /입장 종료/);
-assert.match(booking({ mode: 1, step: 1 }), /입장 가능/);
-assert.match(booking({ mode: 2, step: 0 }), /OTP/);
+assert.match(booking({ slot: 0 }), /10:00은 이미 예약/);
+assert.match(booking({ slot: 2 }), /11:00은 예약할 수/);
+assert.match(booking({ date: 1, slot: 0 }), /10:00은 예약할 수/);
+assert.match(booking({ view: 1, qty: 3, discount: 1 }), /10,000원/);
+for (const [gate, label] of ["입장 대기", "입장 가능", "입장 종료"].entries()) {
+  const ticket = booking({ view: 3, gate });
+  assert.match(ticket, new RegExp(label));
+  assert.equal(ticket.includes("is-live"), gate === 1);
+}
+assert.match(booking({ view: 3, gate: 1, booked: 1, slot: 2 }), /10:40/);
+assert.match(booking({ view: 4, otp: 1 }), /번호가 일치하지/);
+assert.match(booking({ view: 4, otp: 2 }), /OTP/);
 const { default: shop } = await import("../js/demos/store.js");
-assert.match(shop({ price: 0, delivery: 0 }), /32,000원/);
-assert.match(shop({ price: 1, delivery: 1 }), /34,000원/);
+assert.match(shop({ view: 2, terms: 1 }), /disabled[^>]*>32,000원 결제하기/);
+assert.doesNotMatch(shop({ view: 2, terms: 1, privacy: 1 }), /disabled/);
+assert.match(shop({ view: 4, price: 1, delivery: 1 }), /34,000원.*32,000원/s);
+const { default: jamfit } = await import("../js/demos/jamfit.js");
+assert.match(jamfit({ view: 4 }), /검색에서 숨김/);
+assert.match(jamfit({ view: 4, theme: 2 }), /검색에 표시/);
+const { default: plants } = await import("../js/demos/plants.js");
+assert.match(plants({}), /식물을 어떤 방식으로 찾고 싶으세요/);
+assert.match(plants({ method: 2 }), /동일 식물명/);
+assert.match(plants({ method: 2, result: 1 }), /내 식물에 추가해드릴까요/);
+assert.match(plants({ method: 1 }), /예시 사진 보내기/);
+const { default: revenue } = await import("../js/demos/knowhow.js");
+assert.match(revenue({}), /kh-player/);
+assert.match(revenue({ view: 5 }), /책갈피/);
+assert.match(revenue({ view: 3, refund: 30000 }), /70,000원/);
+assert.doesNotMatch(revenue({ view: 3, refund: 30000, month: 1 }), /70,000원/);
+const { default: attendance } = await import("../js/demos/egrit.js");
+assert.match(attendance({ view: 1, day: 2 }), /출석 미션 완료/);
+const { default: pay } = await import("../js/demos/namane.js");
+assert.match(pay({ view: 3 }), /5,000원이 부족/);
+assert.match(pay({ view: 5, method: 2 }), /25,000원.*신용카드.*5,000원/s);
+assert.match(pay({ view: 5, card: 1 }), /10,000원/);
+const { default: trip } = await import("../js/demos/reeltrip.js");
+assert.equal((trip({ view: 9 }).match(/class="review-photo-pin/g) || []).length, 3);
+assert.match(trip({ view: 10, saved: 1 }), /서울숲/);
+const { default: baseball } = await import("../js/demos/baseball.js");
+assert.equal(typeof baseball.bindStage, "function");
+assert.match(baseball({}), /data-daily-baseball/);
+assert.match(booking({ view: 3, gate: 1, booked: 1, qty: 3, discount: 1 }), /할인 증빙 검토 필요/);
+assert.doesNotMatch(
+  booking({ view: 3, gate: 1, booked: 1, existing: 1, discount: 1 }),
+  /할인 증빙 검토 필요/,
+);
+assert.doesNotMatch(trip({ view: 1 }), /일정·만남 문의/);
+assert.match(trip({ view: 3 }), /일정·만남 문의/);
+assert.match(trip({ view: 4, noRoom: 1 }), /채팅 목록/);
 
 console.log(
   "Verified",
