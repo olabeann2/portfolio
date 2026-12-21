@@ -126,29 +126,18 @@ for (const path of [
 ]) {
   assert.ok(existsSync(join(root, path)), "Missing demo resource " + path);
 }
-// The already-loaded folder and all cards must restart together, even mid-flight.
-const { bindFolderReplay } = await import("../js/cover.js");
-const art = new EventTarget();
-const replay = new EventTarget();
-const tracks = [200, 252, 216].map((delay) => ({
-  effect: { getTiming: () => ({ delay }) },
-  starts: [],
-  play() {
-    this.starts.push(this.currentTime);
-  },
-}));
-bindFolderReplay(art, replay);
-assert.equal(replay.hidden, true);
-art.contentDocument = { contentType: "image/svg+xml", getAnimations: () => tracks };
-art.dispatchEvent(new Event("load"));
-assert.equal(replay.hidden, false);
-for (const time of [2000, 540, 980]) {
-  for (const track of tracks) track.currentTime = time;
-  replay.dispatchEvent(new Event("click"));
+// The first paint is an ordinary image, independent of the optional motion file.
+assert.doesNotMatch(intro, /<object\b/);
+assert.match(intro, /<picture>[\s\S]*?<img src="assets\/images\/home\/folder\.webp"/);
+assert.match(intro, /prefers-reduced-motion: reduce[\s\S]*?folder-open\.webp/);
+for (const path of ["folder.webp", "folder-open.webp", "services-motion.svg"]) {
+  assert.ok(existsSync(join(root, "assets/images/home", path)));
 }
-for (const track of tracks) assert.deepEqual(track.starts, [200, 200, 200]);
-art.contentDocument.getAnimations = () => [];
-replay.dispatchEvent(new Event("click"));
+const motion = read("assets/images/home/services-motion.svg");
+assert.match(motion, /viewBox="1140 0 1620 1500"/);
+assert.equal(motion.match(/class="service"/g).length, 12);
+assert.doesNotMatch(motion, /art-bg/);
+await import("./folder.mjs");
 
 const { default: booking } = await import("../js/demos/pony.js");
 assert.match(booking({ slot: 0 }), /10:00은 이미 예약/);

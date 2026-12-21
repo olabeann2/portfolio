@@ -42,10 +42,10 @@
     <link rel="stylesheet" href="css/viewer.css" />
     <link rel="stylesheet" href="css/responsive.css?v=dc808d90" />
     <link rel="stylesheet" href="css/contact.css?v=4211e644" />
-    <link rel="stylesheet" href="css/profile.css?v=a5973f8d" />
+    <link rel="stylesheet" href="css/profile.css?v=890c65a6" />
     <link rel="stylesheet" href="css/awards.css?v=2aab192e" />
     <noscript><link rel="stylesheet" href="css/noscript.css?v=df8967a6" /></noscript>
-    <script type="module" src="js/main.js?v=c8c49d9c"></script>
+    <script type="module" src="js/main.js?v=df2ff4d3"></script>
   </head>
   <body class="portfolio">
     <a class="skip" href="#profile" data-skip>본문으로 이동</a>
@@ -282,16 +282,14 @@
         <div class="work-panel">
           <div class="folder-slot">
             <div class="profile-folder" id="showcase">
-              <object
-                data="assets/images/home/services-motion.svg"
-                data-viewport="1140 0 1620 1500"
-                type="image/svg+xml"
-                aria-hidden="true"
-                tabindex="-1"
-              ></object>
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/home/folder-open.webp" />
+                <img src="assets/images/home/folder.webp" width="864" height="800" alt="" />
+              </picture>
               <button
                 type="button"
                 class="folder-replay"
+                data-motion="assets/images/home/services-motion.svg?v=0e43aa49"
                 aria-label="프로젝트 폴더 애니메이션 다시 재생"
                 hidden
               ></button>

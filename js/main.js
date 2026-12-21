@@ -1,11 +1,11 @@
 import { bindPreviews } from "./projects.js?v=707b7fe3";
 import { initDemos } from "./demos/index.js?v=20261219";
 import { initNavigation } from "./navigation.js?v=76554fe5";
-import { bindFolderReplay } from "./cover.js?v=6ce11103";
+import { bindFolderReplay } from "./cover.js?v=a444e275";
 import { initProfile, initProfileLikes } from "./profile.js?v=d09583e9";
 
 for (const folder of document.querySelectorAll(".profile-folder")) {
-  bindFolderReplay(folder.querySelector("object"), folder.querySelector(".folder-replay"));
+  bindFolderReplay(folder);
 }
 bindPreviews();
 initDemos();
