@@ -520,23 +520,26 @@
   padding-top: 1px;
 }
 #profile .bio-title h2 {
-  font-size: clamp(1.27rem, 1.93vw, 1.67rem);
-  line-height: 1.55;
-  letter-spacing: -0.04em;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  line-height: 1.4;
+}
+#profile .bio-lead {
+  margin-top: 22px;
+  font-size: clamp(1.06rem, 1.52vw, 1.25rem);
+  line-height: 1.58;
+  letter-spacing: -0.035em;
+  font-weight: 660;
 }
 #profile .mark {
-  font-size: 1.44em;
-  line-height: 1.4;
   display: inline-block;
   position: relative;
-  margin: 0 0 17px -0.32em;
   color: var(--blue);
 }
 #profile .mark svg {
   position: absolute;
-  inset: auto 8% -4px 9%;
+  inset: auto auto -4px 0;
   height: 9px;
-  width: 82%;
+  width: 96%;
 }
 #profile .bio .text-link {
   margin-top: 24px;
@@ -968,9 +971,6 @@ footer .cover-pdf {
   .profile-figure {
     --reaction-height: 44px;
   }
-  #profile .bio-title h2 {
-    font-size: 1.22rem;
-  }
   .profile-story {
     --slot: 190px;
   }
@@ -1095,11 +1095,11 @@ footer .cover-pdf {
     display: contents;
   }
   #profile .bio-title h2 {
-    font-size: clamp(1.25rem, 5.5vw, 1.62rem);
+    font-size: clamp(1.75rem, 7.8vw, 2.18rem);
   }
-  #profile .mark {
-    font-size: 1.42em;
-    margin-bottom: 11px;
+  #profile .bio-lead {
+    margin-top: 18px;
+    font-size: clamp(1.08rem, 4.7vw, 1.25rem);
   }
   #profile .bio .text-link {
     order: 1;
