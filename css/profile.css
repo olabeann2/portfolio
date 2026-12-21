@@ -954,7 +954,10 @@
     gap: 4px;
   }
   .mast .global-links nav {
-    gap: 2px;
+    gap: clamp(0px, 8vw - 26px, 4px);
+  }
+  .mast .global-links .navprocess {
+    margin-inline-start: 10px;
   }
   header:not(.detail-nav) .global-links:not([hidden]) ~ .pitch-nav {
     width: 44px;
