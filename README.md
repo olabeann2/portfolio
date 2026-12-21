@@ -4,7 +4,7 @@
 
 교육, 결제, 예약, 커머스, 커뮤니티 서비스를 기획해 온 PM·서비스 기획자 임다빈입니다. 사용자 조사와 문제 정의에서 시작해 MVP 설계, 화면·운영 정책, 개발 협업, QA, 출시 및 성과 검증까지 제품의 전 과정을 경험했습니다. 프로토타입을 직접 제작해 이해관계자의 합의를 이끌고, 사업 기회와 제품 요구사항을 구체화합니다.
 
-**[웹 포트폴리오](https://dabin-lim.com/) · [포트폴리오 PDF (26쪽)](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://dabin-lim.com/#contact)**
+**[웹 포트폴리오](https://dabin-lim.com/) · [임다빈 소개](https://dabin-lim.com/#profile) · [포트폴리오 PDF (26쪽)](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://dabin-lim.com/#contact)**
 
 ![임다빈 PM · 서비스 기획 포트폴리오](assets/images/home/share.jpg)
 
@@ -19,6 +19,7 @@
 
 완성된 화면만 나열하는 대신, **어떤 문제를 발견했고, 어떤 정책과 선택으로 해결했는지** 확인할 수 있도록 구성했습니다.
 
+- **[임다빈 소개](https://dabin-lim.com/#profile)** — 일하는 방식과 관심사, 첫 화면과 합산되는 프로필 좋아요
 - **9개 대표 프로젝트** — 문제 정의, 기획 의사결정, 담당 역할, 결과 및 기획 자료
 - **9개 인터랙티브 시연 + 1개 실제 앱 영상** — 프로젝트별 화면과 사용자 흐름 체험
 - **기획 산출물 11건** — 화면 설계, 운영 정책, QA 및 검증·분석 자료를 유형별로 탐색
@@ -65,7 +66,7 @@
 | --- | --- |
 | 프런트엔드 | HTML5, CSS, Vanilla JavaScript (ES Modules) |
 | 배포 | GitHub Pages · GitHub Actions · 개인 도메인 `dabin-lim.com` |
-| 데이터 | Supabase — 채용 제안 접수 및 공개 연락 경로 조회 |
+| 데이터 | Supabase — 프로필 좋아요 집계, 채용 제안 접수 및 공개 연락 경로 조회 |
 | 검증 | Node.js 기반 정적 검사 및 시뮬레이션 조건 테스트 |
 
 프레임워크나 별도 빌드 단계 없이 실행되는 정적 웹 구조입니다. 시연 로직과 탐색·자료 뷰어·문의 기능을 분리해 수정 범위를 명확히 했습니다. 프로젝트 시연은 실제 서비스에 연결되지 않으며, 예약·결제·OTP 등은 브라우저에서만 재현하는 프로토타입입니다.
@@ -75,7 +76,7 @@
 
 ```text
 portfolio/
-├── index.html          # 홈, 프로젝트별 상세, 기획 자료
+├── index.html          # 홈, 소개, 프로젝트별 상세, 기획 자료
 ├── css/                # 공통 스타일, 반응형, 시연, 연락 UI
 ├── js/
 │   ├── main.js         # 초기화
@@ -103,7 +104,7 @@ Node.js 20 이상에서 내부 링크, 자산 경로, 모듈 문법 및 주요 �
 npm test
 ```
 
-채용 제안 양식은 운영 중인 Supabase와 연결되어 있으므로 로컬에서도 실제 연락처를 입력하거나 테스트 제안을 전송하지 않습니다.
+좋아요와 채용 제안 양식은 운영 중인 Supabase와 연결되어 있으므로 로컬에서도 실제 연락처를 입력하거나 테스트 제안을 전송하지 않습니다.
 
 </details>
 
@@ -112,6 +113,7 @@ npm test
 
 - 본문과 메타데이터: [index.html](index.html)
 - 공통 디자인 및 반응형: [css/base.css](css/base.css), [css/portfolio.css](css/portfolio.css), [css/responsive.css](css/responsive.css)
+- 소개 및 좋아요 — [css/profile.css](css/profile.css), [js/profile.js](js/profile.js), [js/api.js](js/api.js)
 - 화면 탐색: [js/navigation.js](js/navigation.js), [js/projects.js](js/projects.js)
 - 프로젝트 시연: [js/demos/](js/demos/)
 - 자료 확대: [js/viewer.js](js/viewer.js)
@@ -121,6 +123,8 @@ npm test
 변경사항을 `main`에 반영하면 GitHub Pages 배포가 실행됩니다. Actions의 Pages 빌드·배포 결과와 실제 브라우저에서의 접속 및 기능 동작을 별도로 확인합니다.
 
 정적 파일은 상대 경로를 사용합니다. 도메인 변경 시 `CNAME`과 HTML의 대표 주소 및 공유 메타데이터를 함께 점검합니다.
+
+첫 화면과 소개 화면은 Supabase RPC `portfolio_profile_like`로 같은 수치를 표시합니다. 집계 기준은 공인 IP 하나당 유효한 좋아요 한 건입니다. 전용 비공개 테이블에 서버 키로 변환한 IP와 취소용 난수의 검증값을 저장하고, IP별 고유 제약으로 동시 요청도 한 번만 반영합니다. 최초 브라우저에서 같은 IP로 취소하면 해당 행이 삭제됩니다. 공유 네트워크는 한 건으로 합산될 수 있으며 네트워크가 바뀌면 별도로 집계될 수 있습니다.
 
 문의 양식은 공개용 키와 제한된 Supabase RPC를 이용합니다. 관리자 제안함과 데이터베이스 정책은 별도로 관리하며, 접수 데이터와 서버 비밀 키는 저장소에 포함하지 않습니다.
 

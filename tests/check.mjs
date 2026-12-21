@@ -62,6 +62,15 @@ for (const [, ref] of read("css/demos.css").matchAll(/url\("([^"]+)"\)/g)) {
   assert(existsSync(resolve(root, "css", ref)), "Missing demo asset " + ref);
 }
 
+// The cover and introduction display the same server-side profile reaction.
+assert.match(html, /<main id="profile"[^>]*data-page="profile"/);
+assert.match(html, /href="#profile">소개/);
+assert.equal(html.match(/class="profile-like"/g)?.length, 2);
+assert.equal(html.match(/class="like-count"/g)?.length, 2);
+const { names } = await import("../js/projects.js");
+assert.match(names.profile, /임다빈/);
+assert.match(read("js/profile.js"), /rpc\("portfolio_profile_like"/);
+
 // Every project can be entered directly by hash on mobile.
 assert.equal(projects.length, 9);
 assert.equal(new Set(projects).size, projects.length);

@@ -1,7 +1,7 @@
 import { $, $$, flash } from "./dom.js";
-import { names, shortName, preview } from "./projects.js?v=20261219";
+import { names, shortName, preview } from "./projects.js?v=a965849c";
 import { createViewer } from "./viewer.js";
-import { initContact } from "./contact.js";
+import { initContact } from "./contact.js?v=d47b3eb4";
 
 export function initNavigation() {
   const selectProject = initContact();
@@ -51,7 +51,8 @@ export function initNavigation() {
     }
   }
   function refreshNav(page) {
-    const detail = page !== home,
+    const profile = page.id === "profile",
+      detail = page !== home && !profile,
       extra = page.id === "more";
     $(".global-links").hidden = detail;
     $(".local-links").hidden = !detail;
@@ -73,12 +74,14 @@ export function initNavigation() {
       $(".here").textContent = shortName(page.id);
       $(".here").href = "#" + page.id;
     }
-    if (!detail) {
+    if (profile) {
+      currentSections = [[page, frontNav[0]]];
+    } else if (!detail) {
       currentSections = [
-        [$("#work"), frontNav[0]],
-        [$("#others"), frontNav[0]],
-        [$("#methods"), frontNav[1]],
-        [$("#about"), frontNav[2]],
+        [$("#work"), frontNav[1]],
+        [$("#others"), frontNav[1]],
+        [$("#methods"), frontNav[2]],
+        [$("#about"), frontNav[3]],
         [$("#contact"), $(".pitch-nav")],
       ];
     } else if (!extra) {
@@ -131,7 +134,7 @@ export function initNavigation() {
     document.title = names[page.id];
     $("[data-top]").href = "#" + page.id;
     $("[data-skip]").href = "#" + page.id;
-    if (page !== home && page.id !== "more") preview(page.id);
+    if (page.matches(".detail")) preview(page.id);
     refreshNav(page);
     const previous = restore && focusables[state.mark];
     const valid = previous && previous.getClientRects().length;
@@ -160,7 +163,7 @@ export function initNavigation() {
       (a.hasAttribute("data-return") || a.classList.contains("listlink"));
     remember(a);
     let nextOrigin = origin;
-    if (to === home) nextOrigin = null;
+    if (to === home || to.id === "profile") nextOrigin = null;
     else if (from === home) {
       const area = a.closest("#methods,#others,#work")?.id || "work";
       nextOrigin = {
@@ -173,7 +176,7 @@ export function initNavigation() {
     } else if (to !== from) nextOrigin = null;
     const next = returnTo ? { ...origin, origin: null } : { filter, origin: nextOrigin };
     if (id === "contact") {
-      if (from !== home && from.id !== "more") next.project = shortName(from.id);
+      if (from.matches(".detail")) next.project = shortName(from.id);
       else if (location.hash === "#contact") next.project = history.state?.project;
     }
     const url = "#" + id;

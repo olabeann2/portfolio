@@ -36,14 +36,15 @@
     <meta name="twitter:image" content="https://dabin-lim.com/assets/images/home/share.jpg" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/demos.css?v=20261219" />
-    <link rel="stylesheet" href="css/portfolio.css?v=4cf5bda9" />
+    <link rel="stylesheet" href="css/portfolio.css?v=f0d96baa" />
     <link rel="stylesheet" href="css/navigation.css?v=5a242a89" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/viewer.css" />
     <link rel="stylesheet" href="css/responsive.css?v=a4c6571c" />
     <link rel="stylesheet" href="css/contact.css?v=d5cce669" />
+    <link rel="stylesheet" href="css/profile.css?v=93f5d163" />
     <noscript><link rel="stylesheet" href="css/noscript.css?v=20261219" /></noscript>
-    <script type="module" src="js/main.js?v=0376db7a"></script>
+    <script type="module" src="js/main.js?v=17584301"></script>
   </head>
   <body class="portfolio">
     <a class="skip" href="#home" data-skip>본문으로 이동</a>
@@ -55,6 +56,7 @@
             <span>Product Manager</span>
           </a>
           <nav aria-label="주요 메뉴">
+            <a href="#profile">소개</a>
             <a href="#work">프로젝트</a>
             <a href="#methods" class="navprocess">
               기획 자료
@@ -128,7 +130,28 @@
               <br />
               <span>사업 기회로 바꿉니다.</span>
             </h1>
-            <p class="cover-byline">PM · 서비스 기획자 <strong>임다빈</strong></p>
+            <div class="cover-identity">
+              <p class="cover-byline">PM · 서비스 기획자 <strong>임다빈</strong></p>
+              <button
+                class="profile-like"
+                type="button"
+                aria-label="임다빈님에게 좋아요"
+                aria-pressed="false"
+                hidden
+              >
+                <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20.7C10.7 19.8 2.3 14.4 2.3 8.7A5.5 5.5 0 0 1 12 5.2a5.5 5.5 0 0 1 9.7 3.5c0 5.7-8.4 11.1-9.7 12Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="like-label">좋아요</span>
+                <span class="like-count">…</span>
+                <span class="like-thanks" aria-hidden="true" hidden>고마워요!</span>
+              </button>
+            </div>
             <dl class="cover-results" aria-label="주요 성과">
               <div>
                 <dt>신규 서비스</dt>
@@ -780,6 +803,12 @@
           <div>
             <p class="eyebrow">PM · 서비스기획</p>
             <h2>임다빈</h2>
+            <a href="#profile" class="bio-profile-link">
+              임다빈 소개 보기
+              <svg class="ui-icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="assets/icons/ui.svg#forward" />
+              </svg>
+            </a>
             <p>
               직접 만든 웹 프로토타입으로 포니 체험 사전 예약을 시연해 한국마사회 사업을 수주했습니다.
               사용자 예약 화면과 관리자 프로그램을 기획하고, 후속 의뢰를 받아 굿즈 스토어까지
@@ -972,6 +1001,83 @@
             </div>
           </div>
         </div>
+      </section>
+    </main>
+
+    <!-- profile -->
+    <main id="profile" data-role="main" data-page="profile" tabindex="-1" hidden>
+      <section class="profile-intro" aria-labelledby="profile-title">
+        <div class="wrap profile-layout">
+          <div class="profile-greeting">
+            <p>PM · 서비스 기획자</p>
+            <h1 id="profile-title">안녕하세요,<br /><span>임다빈</span>입니다.</h1>
+          </div>
+          <img
+            class="profile-portrait"
+            src="assets/images/home/dabin-lim.jpg"
+            alt="임다빈 프로필 사진"
+            width="1535"
+            height="2048"
+            loading="lazy"
+          />
+          <div class="profile-copy">
+            <p>
+              저는 회의에서 “이렇게요?” 하고 화면을 그려 보길 좋아해요.
+              같은 말을 듣고도 서로 다른 장면을 떠올릴 때가 많거든요.
+            </p>
+            <p>
+              심리학과 미디어기술콘텐츠학을 전공했고, 지금은 컴퓨터과학을 공부하고 있어요.
+              사람이 왜 망설이는지, 그 순간을 바꾸려면 어떻게 구현해야 하는지 둘 다 궁금해요.
+            </p>
+            <div class="profile-reaction">
+              <button
+                class="profile-like"
+                type="button"
+                aria-label="임다빈님에게 좋아요"
+                aria-pressed="false"
+                hidden
+              >
+                <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20.7C10.7 19.8 2.3 14.4 2.3 8.7A5.5 5.5 0 0 1 12 5.2a5.5 5.5 0 0 1 9.7 3.5c0 5.7-8.4 11.1-9.7 12Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="like-label">좋아요</span>
+                <span class="like-count">…</span>
+                <span class="like-thanks" aria-hidden="true" hidden>고마워요!</span>
+              </button>
+              <span class="like-rule">같은 IP에서는 한 번만 집계돼요.</span>
+            </div>
+            <details class="like-info">
+              <summary>좋아요 집계 방식</summary>
+              <p>
+                첫 화면과 소개 페이지의 좋아요는 합산해요. 같은 인터넷을 쓰면 여러 기기가 한 IP를
+                공유할 수 있어요. 중복 방지를 위해 좋아요를 누를 때 IP를 비밀 키로 변환한 값과
+                취소 확인용 값을 저장해요. 같은 IP에서 처음 누른 브라우저로 다시 누르면
+                해당 기록이 삭제돼요. 브라우저 저장 데이터를 지우면 취소가 어려울 수 있어요.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="wrap profile-notes" aria-labelledby="profile-notes-title">
+        <h2 id="profile-notes-title">제가 일하는 방식<span>.</span></h2>
+        <div>
+          <article>
+            <h3>직접 해 보면서 이야기해요.</h3>
+            <p>한국마사회에 온라인 예약을 제안할 때, 담당자가 체험을 고르고 결제까지 해 볼 수 있도록 웹 프로토타입을 만들었어요.</p>
+            <a href="#pony-demo">예약 서비스 체험하기 <span aria-hidden="true">→</span></a>
+          </article>
+          <article>
+            <h3>예외 상황도 미리 물어봐요.</h3>
+            <p>“이번 달에 결제하고 다음 달에 환불하면 누구의 정산에서 빠질까요?” 이런 질문을 팀과 함께 풀고, 결정한 기준을 문서에 남겨요.</p>
+            <a href="#methods">기획 자료 보기 <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <a href="#about" class="profile-career">경력과 학력 보기 <span aria-hidden="true">→</span></a>
       </section>
     </main>
 
