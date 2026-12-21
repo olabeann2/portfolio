@@ -954,16 +954,50 @@ figcaption {
 .covercopy h1 span {
   color: var(--blue);
 }
-.covercopy p {
-  font-size: clamp(1.02rem, 1.4vw, 1.52rem);
-  line-height: 1.85;
-  color: #355276;
-  margin: 2.5vw 0;
-}
-.covercopy strong {
-  font-size: 1.27em;
+.cover-byline {
+  margin-top: clamp(22px, 2.45vw, 40px);
+  font-size: clamp(1.375rem, 2.25vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.32;
   color: var(--ink);
-  letter-spacing: -0.048em;
+}
+.cover-byline strong {
+  font-size: 1.12em;
+  font-weight: 850;
+  background: linear-gradient(transparent 74%, #c8deff 74%);
+}
+.cover-results {
+  display: flex;
+  align-items: center;
+  margin-block: clamp(9px, 0.8vw, 14px) clamp(24px, 2.5vw, 40px);
+  font-size: clamp(0.9rem, 1.62vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+  color: #233e62;
+}
+.cover-results > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.28em;
+}
+.cover-results > div + div {
+  position: relative;
+  padding-inline-start: 0.75em;
+  margin-inline-start: 0.75em;
+}
+.cover-results > div + div::before {
+  content: "";
+  position: absolute;
+  inset: 16% auto 16% 0;
+  width: 1px;
+  background: #9fb7d8;
+}
+.cover-results dd {
+  font-size: 1.08em;
+  font-weight: 800;
+  color: var(--blue);
 }
 .covercopy a {
   display: inline-block;
@@ -1153,10 +1187,6 @@ nav .pdf:hover {
   .covercopy h1 {
     font-size: 4.55vw;
   }
-  .covercopy p {
-    font-size: 1.8vw;
-    margin-block: 3vw;
-  }
   .covercopy a {
     font-size: 0.93rem;
     padding: 12px 19px;
@@ -1246,9 +1276,12 @@ nav .pdf:hover {
   .covercopy h1 {
     font-size: 8.1vw;
   }
-  .covercopy p {
-    font-size: clamp(0.94rem, 3.85vw, 1.05rem);
-    margin-block: 20px;
+  .cover-byline {
+    font-size: clamp(1.3rem, 6.1vw, 1.85rem);
+  }
+  .cover-results {
+    font-size: clamp(1rem, 3.85vw, 1.25rem);
+    margin-block: 12px 22px;
   }
   .covercopy a {
     font-size: 0.93rem;

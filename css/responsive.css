@@ -447,7 +447,7 @@
   }
 }
 /* Keep short Korean phrases together on a narrow screen. */
-.covercopy p,
+.cover-byline,
 .story > p,
 .story dd,
 .intro > p,
@@ -458,7 +458,7 @@
   word-break: keep-all;
   text-wrap: pretty;
 }
-.covercopy p,
+.cover-byline,
 .intro > p,
 .sim .check-state,
 .sim > small {
@@ -477,10 +477,21 @@
     width: 14px;
   }
 }
-@media (max-width: 365px) {
-  .covercopy p {
-    font-size: 0.87rem;
+/* Keep each result together when the copy shares a narrow row with the folder. */
+@media (max-width: 440px), (min-width: 651px) and (max-width: 780px) {
+  .cover-results > div {
+    flex-direction: column;
+    gap: 2px;
   }
+  .cover-results > div + div {
+    padding-inline-start: 2em;
+    margin-inline-start: 2em;
+  }
+  .cover-results dd {
+    font-size: 1.3em;
+  }
+}
+@media (max-width: 365px) {
   .intro > p {
     font-size: 0.91rem;
   }
