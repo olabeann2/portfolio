@@ -497,14 +497,14 @@
 }
 .profile-notes h2,
 .profile-awards h2,
-.profile-background h2 {
+.profile-background > section > :is(h1, h2) {
   font-size: clamp(1.85rem, 3vw, 2.65rem);
   margin-bottom: clamp(22px, 2.1vw, 32px);
   text-wrap: balance;
 }
 .profile-notes h2 span,
 .profile-awards h2 span,
-.profile-background h2 span {
+.profile-background > section > :is(h1, h2) span {
   color: var(--blue);
 }
 .profile-letter {
@@ -585,8 +585,7 @@
   color: #164ba8;
   font-weight: 620;
 }
-.profile-notes a,
-.bio-profile-link {
+.profile-notes a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -605,7 +604,37 @@
   grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
   gap: clamp(42px, 7vw, 112px);
   padding-block: clamp(38px, 4vw, 64px);
+}
+.career-links {
+  display: grid;
+  margin-top: 32px;
+  padding-top: 18px;
+  gap: 5px;
   border-top: 1px solid var(--line);
+}
+.career-links a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+.career-links .career-profile {
+  margin-bottom: 8px;
+  gap: 10px;
+}
+.career-profile img {
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50%;
+}
+.career-links a:not(.career-profile) span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 .profile-background ol,
 .profile-background ul {
@@ -616,7 +645,7 @@
 .profile-background li {
   break-inside: avoid;
 }
-.profile-background h3 {
+.profile-background li :is(h2, h3) {
   font-size: clamp(1.17rem, 1.75vw, 1.42rem);
   letter-spacing: -0.04em;
   line-height: 1.38;
@@ -915,9 +944,30 @@
     font-size: 0.81rem;
   }
 }
+/* Keep all four destinations reachable even on compact screens. */
 @media (max-width: 370px) {
-  .global-links nav [href="#about"] {
+  header:has(.global-links:not([hidden])) .mast {
+    width: calc(100% - 16px);
+    gap: 4px;
+  }
+  .mast .global-links {
+    gap: 4px;
+  }
+  .mast .global-links nav {
+    gap: 2px;
+  }
+  header:not(.detail-nav) .global-links:not([hidden]) ~ .pitch-nav {
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+  }
+  .global-links:not([hidden]) ~ .pitch-nav span {
     display: none;
+  }
+  .global-links:not([hidden]) ~ .pitch-nav svg {
+    display: block;
+    width: 21px;
+    height: 21px;
   }
 }
 

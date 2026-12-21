@@ -10,10 +10,7 @@ body {
 [id] {
   scroll-margin-top: 0;
 }
-#work,
 #others,
-#methods,
-#about,
 .section,
 .extra article {
   scroll-margin-top: -12px;
@@ -58,7 +55,6 @@ header.scrolled {
 .entry,
 .entry a,
 .blackbtn,
-.bio .jumps a,
 .simhead button,
 .story .jumps a,
 .next a,

@@ -65,11 +65,14 @@ for (const [, ref] of read("css/demos.css").matchAll(/url\("([^"]+)"\)/g)) {
 // The introduction must be the first paint, even before the router starts.
 const mains = [...html.matchAll(/<main\b[^>]*>/g)].map(([tag]) => tag);
 assert.match(mains[0], /id="profile"[^>]*data-page="profile"/);
-assert.deepEqual(mains.filter((tag) => !tag.includes("hidden")), [mains[0]]);
+assert.deepEqual(
+  mains.filter((tag) => !tag.includes("hidden")),
+  [mains[0]],
+);
 assert.match(html, /class="brand" href="#profile"/);
 assert.match(html, /href="#profile">소개/);
 assert.match(html, /href="#work">프로젝트/);
-assert.match(html, /<main id="projects"[^>]*hidden>\s*<section[^>]+id="work"/);
+assert.match(html, /<main id="work"[^>]*hidden>\s*<section[^>]+id="projects"/);
 assert.doesNotMatch(html, /class="cover"|class="coverpic"|id="opening"/);
 const intro = html.slice(html.indexOf(mains[0]), html.indexOf(mains[1]));
 for (const key of ["profile-like", "like-count", "profile-folder", "cover-pdf"]) {
@@ -78,7 +81,18 @@ for (const key of ["profile-like", "like-count", "profile-folder", "cover-pdf"])
 assert.equal(html.match(/class="profile-like"/g)?.length, 1);
 assert.equal(html.match(/services-motion\.svg/g)?.length, 1);
 const { names } = await import("../js/projects.js");
-assert.match(names.profile, /임다빈/);
+// Each global destination has its own document title, main landmark and level-one heading.
+const destinations = ["profile", "work", "methods", "about", "contact"];
+for (const id of destinations) {
+  const tag = mains.find((item) => item.includes('id="' + id + '"'));
+  assert(tag?.includes('data-page="' + id + '"'), "Missing page " + id);
+  const page = html.slice(html.indexOf(tag), html.indexOf("</main>", html.indexOf(tag)));
+  assert.equal(page.match(/<h1\b/g)?.length, 1, id + " heading");
+  assert(!page.slice(tag.length).includes("<main"), "Nested pages in " + id);
+  assert.match(names[id], /임다빈/);
+  assert(html.slice(0, html.indexOf("</header>")).includes('href="#' + id + '"'));
+}
+assert.equal(new Set(destinations.map((id) => names[id])).size, destinations.length);
 assert.match(read("js/profile.js"), /rpc\("portfolio_profile_like"/);
 
 // Every project can be entered directly by hash on mobile.

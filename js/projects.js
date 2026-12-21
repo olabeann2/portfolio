@@ -1,7 +1,10 @@
 import { $, $$ } from "./dom.js";
 export const names = {
   profile: "자기소개 · 임다빈 PM 포트폴리오",
-  projects: "프로젝트 · 임다빈 PM 포트폴리오",
+  work: "프로젝트 · 임다빈 PM 포트폴리오",
+  methods: "기획 자료 모아보기 · 임다빈 PM 포트폴리오",
+  about: "경력과 학력 · 임다빈 PM 포트폴리오",
+  contact: "채용 제안 · 임다빈 PM 포트폴리오",
   pony: "렛츠런플레이 · 임다빈 PM 포트폴리오",
   jamfit: "잼핏 · 임다빈 PM 포트폴리오",
   plants: "모두의 식물 · 임다빈 PM 포트폴리오",

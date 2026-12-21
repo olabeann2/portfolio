@@ -26,7 +26,6 @@ h1 {
 }
 .intro > p,
 .story > p,
-.bio p:not(.eyebrow),
 .spread article > p {
   font-size: clamp(1.06rem, 1.35vw, 1.28rem);
   line-height: 1.78;
@@ -204,22 +203,10 @@ h1 {
 .hero-art.reeltrip img + img {
   left: 48%;
 }
-#about,
 .section {
   padding-block: clamp(70px, 7.6vw, 120px);
   background: #f4f6fa;
 }
-.bio {
-  display: grid;
-  grid-template-columns: 30% 1fr;
-  gap: 10%;
-}
-.bio img {
-  width: 100%;
-  max-width: 324px;
-  border-radius: 16px;
-}
-.bio h2,
 .spread h2 {
   font-size: clamp(2rem, 3.2vw, 3.375rem);
 }
@@ -227,32 +214,12 @@ h1 {
   font-size: 1rem;
   font-weight: 700;
 }
-.bio h2 {
-  margin: 10px 0 20px;
-}
-.bio dl,
 .story dl,
 .qa dl {
   display: grid;
   grid-template-columns: auto 1fr;
   line-height: 1.72;
 }
-.bio dl {
-  margin-top: 28px;
-}
-.bio dt,
-.bio dd {
-  padding-block: 16px;
-  border-top: 1px solid #d5d8df;
-}
-.bio dt {
-  padding-right: 28px;
-}
-.bio dd b {
-  display: block;
-  font-size: 1.05rem;
-}
-.bio dt,
 .story dt,
 .qa dt {
   font-weight: 600;
@@ -563,20 +530,6 @@ figcaption {
   .choice.selected small {
     color: var(--quiet);
   }
-  .bio {
-    gap: 7%;
-  }
-  .bio dl {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .bio dt {
-    padding-bottom: 0;
-  }
-  .bio dd {
-    padding-top: 5px;
-    border: 0;
-  }
   .story > p {
     max-width: none;
   }
@@ -602,8 +555,7 @@ figcaption {
   .spread h2 {
     position: static;
   }
-  .section,
-  #about {
+  .section {
     padding-block: 55px;
   }
   header {
@@ -697,16 +649,6 @@ figcaption {
     width: 37px;
     height: 37px;
     border-radius: 10px;
-  }
-  .bio {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .bio img {
-    width: 130px;
-  }
-  .bio h2 {
-    margin: 7px 0 10px;
   }
   .story {
     display: contents;
@@ -1031,6 +973,10 @@ nav .pdf:hover {
   padding-block: 62px 80px;
   border-top: 1px solid var(--line);
 }
+#methods {
+  border-top: 0;
+}
+.library h1,
 .library h2,
 .extra h2 {
   font-size: clamp(1.95rem, 2.75vw, 3rem);
@@ -1154,9 +1100,6 @@ nav .pdf:hover {
   }
 }
 @media (max-width: 650px) {
-  .navprocess {
-    display: none;
-  }
   .cover-results {
     font-size: clamp(1rem, 3.85vw, 1.25rem);
     margin-block: 12px 22px;

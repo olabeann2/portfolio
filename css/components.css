@@ -47,16 +47,6 @@
   border-color: var(--blue);
   opacity: 1;
 }
-.bio .jumps a {
-  gap: 7px;
-  min-height: 44px;
-  flex-wrap: wrap;
-}
-.bio .jumps a span {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--quiet);
-}
 .story h1 {
   line-height: 1.3;
 }

@@ -70,6 +70,7 @@
   }
   #methods > div:first-child {
     display: flex;
+    flex-wrap: wrap;
     gap: 15px;
     align-items: baseline;
   }
@@ -309,12 +310,11 @@
   .film video {
     height: min(405px, 56svh);
   }
-  .bio .jumps a {
-    font-size: 0.89rem;
-    gap: 5px;
+  #methods > div:first-child {
+    gap: 4px 12px;
   }
-  .bio .jumps a span {
-    font-size: 0.8rem;
+  #methods h1 {
+    font-size: clamp(1.5rem, 6.3vw, 1.875rem);
   }
   .material-count {
     font-size: 0.875rem;
@@ -508,9 +508,6 @@
 }
 
 /* Reserve the space described by the image proportions before lazy images arrive. */
-.bio img {
-  height: auto;
-}
 .enlarge img[class*="ratio-"] {
   width: 100%;
   height: auto;
@@ -682,11 +679,9 @@
 .hero-art:focus-visible {
   outline-offset: 4px;
 }
-.bio .jumps a,
 .story .jumps a {
   text-underline-offset: 4px;
 }
-.bio .jumps a:hover,
 .story .jumps a:hover {
   text-decoration: underline;
 }

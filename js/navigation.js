@@ -1,8 +1,8 @@
 import { initAwards } from "./awards.js?v=35d63b41";
 import { $, $$, flash } from "./dom.js";
-import { names, shortName, preview } from "./projects.js?v=aef6fe7d";
+import { names, shortName, preview } from "./projects.js?v=bced99a5";
 import { createViewer } from "./viewer.js?v=2d922121";
-import { initContact } from "./contact.js?v=ef12edac";
+import { initContact } from "./contact.js?v=c34ccf4c";
 
 export function initNavigation() {
   const selectProject = initContact();
@@ -10,11 +10,10 @@ export function initNavigation() {
   const { dlg, view, closeView } = createViewer(remember);
   const pages = $$("main[data-page]"),
     landing = $("#profile"),
-    projects = $("#projects"),
     header = $("header");
   const byID = (id) => document.getElementById(id);
   const sectionNav = $$(".local-links nav a"),
-    frontNav = $$(".global-links nav a");
+    frontNav = $$(".global-links nav a, .pitch-nav");
   let current = landing,
     filter = 0,
     origin = null,
@@ -42,21 +41,29 @@ export function initNavigation() {
   );
   function highlight() {
     header.classList.toggle("scrolled", scrollY > 4);
+    if (!currentSections.length) return;
     let active = null;
     const offset = header.offsetHeight + Math.min(155, innerHeight * 0.24);
     for (const [el, anchor] of currentSections)
       if (el.getBoundingClientRect().top <= offset) active = anchor;
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3 && scrollY > 0)
       active = currentSections.at(-1)?.[1];
-    for (const link of [...frontNav, ...sectionNav, $(".pitch-nav")]) {
+    for (const link of sectionNav) {
       if (link === active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
   }
   function refreshNav(page) {
-    const profile = page === landing || page.id === "award-reader",
-      detail = page !== projects && !profile,
-      extra = page.id === "more";
+    const extra = page.id === "more";
+    const detail = page.matches(".detail") || extra;
+    // Global navigation follows the current page. Only case studies track scroll position.
+    const active = page.id === "award-reader" ? landing : page;
+    for (const link of frontNav) {
+      if (link.hash === "#" + active.id) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    currentSections = [];
+    for (const link of sectionNav) link.removeAttribute("aria-current");
     $(".global-links").hidden = detail;
     $(".local-links").hidden = !detail;
     header.classList.toggle("detail-nav", detail && !extra);
@@ -76,18 +83,14 @@ export function initNavigation() {
     if (detail) {
       $(".here").textContent = shortName(page.id);
       $(".here").href = "#" + page.id;
+      const back = page.querySelector(".listlink");
+      if (back) {
+        back.href = "#" + where;
+        back.querySelector("span").textContent =
+          where === "methods" ? "기획 자료 목록" : "프로젝트 목록";
+      }
     }
-    if (profile) {
-      currentSections = [[page, frontNav[0]]];
-    } else if (!detail) {
-      currentSections = [
-        [$("#work"), frontNav[1]],
-        [$("#others"), frontNav[1]],
-        [$("#methods"), frontNav[2]],
-        [$("#about"), frontNav[3]],
-        [$("#contact"), $(".pitch-nav")],
-      ];
-    } else if (!extra) {
+    if (detail && !extra) {
       for (const a of sectionNav) a.href = "#" + page.id + a.dataset.section;
       sectionNav[1].textContent = "체험";
       currentSections = [
@@ -96,16 +99,14 @@ export function initNavigation() {
         [byID(page.id + "-process"), sectionNav[2]],
         [byID(page.id + "-evidence"), sectionNav[3]],
       ];
-      if (matchMedia("(min-width:851px)").matches) {
-        currentSections.splice(1, 1);
-      }
       const together = matchMedia("(min-width:851px)").matches;
+      if (together) currentSections.splice(1, 1);
       sectionNav[1].hidden = together;
       sectionNav[0].textContent = together ? "개요·체험" : "개요";
       if (matchMedia("(max-width:340px)").matches && where === "methods") {
         loc.querySelector("span").textContent = "목록";
       }
-    } else currentSections = [];
+    }
   }
   const focusables = $$("a,button:not([data-set]),input,video");
   // Preserve the active filter, scroll offset and keyboard focus for Back and Forward.
@@ -129,10 +130,7 @@ export function initNavigation() {
       item.hidden = item !== page;
       if (item.hidden) for (const v of item.querySelectorAll("video")) v.pause();
     }
-    if (page === projects) {
-      const opening = target.id === "contact";
-      selectProject(opening ? state.project || "" : "", opening);
-    }
+    if (page.id === "contact") selectProject(state.project || "", true);
     current = page;
     const award = page.id === "award-reader" ? showAward(target) : null;
     document.title = award
@@ -177,26 +175,20 @@ export function initNavigation() {
         a.classList.contains("listlink") ||
         a.classList.contains("ad-back"));
     remember(a);
-    let nextOrigin = origin;
-    if (to === projects || to === landing) nextOrigin = null;
-    else if (from === landing && to.id === "award-reader") {
+    let nextOrigin = from === to ? origin : null;
+    if (
+      from !== to &&
+      ((from === landing && to.id === "award-reader") ||
+        (from.matches("#work, #methods") && to.matches(".detail, #more")))
+    ) {
       nextOrigin = {
-        area: "awards",
+        area: from === landing ? "awards" : a.closest("#others") ? "others" : from.id,
         y: Math.round(scrollY),
         mark: focusables.indexOf(a),
         width: innerWidth,
         filter,
       };
-    } else if (from === projects) {
-      const area = a.closest("#methods,#others,#work")?.id || "work";
-      nextOrigin = {
-        area,
-        y: Math.round(scrollY),
-        mark: focusables.indexOf(a),
-        width: innerWidth,
-        filter,
-      };
-    } else if (to !== from) nextOrigin = null;
+    }
     const next = returnTo ? { ...origin, origin: null } : { filter, origin: nextOrigin };
     if (id === "contact") {
       if (from.matches(".detail")) next.project = shortName(from.id);
@@ -209,7 +201,7 @@ export function initNavigation() {
   }
   function currentTarget() {
     // The root URL, old #home bookmarks and unknown anchors all open the introduction.
-    return byID(location.hash.slice(1)) || landing;
+    return location.hash === "#projects" ? byID("work") : byID(location.hash.slice(1)) || landing;
   }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("popstate", () => {

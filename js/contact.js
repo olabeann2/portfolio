@@ -119,7 +119,7 @@ export function initContact() {
       reset();
       form.hidden = true;
       complete.hidden = false;
-      if (!complete.closest("main").hidden && location.hash === "#contact") complete.focus();
+      if (!one("#contact").hidden && location.hash === "#contact") complete.focus();
       else flash("제안이 접수됐어요.");
     } catch {
       err.textContent =
@@ -263,9 +263,8 @@ function initCoffeeChat(url) {
     if (invited || seen.size < 3 || !panel.hidden || viewer.open) return false;
     if (document.activeElement?.matches("input,textarea,select,video,[contenteditable=true]")) return false;
     const height = window.innerHeight;
-    if (!work.closest("main").hidden)
-      return window.scrollY > 60 && work.getBoundingClientRect().top < height * 0.55 &&
-        contact.getBoundingClientRect().top > height;
+    if (!contact.hidden) return false;
+    if (!work.hidden) return window.scrollY > 60 && get("footer").getBoundingClientRect().top > height;
 
     const page = get("main:not([hidden])");
     if (!page || window.scrollY < Math.min(640, height * 0.85)) return false;

@@ -75,14 +75,14 @@
   color: var(--blue);
   letter-spacing: 0.12em;
 }
-.pitch-intro h2 {
+.pitch-intro h1 {
   margin: 20px 0 22px;
   font-weight: 800;
   letter-spacing: -0.069em;
   font-size: clamp(2rem, 3.35vw, 3.6rem);
   line-height: 1.29;
 }
-.pitch-intro h2 span {
+.pitch-intro h1 span {
   color: var(--blue);
 }
 .pitch-intro p {
@@ -550,7 +550,7 @@
   .pitch-intro p {
     max-width: 30em;
   }
-  .pitch-intro h2 {
+  .pitch-intro h1 {
     margin: 12px 0 14px;
   }
   .pitch-body {
@@ -611,10 +611,10 @@
   .pitch-intro p {
     font-size: 1rem;
   }
-  .pitch-intro h2 {
+  .pitch-intro h1 {
     font-size: 2.1rem;
   }
-  .pitch-intro h2 br {
+  .pitch-intro h1 br {
     display: inline;
   }
   .contact {
@@ -686,7 +686,7 @@
   footer .private-entry {
     margin-right: 5px;
   }
-  .pitch-intro h2 {
+  .pitch-intro h1 {
     font-size: 1.9rem;
   }
 }
@@ -732,7 +732,7 @@
 #pitch textarea:focus-visible {
   outline-offset: 2px;
 }
-.pitch-nav[aria-current="location"] {
+.pitch-nav[aria-current="page"] {
   box-shadow: 0 0 0 3px #d2defb;
 }
 .pitch-body [hidden] {
