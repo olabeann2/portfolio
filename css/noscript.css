@@ -4,8 +4,22 @@ main[hidden] {
 .sim:not(.film) {
   display: none !important;
 }
-.film [data-role=reset],
-.film [data-role=film],
+.film [data-role="reset"],
+.film [data-role="film"],
 .demo-shortcut {
+  display: none;
+}
+
+/* Allow direct links to individual award records without the router. */
+#award-reader[hidden] {
+  display: none !important;
+}
+#award-reader:has(.award-doc:target)[hidden],
+#award-reader .award-doc:target {
+  display: block !important;
+}
+.ad-switch,
+.ad-zoom,
+.ad-top {
   display: none;
 }

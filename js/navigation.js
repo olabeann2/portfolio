@@ -1,10 +1,12 @@
+import { initAwards } from "./awards.js?v=35d63b41";
 import { $, $$, flash } from "./dom.js";
 import { names, shortName, preview } from "./projects.js?v=a965849c";
-import { createViewer } from "./viewer.js";
+import { createViewer } from "./viewer.js?v=2d922121";
 import { initContact } from "./contact.js?v=d47b3eb4";
 
 export function initNavigation() {
   const selectProject = initContact();
+  const showAward = initAwards();
   const { dlg, view, closeView } = createViewer(remember);
   const pages = $$("main[data-page]"),
     home = $("#home"),
@@ -51,7 +53,7 @@ export function initNavigation() {
     }
   }
   function refreshNav(page) {
-    const profile = page.id === "profile",
+    const profile = page.id === "profile" || page.id === "award-reader",
       detail = page !== home && !profile,
       extra = page.id === "more";
     $(".global-links").hidden = detail;
@@ -131,14 +133,23 @@ export function initNavigation() {
       selectProject(opening ? state.project || "" : "", opening);
     }
     current = page;
-    document.title = names[page.id];
-    $("[data-top]").href = "#" + page.id;
-    $("[data-skip]").href = "#" + page.id;
+    const award = page.id === "award-reader" ? showAward(target) : null;
+    document.title = award
+      ? award.querySelector("h1").textContent.trim() + " | 임다빈 포트폴리오"
+      : names[page.id];
+    $("[data-top]").href = "#" + (award?.id || page.id);
+    $("[data-skip]").href = "#" + (award?.id || page.id);
     if (page.matches(".detail")) preview(page.id);
     refreshNav(page);
     const previous = restore && focusables[state.mark];
     const valid = previous && previous.getClientRects().length;
-    const point = valid ? previous : target.closest("main") ? target : page;
+    const point = valid
+      ? previous
+      : award
+        ? award.querySelector("h1")
+        : target.closest("main")
+          ? target
+          : page;
     if (moveFocus) {
       if (!point.matches("button,a,input,video,[tabindex]")) point.tabIndex = -1;
       point.focus({ preventScroll: true });
@@ -146,9 +157,10 @@ export function initNavigation() {
     if (restore && Number.isFinite(state.y) && Math.abs((state.width || innerWidth) - innerWidth) < 40)
       window.scrollTo(0, state.y);
     else if (valid) point.scrollIntoView({ block: "center" });
-    else if (point === page) window.scrollTo(0, 0);
+    else if (point === page || award) window.scrollTo(0, 0);
     else point.scrollIntoView({ block: "start" });
-    if (state.image && $$(".enlarge")[state.image - 1]) view($$(".enlarge")[state.image - 1]);
+    if (state.image && $$(".enlarge, .ad-image")[state.image - 1])
+      view($$(".enlarge, .ad-image")[state.image - 1]);
     highlight();
   }
   function navigate(a) {
@@ -160,11 +172,21 @@ export function initNavigation() {
     const returnTo =
       origin &&
       id === origin.area &&
-      (a.hasAttribute("data-return") || a.classList.contains("listlink"));
+      (a.hasAttribute("data-return") ||
+        a.classList.contains("listlink") ||
+        a.classList.contains("ad-back"));
     remember(a);
     let nextOrigin = origin;
     if (to === home || to.id === "profile") nextOrigin = null;
-    else if (from === home) {
+    else if (from.id === "profile" && to.id === "award-reader") {
+      nextOrigin = {
+        area: "awards",
+        y: Math.round(scrollY),
+        mark: focusables.indexOf(a),
+        width: innerWidth,
+        filter,
+      };
+    } else if (from === home) {
       const area = a.closest("#methods,#others,#work")?.id || "work";
       nextOrigin = {
         area,

@@ -19,7 +19,7 @@
 
 완성된 화면만 나열하는 대신, **어떤 문제를 발견했고, 어떤 정책과 선택으로 해결했는지** 확인할 수 있도록 구성했습니다.
 
-- **[임다빈 소개](https://dabin-lim.com/#profile)** — 일하는 방식과 관심사, 첫 화면과 합산되는 프로필 좋아요
+- **[임다빈 소개](https://dabin-lim.com/#profile)** — 일하는 방식과 관심사, 대표 프로젝트, 경력과 학력, [수상 내역](https://dabin-lim.com/#awards), 첫 화면과 합산되는 프로필 좋아요
 - **9개 대표 프로젝트** — 문제 정의, 기획 의사결정, 담당 역할, 결과 및 기획 자료
 - **9개 인터랙티브 시연 + 1개 실제 앱 영상** — 프로젝트별 화면과 사용자 흐름 체험
 - **기획 산출물 11건** — 화면 설계, 운영 정책, QA 및 검증·분석 자료를 유형별로 탐색
@@ -114,6 +114,8 @@ npm test
 - 본문과 메타데이터: [index.html](index.html)
 - 공통 디자인 및 반응형: [css/base.css](css/base.css), [css/portfolio.css](css/portfolio.css), [css/responsive.css](css/responsive.css)
 - 소개 및 좋아요 — [css/profile.css](css/profile.css), [js/profile.js](js/profile.js), [js/api.js](js/api.js)
+- 수상 기록과 증빙 자료 — [css/awards.css](css/awards.css), [js/awards.js](js/awards.js), [assets/images/awards/](assets/images/awards/)
+- 좋아요 집계 변경 이력 — [Supabase 마이그레이션](supabase/migrations/20261221085409_keep_profile_likes_once_per_ip.sql)
 - 화면 탐색: [js/navigation.js](js/navigation.js), [js/projects.js](js/projects.js)
 - 프로젝트 시연: [js/demos/](js/demos/)
 - 자료 확대: [js/viewer.js](js/viewer.js)
@@ -124,7 +126,7 @@ npm test
 
 정적 파일은 상대 경로를 사용합니다. 도메인 변경 시 `CNAME`과 HTML의 대표 주소 및 공유 메타데이터를 함께 점검합니다.
 
-첫 화면과 소개 화면은 Supabase RPC `portfolio_profile_like`로 같은 수치를 표시합니다. 집계 기준은 공인 IP 하나당 유효한 좋아요 한 건입니다. 전용 비공개 테이블에 서버 키로 변환한 IP와 취소용 난수의 검증값을 저장하고, IP별 고유 제약으로 동시 요청도 한 번만 반영합니다. 최초 브라우저에서 같은 IP로 취소하면 해당 행이 삭제됩니다. 공유 네트워크는 한 건으로 합산될 수 있으며 네트워크가 바뀌면 별도로 집계될 수 있습니다.
+첫 화면과 소개 화면의 좋아요는 Supabase RPC `portfolio_profile_like`에서 함께 집계합니다. `status`로 총 개수와 현재 공인 IP의 등록 여부를 확인하고, `like`로 한 번만 등록합니다. 좋아요는 취소할 수 없습니다. 서버가 공인 IP를 비밀 키로 변환해 기존 키와 대조하고 고유 제약으로 동시 요청의 중복을 방지합니다. 브라우저 데이터를 지우거나 기기를 바꿔도 같은 IP라면 하트가 채워집니다. 같은 네트워크의 여러 기기가 IP를 공유하거나 한 기기의 IP가 바뀔 수 있습니다.
 
 문의 양식은 공개용 키와 제한된 Supabase RPC를 이용합니다. 관리자 제안함과 데이터베이스 정책은 별도로 관리하며, 접수 데이터와 서버 비밀 키는 저장소에 포함하지 않습니다.
 

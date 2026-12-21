@@ -178,3 +178,17 @@ console.log(
   modules.length,
   "JavaScript modules.",
 );
+
+// The profile and home use one write-only reaction, with no undo action in the UI.
+const likes = read("js/profile.js");
+assert.doesNotMatch(likes, /["']unlike["']|p_receipt|localStorage/);
+assert.match(likes, /button.disabled = liked \|\| busy/);
+assert.doesNotMatch(html, /like-receipt|좋아요 집계와 취소|preview-head|notion\.site/);
+assert.match(html, /id="selected-work"/);
+assert.equal(html.match(/class="ad-proof"/g)?.length, 6);
+assert.equal(html.match(/class="ad-image"/g)?.length, 23);
+for (const year of [2013, 2015, 2017, 2018, 2019, 2022]) {
+  assert.ok(ids.includes("ad-cert-title-" + year));
+  assert.ok(html.includes('data-record="' + year + '"'));
+}
+for (const tab of [0, 1, 2]) assert.ok(ids.includes("ad-multi-" + tab));

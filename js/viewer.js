@@ -48,7 +48,10 @@ export function createViewer(remember) {
     const im = new Image();
     im.alt = source.alt;
     im.draggable = false;
-    $("#viewer-project").textContent = shortName(item.closest("main").id) + " · 산출물";
+    const award = item.closest(".award-doc");
+    $("#viewer-project").textContent = award
+      ? award.id.slice(6, 10) + " · " + award.dataset.category
+      : shortName(item.closest("main").id) + " · 산출물";
     $("#viewer-title").textContent = label;
     $("#viewer-page").textContent = n + 1 + " / " + gallery.length;
     $(".pager").hidden = gallery.length < 2;
@@ -68,12 +71,17 @@ export function createViewer(remember) {
   }
   function view(btn) {
     opener = btn;
-    gallery = Array.from(btn.closest("main").querySelectorAll(".enlarge"));
+    gallery = Array.from(btn.closest(".award-doc, main").querySelectorAll(".enlarge, .ad-image"));
     if (!dlg.open) dlg.showModal();
     showSlide(gallery.indexOf(btn));
   }
   function closeView() {
     if (!dlg.open) return;
+    if (opener?.closest("#award-2022-certificate")) {
+      const controls = document.querySelectorAll("#award-2022-certificate .ad-switch button");
+      controls[slide]?.click();
+      opener = gallery[slide];
+    }
     dlg.close();
     canvas.replaceChildren();
     if (opener && !opener.closest("main").hidden) opener.focus({ preventScroll: true });
@@ -87,15 +95,18 @@ export function createViewer(remember) {
     }
     if (k === "next" || k === "prev") {
       showSlide(slide + (k === "prev" ? -1 : 1));
-      history.replaceState({ ...history.state, image: $$(".enlarge").indexOf(gallery[slide]) + 1 }, "");
+      history.replaceState(
+        { ...history.state, image: $$(".enlarge, .ad-image").indexOf(gallery[slide]) + 1 },
+        "",
+      );
     } else if (k === "fit") zoomTo(1);
     else if (k === "out" || k === "in") zoomTo(factors[factors.indexOf(scale) + (k === "in" ? 1 : -1)]);
   }
-  $$(".enlarge").forEach(
+  $$(".enlarge, .ad-image").forEach(
     (btn) =>
       (btn.onclick = () => {
         remember(btn);
-        history.pushState({ ...history.state, image: $$(".enlarge").indexOf(btn) + 1 }, "");
+        history.pushState({ ...history.state, image: $$(".enlarge, .ad-image").indexOf(btn) + 1 }, "");
         view(btn);
       }),
   );
