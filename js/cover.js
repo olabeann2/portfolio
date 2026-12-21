@@ -1,4 +1,4 @@
-// The cover and the introduction share one SVG. The profile version only shows the folder.
+// Crop the original SVG to the interactive folder in the introduction.
 export function bindFolderReplay(art, button) {
   const viewport = art.dataset?.viewport;
   let observer;

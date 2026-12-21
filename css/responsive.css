@@ -39,10 +39,6 @@
   .choice:focus-visible {
     color: var(--blue);
   }
-  .covercopy .entry {
-    gap: 16px;
-    font-size: 0.9rem;
-  }
   .entry a {
     padding: 12px 16px;
     gap: 6px;
@@ -250,9 +246,6 @@
     padding: 12px 16px;
     font-size: 0.91rem;
   }
-  .covercopy .entry {
-    gap: 19px;
-  }
   .mast .pdf {
     padding-inline: 10px;
     gap: 4px;
@@ -349,9 +342,6 @@
   .detail-nav .mast nav {
     gap: 12px;
   }
-  .covercopy .entry {
-    gap: 14px;
-  }
   .entry a {
     font-size: 0.86rem;
     gap: 4px;
@@ -447,7 +437,6 @@
   }
 }
 /* Keep short Korean phrases together on a narrow screen. */
-.cover-byline,
 .story > p,
 .story dd,
 .intro > p,
@@ -458,18 +447,12 @@
   word-break: keep-all;
   text-wrap: pretty;
 }
-.cover-byline,
 .intro > p,
 .sim .check-state,
 .sim > small {
   text-wrap: balance;
 }
 @media (max-width: 650px) {
-  .coverpic object {
-    width: 176%;
-    left: -75%;
-    top: -9.5vw;
-  }
   .story .jumps {
     gap: 3px clamp(11px, 4vw, 21px);
   }
@@ -477,7 +460,7 @@
     width: 14px;
   }
 }
-/* Keep each result together when the copy shares a narrow row with the folder. */
+/* Keep each result together on narrow screens. */
 @media (max-width: 440px), (min-width: 651px) and (max-width: 780px) {
   .cover-results > div {
     flex-direction: column;
@@ -742,12 +725,6 @@
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  #home:not([hidden]) .covercopy {
-    animation: portfolio-intro 340ms cubic-bezier(.2,.7,.2,1);
-  }
-  #home:not([hidden]) .coverpic {
-    animation: portfolio-image 420ms ease-out;
-  }
   .hero-art:not([hidden]) :is(.art-title, .art-products) {
     animation: portfolio-preview 220ms ease-out;
   }
@@ -781,14 +758,6 @@
   #coffee-chat #coffee-panel:not([hidden]) {
     transform-origin: bottom right;
     animation: portfolio-chat 240ms cubic-bezier(.2,.75,.25,1);
-  }
-  @keyframes portfolio-intro {
-    from { opacity: .8; transform: translateY(8px); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes portfolio-image {
-    from { opacity: .85; }
-    to { opacity: 1; }
   }
   @keyframes portfolio-preview {
     from { opacity: .72; transform: translateY(5px); }

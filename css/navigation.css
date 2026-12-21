@@ -323,7 +323,7 @@ footer a,
 }
 
 /* The first three cases have a second, direct route on touch layouts. */
-.covercopy .cover-pdf,
+.entry .cover-pdf,
 .demo-shortcut {
   display: none;
 }
@@ -375,17 +375,9 @@ footer a,
   }
 }
 @media (max-width: 700px) {
-  .covercopy .cover-pdf {
+  .entry .cover-pdf {
     display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    gap: 6px;
-    background: transparent;
-    color: var(--quiet);
-    padding: 0;
-    margin-top: 4px;
-    font-size: 0.86rem;
-    font-weight: 650;
+    flex-basis: 100%;
   }
   .cover-pdf span {
     font-size: 0.81rem;

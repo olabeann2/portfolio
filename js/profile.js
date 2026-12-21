@@ -3,7 +3,7 @@ import { flash } from "./dom.js";
 
 const number = new Intl.NumberFormat("ko-KR");
 
-// Both entry points follow the same IP-scoped state, including on a fresh device.
+// The server remembers the public IP even when the visitor changes devices.
 export function initProfileLikes() {
   const buttons = Array.from(document.querySelectorAll(".profile-like"));
   if (!buttons.length) return;

@@ -98,38 +98,6 @@
     transform: translateY(4px);
   }
 }
-/* Keep longer totals inside the text column, clear of the folder on the right. */
-@media (min-width: 651px) {
-  .cover-identity {
-    max-width: 41vw;
-  }
-}
-@media (min-width: 651px) and (max-width: 800px) {
-  .cover-identity {
-    gap: 7px;
-  }
-  .cover-byline {
-    font-size: min(1.375rem, 2.8vw);
-  }
-}
-@media (max-width: 480px), (min-width: 651px) and (max-width: 982px) {
-  .cover-identity .profile-like {
-    padding-inline: 10px;
-    gap: 4px;
-    font-size: 0.875rem;
-  }
-  .cover-identity .like-label {
-    display: none;
-  }
-  .cover-identity .like-thanks {
-    left: auto;
-    right: 0;
-  }
-  .cover-identity .like-thanks::after {
-    left: auto;
-    right: 25px;
-  }
-}
 @media print {
   .profile-like,
   .like-info,
@@ -872,6 +840,12 @@
   .profile-layout .entry a:first-child {
     padding-inline: 14px;
   }
+  .profile-layout .entry .cover-pdf {
+    color: var(--quiet);
+    font-size: 0.86rem;
+    font-weight: 650;
+    padding-block: 6px;
+  }
   .profile-copy {
     grid-area: 4 / 1;
     padding-top: 22px;
@@ -944,12 +918,6 @@
 @media (max-width: 370px) {
   .global-links nav [href="#about"] {
     display: none;
-  }
-  .cover-identity {
-    gap: 6px;
-  }
-  .cover-byline {
-    font-size: 6.05vw;
   }
 }
 

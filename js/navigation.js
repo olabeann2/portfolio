@@ -1,20 +1,21 @@
 import { initAwards } from "./awards.js?v=35d63b41";
 import { $, $$, flash } from "./dom.js";
-import { names, shortName, preview } from "./projects.js?v=a965849c";
+import { names, shortName, preview } from "./projects.js?v=aef6fe7d";
 import { createViewer } from "./viewer.js?v=2d922121";
-import { initContact } from "./contact.js?v=d47b3eb4";
+import { initContact } from "./contact.js?v=ef12edac";
 
 export function initNavigation() {
   const selectProject = initContact();
   const showAward = initAwards();
   const { dlg, view, closeView } = createViewer(remember);
   const pages = $$("main[data-page]"),
-    home = $("#home"),
+    landing = $("#profile"),
+    projects = $("#projects"),
     header = $("header");
   const byID = (id) => document.getElementById(id);
   const sectionNav = $$(".local-links nav a"),
     frontNav = $$(".global-links nav a");
-  let current = home,
+  let current = landing,
     filter = 0,
     origin = null,
     observedHash = "",
@@ -53,8 +54,8 @@ export function initNavigation() {
     }
   }
   function refreshNav(page) {
-    const profile = page.id === "profile" || page.id === "award-reader",
-      detail = page !== home && !profile,
+    const profile = page === landing || page.id === "award-reader",
+      detail = page !== projects && !profile,
       extra = page.id === "more";
     $(".global-links").hidden = detail;
     $(".local-links").hidden = !detail;
@@ -119,7 +120,7 @@ export function initNavigation() {
   function jump(target, options = {}) {
     const { restore = false, moveFocus = true } = options;
     const state = history.state || {};
-    const page = target.closest("main[data-page]") || home;
+    const page = target.closest("main[data-page]") || landing;
     if (dlg.open) closeView();
     observedHash = location.hash;
     origin = state.origin || null;
@@ -128,7 +129,7 @@ export function initNavigation() {
       item.hidden = item !== page;
       if (item.hidden) for (const v of item.querySelectorAll("video")) v.pause();
     }
-    if (page === home) {
+    if (page === projects) {
       const opening = target.id === "contact";
       selectProject(opening ? state.project || "" : "", opening);
     }
@@ -167,7 +168,7 @@ export function initNavigation() {
     const id = a.getAttribute("href").slice(1),
       target = byID(id);
     if (!target) return;
-    const to = target.closest("main") || home,
+    const to = target.closest("main") || landing,
       from = current;
     const returnTo =
       origin &&
@@ -177,8 +178,8 @@ export function initNavigation() {
         a.classList.contains("ad-back"));
     remember(a);
     let nextOrigin = origin;
-    if (to === home || to.id === "profile") nextOrigin = null;
-    else if (from.id === "profile" && to.id === "award-reader") {
+    if (to === projects || to === landing) nextOrigin = null;
+    else if (from === landing && to.id === "award-reader") {
       nextOrigin = {
         area: "awards",
         y: Math.round(scrollY),
@@ -186,7 +187,7 @@ export function initNavigation() {
         width: innerWidth,
         filter,
       };
-    } else if (from === home) {
+    } else if (from === projects) {
       const area = a.closest("#methods,#others,#work")?.id || "work";
       nextOrigin = {
         area,
@@ -207,7 +208,8 @@ export function initNavigation() {
     jump(target, { restore: !!returnTo });
   }
   function currentTarget() {
-    return byID(location.hash.slice(1)) || home;
+    // The root URL, old #home bookmarks and unknown anchors all open the introduction.
+    return byID(location.hash.slice(1)) || landing;
   }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("popstate", () => {

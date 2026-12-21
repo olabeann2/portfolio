@@ -62,11 +62,21 @@ for (const [, ref] of read("css/demos.css").matchAll(/url\("([^"]+)"\)/g)) {
   assert(existsSync(resolve(root, "css", ref)), "Missing demo asset " + ref);
 }
 
-// The cover and introduction display the same server-side profile reaction.
-assert.match(html, /<main id="profile"[^>]*data-page="profile"/);
+// The introduction must be the first paint, even before the router starts.
+const mains = [...html.matchAll(/<main\b[^>]*>/g)].map(([tag]) => tag);
+assert.match(mains[0], /id="profile"[^>]*data-page="profile"/);
+assert.deepEqual(mains.filter((tag) => !tag.includes("hidden")), [mains[0]]);
+assert.match(html, /class="brand" href="#profile"/);
 assert.match(html, /href="#profile">소개/);
-assert.equal(html.match(/class="profile-like"/g)?.length, 2);
-assert.equal(html.match(/class="like-count"/g)?.length, 2);
+assert.match(html, /href="#work">프로젝트/);
+assert.match(html, /<main id="projects"[^>]*hidden>\s*<section[^>]+id="work"/);
+assert.doesNotMatch(html, /class="cover"|class="coverpic"|id="opening"/);
+const intro = html.slice(html.indexOf(mains[0]), html.indexOf(mains[1]));
+for (const key of ["profile-like", "like-count", "profile-folder", "cover-pdf"]) {
+  assert(intro.includes('class="' + key + '"'));
+}
+assert.equal(html.match(/class="profile-like"/g)?.length, 1);
+assert.equal(html.match(/services-motion\.svg/g)?.length, 1);
 const { names } = await import("../js/projects.js");
 assert.match(names.profile, /임다빈/);
 assert.match(read("js/profile.js"), /rpc\("portfolio_profile_like"/);
@@ -179,7 +189,7 @@ console.log(
   "JavaScript modules.",
 );
 
-// The profile and home use one write-only reaction, with no undo action in the UI.
+// The profile reaction cannot be undone.
 const likes = read("js/profile.js");
 assert.doesNotMatch(likes, /["']unlike["']|p_receipt|localStorage/);
 assert.match(likes, /button.disabled = liked \|\| busy/);
