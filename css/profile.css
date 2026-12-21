@@ -98,6 +98,20 @@
     transform: translateY(4px);
   }
 }
+/* Keep longer totals inside the text column, clear of the folder on the right. */
+@media (min-width: 651px) {
+  .cover-identity {
+    max-width: 41vw;
+  }
+}
+@media (min-width: 651px) and (max-width: 800px) {
+  .cover-identity {
+    gap: 7px;
+  }
+  .cover-byline {
+    font-size: min(1.375rem, 2.8vw);
+  }
+}
 @media (max-width: 480px), (min-width: 651px) and (max-width: 982px) {
   .cover-identity .profile-like {
     padding-inline: 10px;
