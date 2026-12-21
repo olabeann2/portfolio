@@ -111,11 +111,9 @@
   font-weight: 750;
   min-width: 1ch;
 }
-.profile-like[aria-busy="true"] {
+.profile-like:disabled {
+  opacity: 1;
   cursor: progress;
-}
-.profile-like[aria-disabled="true"] {
-  cursor: default;
 }
 .profile-intro {
   background:
@@ -352,6 +350,9 @@
     color 180ms,
     background-color 180ms;
 }
+.profile-reaction .profile-like[aria-pressed="true"] {
+  color: #b21d4b;
+}
 .profile-reaction .profile-like[aria-pressed="true"] > svg {
   color: #df345e;
   fill: currentColor;
@@ -502,7 +503,6 @@
   margin-bottom: clamp(22px, 2.1vw, 32px);
   text-wrap: balance;
 }
-.profile-notes h2 span,
 .profile-awards h2 span,
 .profile-background > section > :is(h1, h2) span {
   color: var(--blue);
@@ -1324,22 +1324,6 @@
   }
 }
 
-/* Keep a confirmed heart filled when the button becomes read-only. */
-.profile-like:disabled {
-  opacity: 1;
-  cursor: default;
-}
-.profile-like[aria-busy="true"] {
-  cursor: progress;
-}
-.profile-like[aria-pressed="true"]:disabled {
-  color: #b21d4b;
-  -webkit-text-fill-color: currentColor;
-}
-.profile-like[aria-pressed="true"]:disabled > svg {
-  color: #df345e;
-  fill: currentColor;
-}
 /* The SVG keeps its intrinsic ratio in browsers that delay loading hidden objects. */
 .folder-slot .profile-folder {
   height: auto;

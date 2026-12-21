@@ -1,6 +1,6 @@
 import { initAwards } from "./awards.js?v=35d63b41";
 import { $, $$, flash } from "./dom.js";
-import { names, shortName, preview } from "./projects.js?v=bced99a5";
+import { names, shortName, preview } from "./projects.js?v=707b7fe3";
 import { createViewer } from "./viewer.js?v=2d922121";
 import { initContact } from "./contact.js?v=c34ccf4c";
 
@@ -10,6 +10,7 @@ export function initNavigation() {
   const { dlg, view, closeView } = createViewer(remember);
   const pages = $$("main[data-page]"),
     landing = $("#profile"),
+    career = $("#about"),
     header = $("header");
   const byID = (id) => document.getElementById(id);
   const sectionNav = $$(".local-links nav a"),
@@ -57,7 +58,7 @@ export function initNavigation() {
     const extra = page.id === "more";
     const detail = page.matches(".detail") || extra;
     // Global navigation follows the current page. Only case studies track scroll position.
-    const active = page.id === "award-reader" ? landing : page;
+    const active = page.id === "award-reader" ? career : page;
     for (const link of frontNav) {
       if (link.hash === "#" + active.id) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -178,11 +179,11 @@ export function initNavigation() {
     let nextOrigin = from === to ? origin : null;
     if (
       from !== to &&
-      ((from === landing && to.id === "award-reader") ||
+      ((from === career && to.id === "award-reader") ||
         (from.matches("#work, #methods") && to.matches(".detail, #more")))
     ) {
       nextOrigin = {
-        area: from === landing ? "awards" : a.closest("#others") ? "others" : from.id,
+        area: from === career ? "awards" : a.closest("#others") ? "others" : from.id,
         y: Math.round(scrollY),
         mark: focusables.indexOf(a),
         width: innerWidth,

@@ -252,6 +252,11 @@ footer a,
   opacity: 1;
   transform: translate(-50%, 0);
 }
+@media (max-width: 480px) {
+  #toast {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+}
 footer {
   flex-wrap: wrap;
 }

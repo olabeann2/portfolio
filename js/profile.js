@@ -2,6 +2,7 @@ import { rpc } from "./api.js";
 import { flash } from "./dom.js";
 
 const number = new Intl.NumberFormat("ko-KR");
+const alreadyLiked = "이미 좋아요를 누르셨어요!";
 
 // The server remembers the public IP even when the visitor changes devices.
 export function initProfileLikes() {
@@ -48,7 +49,7 @@ export function initProfileLikes() {
       loading: "좋아요 확인 중",
       open: "임다빈님에게 좋아요 보내기. 한 번 보내면 취소할 수 없어요.",
       sending: "좋아요 보내는 중",
-      liked: "이 IP에서 이미 좋아요를 보냈어요.",
+      liked: alreadyLiked,
       error: "좋아요 상태 다시 확인하기",
     }[phase];
     if (rule) {
@@ -59,10 +60,10 @@ export function initProfileLikes() {
     for (const button of buttons) {
       button.querySelector(".like-count").textContent = count;
       button.setAttribute("aria-pressed", String(liked));
-      button.setAttribute("aria-disabled", String(liked || busy));
+      button.setAttribute("aria-disabled", String(busy));
       button.setAttribute("aria-label", hint + (total === null ? "" : " 총 " + count + "개"));
-      button.title = hint;
-      button.disabled = liked || busy;
+      button.title = liked ? "" : hint;
+      button.disabled = busy;
       if (busy) button.setAttribute("aria-busy", "true");
       else button.removeAttribute("aria-busy");
       button.hidden = false;
@@ -84,7 +85,9 @@ export function initProfileLikes() {
       if (!liked && (result.state !== "open" || posting)) throw Error();
       render(liked ? "liked" : "open");
       if (!liked) hideThanks();
-      if (posting && liked && result.added !== false) {
+      if (posting && liked) {
+        // Another tab or visitor on this IP may have submitted after the last status check.
+        if (result.added === false || result.state === "taken") return flash(alreadyLiked);
         trigger.querySelector(".like-thanks").hidden = false;
         thanksTimer = setTimeout(hideThanks, 1700);
       }
@@ -102,9 +105,9 @@ export function initProfileLikes() {
   for (const button of buttons) {
     button.addEventListener("click", () => {
       if (phase === "error") return sync("status", button);
-      if (phase !== "open") return;
       hideThanks();
-      sync("like", button);
+      if (phase === "liked") return flash(alreadyLiked);
+      if (phase === "open") sync("like", button);
     });
   }
   const refresh = () => {

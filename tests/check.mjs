@@ -206,7 +206,14 @@ console.log(
 // The profile reaction cannot be undone.
 const likes = read("js/profile.js");
 assert.doesNotMatch(likes, /["']unlike["']|p_receipt|localStorage/);
-assert.match(likes, /button.disabled = liked \|\| busy/);
+// A confirmed heart stays interactive, but a second click only shows the status toast.
+assert.match(likes, /button.disabled = busy;/);
+assert.match(likes, /if \(phase === "liked"\) return flash\(alreadyLiked\)/);
+assert.match(likes, /이미 좋아요를 누르셨어요!/);
+const career = html.slice(html.indexOf('<main id="about"')).split("</main>")[0];
+assert.doesNotMatch(intro, /#awards|id="awards"/);
+assert.match(career, /id="profile-school-title"[\s\S]+id="awards"/);
+assert.equal(career.match(/class="award-meta"/g)?.length, 6);
 assert.doesNotMatch(html, /like-receipt|좋아요 집계와 취소|preview-head|notion\.site/);
 assert.match(html, /id="selected-work"/);
 assert.equal(html.match(/class="ad-proof"/g)?.length, 6);
