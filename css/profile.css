@@ -764,27 +764,17 @@
 .profile-story .case-text .text-link {
   margin-top: 22px;
 }
-/* A separate voice between the project results and the list of strengths. */
-@media screen {
-  #profile .reflection {
-    --ink: #ffffff;
-    --blue: #a6d0ff;
-    --quiet: #d0dff4;
-    color: var(--ink);
-    background: radial-gradient(ellipse 68% 460px at 78% 0, #1c4177, transparent), #10284b;
-  }
-  #profile .reflection .profile-letter {
-    color: #e0ebfa;
-  }
-  #profile .reflection .profile-author svg g {
-    fill: #10284b;
-  }
+/* The project tint ends here. The lower rule follows the text column. */
+#profile .reflection {
+  background: #fff;
+  border-top: 1px solid #e5edf8;
 }
 #profile-notes-title {
   scroll-margin-top: 56px;
 }
 #profile .note-inner {
-  padding-block: clamp(75px, 7vw, 102px);
+  padding-block: clamp(72px, 6.6vw, 96px);
+  border-bottom: 1px solid var(--rule);
 }
 .profile-author {
   gap: 8px;
@@ -794,41 +784,48 @@
   letter-spacing: 0;
 }
 #profile .attribution h2 {
-  color: var(--quiet);
-  font-size: clamp(1.22rem, 1.82vw, 1.48rem);
-  line-height: 1.61;
-  max-width: 12em;
+  font-size: clamp(1.18rem, 1.76vw, 1.45rem);
+  font-weight: 670;
+  line-height: 1.55;
+  letter-spacing: -0.035em;
+}
+@media (min-width: 761px) {
+  #profile .attribution h2 span {
+    display: block;
+  }
 }
 #profile blockquote {
   margin: 0;
-  font-size: clamp(1.53rem, 2.45vw, 2.04rem);
-  font-weight: 750;
-  letter-spacing: -0.05em;
+  font-size: clamp(1.48rem, 2.25vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
   line-height: 1.55;
   text-wrap: balance;
 }
 #profile blockquote span {
   display: block;
+}
+#profile blockquote strong {
   color: var(--blue);
+  font-weight: inherit;
+  background: linear-gradient(transparent 73%, #e2efff 73% 95%, transparent 95%);
 }
 #profile .letter {
-  margin-top: 28px;
+  margin-top: 24px;
 }
 #profile .letter summary {
-  padding: 10px 16px;
-  gap: 12px;
-  border: 1px solid #90b8ed;
-  border-radius: 12px;
-  color: var(--ink);
-  background-color: #ffffff0d;
+  padding: 10px 15px;
+  gap: 10px;
+  border-radius: 11px;
+  background-color: #eff5ff;
 }
 #profile .letter summary:hover {
-  border-color: var(--ink);
-  background-color: #ffffff1c;
+  color: #0b439f;
+  background-color: #e2edff;
 }
 #profile .letter summary:focus-visible {
   outline-color: var(--blue);
-  border-radius: 12px;
+  border-radius: 11px;
 }
 #profile .letter:not([open]) .close,
 #profile .letter[open] .read {
@@ -840,7 +837,7 @@
 .profile-letter {
   margin-top: 28px;
   padding-top: 26px;
-  border-top: 1px solid #a6c8ef54;
+  border-top: 1px solid var(--rule);
 }
 footer .cover-pdf {
   display: none;
@@ -1189,7 +1186,7 @@ footer .cover-pdf {
     margin: 0 0 9px;
   }
   #profile .attribution h2 {
-    max-width: none;
+    color: var(--quiet);
     font-size: 1.04rem;
     line-height: 1.56;
     font-weight: 560;
