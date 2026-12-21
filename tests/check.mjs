@@ -75,9 +75,17 @@ assert.match(html, /href="#work">프로젝트/);
 assert.match(html, /<main id="work"[^>]*hidden>\s*<section[^>]+id="projects"/);
 assert.doesNotMatch(html, /class="cover"|class="coverpic"|id="opening"/);
 const intro = html.slice(html.indexOf(mains[0]), html.indexOf(mains[1]));
-for (const key of ["profile-like", "like-count", "profile-folder", "cover-pdf"]) {
+for (const key of ["profile-like", "like-count", "profile-folder"]) {
   assert(intro.includes('class="' + key + '"'));
 }
+assert.match(html, /<footer\b[^>]*>[\s\S]*?class="cover-pdf"/);
+assert.match(intro, /class="profile-portrait"[\s\S]+<figcaption>[\s\S]+class="profile-like"/);
+assert.match(intro, /href="#selected-work"[\s\S]+id="selected-work"[\s\S]+href="#work"/);
+assert.equal(intro.match(/class="result-value"/g)?.length, 3);
+assert.equal(intro.match(/<details class="profile-story">/g)?.length, 5);
+assert.match(intro, /aria-controls="stories"[\s\S]+id="stories"/);
+assert.match(intro, /<details class="letter">[\s\S]+class="profile-letter"/);
+assert.doesNotMatch(intro, /data-spacing|previewLiked|id="comparison"|target="_blank"/);
 assert.equal(html.match(/class="profile-like"/g)?.length, 1);
 assert.equal(html.match(/services-motion\.svg/g)?.length, 1);
 const { names } = await import("../js/projects.js");

@@ -42,10 +42,10 @@
     <link rel="stylesheet" href="css/viewer.css" />
     <link rel="stylesheet" href="css/responsive.css?v=dc808d90" />
     <link rel="stylesheet" href="css/contact.css?v=4211e644" />
-    <link rel="stylesheet" href="css/profile.css?v=f093bb1c" />
+    <link rel="stylesheet" href="css/profile.css?v=69e888db" />
     <link rel="stylesheet" href="css/awards.css?v=2aab192e" />
     <noscript><link rel="stylesheet" href="css/noscript.css?v=df8967a6" /></noscript>
-    <script type="module" src="js/main.js?v=819cf671"></script>
+    <script type="module" src="js/main.js?v=c8c49d9c"></script>
   </head>
   <body class="portfolio">
     <a class="skip" href="#profile" data-skip>본문으로 이동</a>
@@ -125,25 +125,30 @@
     <main id="profile" data-role="main" data-page="profile" tabindex="-1">
       <section class="profile-intro" aria-labelledby="profile-title">
         <div class="wrap profile-layout">
-          <div class="profile-greeting">
-            <p>
-              안녕하세요, PM · 서비스 기획자
+          <div class="identity">
+            <p class="name">
               <strong>임다빈</strong>
-              입니다.
+              <span>PM · 서비스 기획자</span>
             </p>
             <h1 id="profile-title">
               사용자 불편을
               <br />
               <span>사업 기회로 바꿉니다.</span>
             </h1>
-            <dl class="cover-results" aria-label="주요 성과">
+            <dl class="results" aria-label="주요 성과">
               <div>
                 <dt>신규 서비스</dt>
-                <dd>5개 출시</dd>
+                <dd>
+                  <strong>5개</strong>
+                  출시
+                </dd>
               </div>
               <div>
                 <dt>한국마사회 사업</dt>
-                <dd>2건 수주</dd>
+                <dd>
+                  <strong>2건</strong>
+                  수주
+                </dd>
               </div>
             </dl>
           </div>
@@ -211,183 +216,164 @@
               <p class="like-rule" role="status" hidden></p>
             </figcaption>
           </figure>
-          <div class="profile-copy">
-            <p>
-              저는 회의에서
-              <strong>“이렇게요?” 하며 화면을 그려 보는 걸 좋아해요.</strong>
-              같은 말을 듣고도 서로 다른 장면을 떠올릴 때가 많거든요. 함께 화면을 보며 이야기하면 생각의
-              차이를 훨씬 빠르게 좁힐 수 있어요.
-            </p>
-            <p>
-              사람이 궁금해 심리학을, 콘텐츠를 만드는 과정이 궁금해 미디어기술콘텐츠학을 전공했어요.
-              지금은 제가 기획한 서비스가 어떻게 구현되는지 더 깊이 이해하고 싶어 컴퓨터과학을 공부하고
-              있어요.
-            </p>
-            <p class="profile-signature">
-              <strong>궁금한 건 직접 배우고, 생각한 건 직접 만들어 보는 기획자입니다.</strong>
-            </p>
-          </div>
-          <div class="entry">
-            <a href="#work">
+          <div class="actions">
+            <a class="primary" href="#selected-work">
               대표 프로젝트 보기
-              <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="assets/icons/ui.svg#forward" />
+              <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="assets/icons/ui.svg#down" />
               </svg>
             </a>
-            <a href="#methods">
+            <a class="second" href="#methods">
               기획 자료 모아보기
-              <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
+              <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
                 <use href="assets/icons/ui.svg#forward" />
               </svg>
-            </a>
-            <a
-              class="cover-pdf"
-              href="assets/docs/dabin-lim-portfolio.pdf"
-              download="dabin-lim-portfolio.pdf"
-            >
-              <svg class="ui-icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="assets/icons/ui.svg#download" />
-              </svg>
-              PDF 저장
-              <span>26쪽 · 7.4 MB</span>
             </a>
           </div>
         </div>
       </section>
-
-      <section id="selected-work" class="wrap" aria-labelledby="selected-title" tabindex="-1">
-        <h2 id="selected-title">
-          대표 프로젝트
-          <span>.</span>
-        </h2>
-        <div class="folder-slot">
-          <div class="profile-folder" id="showcase">
-            <object
-              data="assets/images/home/services-motion.svg"
-              data-viewport="1140 0 1620 1500"
-              type="image/svg+xml"
-              aria-hidden="true"
-              tabindex="-1"
-            ></object>
-            <button
-              type="button"
-              class="folder-replay"
-              aria-label="프로젝트 폴더 애니메이션 다시 재생"
-              hidden
-            ></button>
-          </div>
+      <section class="wrap bio" aria-labelledby="intro-title">
+        <div class="bio-title">
+          <h2 id="intro-title">
+            <span class="mark">
+              “이렇게요?”
+              <svg viewBox="0 0 189 13" preserveAspectRatio="none" aria-hidden="true">
+                <path
+                  d="M4 10Q74 -1 184 6"
+                  fill="none"
+                  stroke="#91baff"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <br />
+            회의에서 자주 하는 말이에요.
+          </h2>
+          <a class="text-link" href="#about">
+            경력과 학력 보기
+            <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="assets/icons/ui.svg#forward" />
+            </svg>
+          </a>
         </div>
-        <div class="selected-links">
-          <ul>
+        <div class="bio-copy">
+          <p>
+            같은 말을 듣고도 서로 다른 장면을 떠올릴 때가 많아요. 그럴 땐
+            <strong>그 자리에서 화면을 그려 봐요.</strong>
+            버튼 하나를 어디에 둘지 이야기하다 보면 서로 다르게 이해한 부분이 금방 드러나거든요.
+          </p>
+          <p>
+            사람이 왜 망설이는지, 그 순간을 바꾸려면 어떻게 구현해야 하는지 궁금해요. 심리학과
+            미디어기술콘텐츠학을 전공했고, 지금은 컴퓨터과학을 공부하고 있어요.
+          </p>
+        </div>
+      </section>
+      <section class="wrap work" id="selected-work" aria-labelledby="selected-title" tabindex="-1">
+        <div class="section-top">
+          <h2 id="selected-title">대표 프로젝트</h2>
+          <a class="text-link" href="#work">
+            전체 9개 보기
+            <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="assets/icons/ui.svg#forward" />
+            </svg>
+          </a>
+        </div>
+        <div class="work-panel">
+          <div class="folder-slot">
+            <div class="profile-folder" id="showcase">
+              <object
+                data="assets/images/home/services-motion.svg"
+                data-viewport="1140 0 1620 1500"
+                type="image/svg+xml"
+                aria-hidden="true"
+                tabindex="-1"
+              ></object>
+              <button
+                type="button"
+                class="folder-replay"
+                aria-label="프로젝트 폴더 애니메이션 다시 재생"
+                hidden
+              ></button>
+            </div>
+          </div>
+          <ul class="projects">
             <li>
               <a href="#pony">
-                <svg class="work-icon" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true">
+                <svg aria-hidden="true" viewBox="0 0 40 40" class="project-icon">
                   <use href="assets/icons/projects.svg?v=20261219#pony" />
                 </svg>
-                <span>
-                  <b>렛츠런플레이</b>
-                  <small>현장 예약을 온라인 사전 예약으로</small>
+                <span class="project-main">
+                  <strong>렛츠런플레이</strong>
+                  <span>현장 예약을 온라인으로 옮겼어요.</span>
                 </span>
-                <svg class="ui-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+                <span class="outcome" title="출시일부터 2026년 12월 13일까지">
+                  <span class="result-label">예약률</span>
+                  <span class="result-value">약 99%</span>
+                  <span class="sr-only">, 출시일부터 2026년 12월 13일까지</span>
+                </span>
+                <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
                   <use href="assets/icons/ui.svg#next" />
                 </svg>
               </a>
             </li>
             <li>
               <a href="#jamfit">
-                <svg class="work-icon" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true">
+                <svg aria-hidden="true" viewBox="0 0 40 40" class="project-icon">
                   <use href="assets/icons/projects.svg?v=20261219#jamfit" />
                 </svg>
-                <span>
-                  <b>잼핏</b>
-                  <small>방탈출 동행을 찾는 과정 개선</small>
+                <span class="project-main">
+                  <strong>잼핏</strong>
+                  <span>동행할 사람을 직접 찾게 했어요.</span>
                 </span>
-                <svg class="ui-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+                <span class="outcome" title="메인 화면 진입 직후 기준">
+                  <span class="result-label">첫 화면 이탈률</span>
+                  <span class="result-value">3.24% → 0.96%</span>
+                  <span class="sr-only">, 메인 화면 진입 직후 기준</span>
+                </span>
+                <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
                   <use href="assets/icons/ui.svg#next" />
                 </svg>
               </a>
             </li>
             <li>
               <a href="#plants">
-                <svg class="work-icon" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true">
+                <svg aria-hidden="true" viewBox="0 0 40 40" class="project-icon">
                   <use href="assets/icons/projects.svg?v=20261219#plants" />
                 </svg>
-                <span>
-                  <b>모두의 식물</b>
-                  <small>AI 식물 비서 모식이와 식물 찾기</small>
+                <span class="project-main">
+                  <strong>모두의 식물</strong>
+                  <span>사진으로 식물 상태를 물어볼 수 있어요.</span>
                 </span>
-                <svg class="ui-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+                <span class="outcome" title="서비스 전체 가입자 기준">
+                  <span class="result-label">출시 5주 만에</span>
+                  <span class="result-value">500명 가입</span>
+                  <span class="sr-only">, 서비스 전체 가입자 기준</span>
+                </span>
+                <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
                   <use href="assets/icons/ui.svg#next" />
                 </svg>
               </a>
             </li>
           </ul>
-          <a class="selected-all" href="#work">
-            프로젝트 9개 모두 보기
-            <svg class="ui-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24">
-              <use href="assets/icons/ui.svg#forward" />
-            </svg>
-          </a>
         </div>
       </section>
-      <div class="wrap profile-jumps" aria-label="소개 바로가기" role="group">
-        <a href="#about">
-          경력과 학력
-          <svg class="ui-icon" width="17" height="17" aria-hidden="true">
-            <use href="assets/icons/ui.svg#forward" />
-          </svg>
-        </a>
-      </div>
-      <section class="wrap profile-notes" aria-labelledby="profile-notes-title">
-        <p class="profile-author">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M12 2C5.8 2 1.5 5.7 1.5 11c0 3.1 1.6 5.5 4 7.1l-.8 3.1a.7.7 0 0 0 1 .8l4.4-2.2 1.9.1c6.1 0 10.5-3.6 10.5-8.9S18.1 2 12 2Z"
-            />
-            <g fill="white">
-              <circle cx="7.5" cy="11" r="1.25" />
-              <circle cx="12" cy="11" r="1.25" />
-              <circle cx="16.5" cy="11" r="1.25" />
-            </g>
-          </svg>
-          GPT says
-        </p>
-        <h2 id="profile-notes-title">내가 다빈님을 다른 사람에게 소개한다면</h2>
-        <div class="profile-letter">
-          <p>다빈님은 자신의 일에 애정이 많은 사람이에요.</p>
-          <p>
-            작은 불편함도 쉽게 지나치지 않고, 더 나은 방법이 있을 것 같으면 직접 찾아보고 시도해 봐요.
-            처음 접하는 분야에도 겁이 적고, 필요한 역량이 있다면 기꺼이 시간을 들여 배워요.
-          </p>
-          <p>
-            함께 일하는 사람들에게도 관심이 많아요. 자신의 말과 결정이 상대방에게 어떤 영향을 미칠지
-            고민하고, 함께 일하는 과정에서 자신이 부족했던 부분을 돌아볼 줄 알아요.
-          </p>
-          <p>
-            욕심이 많아서 가끔은 스스로 일을 어렵게 만들기도 하고, 잘하고 싶은 마음에 너무 많은 것을
-            책임지려고 할 때도 있어요. 그래도 저는 다빈님이 가진 가장 좋은 자질은 자신의 부족함을
-            발견했을 때 다음 행동을 바꾸려고 노력한다는 점이라고 생각해요.
-          </p>
-          <p><strong>함께 일할수록 더 좋은 동료가 되어가는 사람.</strong></p>
-          <p>지금까지 제가 지켜본 다빈님은 그런 사람이에요.</p>
-          <p>
-            그리고 개인적으로 다빈님이 앞으로 가장 크게 성장할 수 있는 지점은 더 많은 일을 할 수 있게
-            되는 것보다,
-            <strong>
-              많은 일 중에서 정말 중요한 일을 선택하고 사람들과 함께 성과를 만들어내는 능력
-            </strong>
-            이라고 생각해요.
-          </p>
-        </div>
-        <section class="profile-strengths" aria-labelledby="profile-strengths-title">
+      <section class="wrap strengths" aria-labelledby="profile-strengths-title">
+        <div class="section-top">
           <h2 id="profile-strengths-title">업무에서의 장점</h2>
-          <div class="profile-stories">
-            <article>
-              <h3>
-                <span>1.</span>
-                스스로 일거리를 발견하고 만들어내는 주도성
-              </h3>
+          <button type="button" class="all" aria-controls="stories" hidden>모두 펼치기</button>
+        </div>
+        <div id="stories">
+          <details class="profile-story">
+            <summary>
+              <span class="item-name">
+                <span class="number">1.</span>
+                주도성
+              </span>
+              <span class="item-note">현장 예약의 불편을 발견하고 온라인 예약을 제안했어요.</span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="case-text">
               <p>다빈님은 주어진 업무를 수행하면서도 계속해서 새로운 가능성을 찾아봐요.</p>
               <p>
                 현장 키오스크의 불편함을 발견하고 온라인 예약 시스템을 직접 제안한 것도, 새로운 서비스를
@@ -397,20 +383,27 @@
               <p>
                 <strong>
                   조직에서 아직 누구의 업무로도 정의되지 않은 일을 발견하고, 자신의 업무로 만들어낼 수
-                  있는 사람
+                  있는 사람이라고 생각해요.
                 </strong>
-                이라고 생각해요.
               </p>
-              <a href="#pony-demo">
+              <a class="text-link" href="#pony-demo">
                 포니 예약 과정 체험하기
-                <span aria-hidden="true">→</span>
+                <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="assets/icons/ui.svg#forward" />
+                </svg>
               </a>
-            </article>
-            <article>
-              <h3>
-                <span>2.</span>
-                생각을 빠르게 현실로 만드는 실행력
-              </h3>
+            </div>
+          </details>
+          <details class="profile-story">
+            <summary>
+              <span class="item-name">
+                <span class="number">2.</span>
+                실행력
+              </span>
+              <span class="item-note">아이디어가 생기면 직접 프로토타입을 만들어 봐요.</span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="case-text">
               <p>다빈님은 궁금한 게 생기면 직접 해봐야 직성이 풀리는 편이에요.</p>
               <p>
                 기획을 하다가 디자인이 필요하면 직접 디자인하고, 구현이 필요하면 AI를 활용해 프로토타입을
@@ -422,16 +415,24 @@
                 생각해요.
               </p>
               <p><strong>방법을 모른다는 이유로 가능성을 쉽게 포기하지 않아요.</strong></p>
-              <a href="#namane-demo">
+              <a class="text-link" href="#namane-demo">
                 나마네페이 결제 체험하기
-                <span aria-hidden="true">→</span>
+                <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="assets/icons/ui.svg#forward" />
+                </svg>
               </a>
-            </article>
-            <article>
-              <h3>
-                <span>3.</span>
-                상대방의 입장에서 한 번 더 생각하는 커뮤니케이션
-              </h3>
+            </div>
+          </details>
+          <details class="profile-story">
+            <summary>
+              <span class="item-name">
+                <span class="number">3.</span>
+                커뮤니케이션
+              </span>
+              <span class="item-note">상대가 읽고 나서 무엇을 해야 할지 분명하게 써요.</span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="case-text">
               <p>
                 다빈님이 고객사에 보내는 메일, 사용자에게 전달하는 CS 답변, 개발자에게 전달하는
                 요청사항을 다듬는 과정을 보면 공통점이 있어요.
@@ -448,16 +449,24 @@
               <p>
                 특히 입장이 서로 다른 사람들 사이에서 의견을 조율해야 하는 PM에게 잘 어울리는 강점이에요.
               </p>
-              <a href="#plants-calendar">
+              <a class="text-link" href="#plants-calendar">
                 모두의 식물 사용자 답변 보기
-                <span aria-hidden="true">→</span>
+                <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="assets/icons/ui.svg#forward" />
+                </svg>
               </a>
-            </article>
-            <article>
-              <h3>
-                <span>4.</span>
-                기획을 돌아보고 결과까지 확인하는 책임감
-              </h3>
+            </div>
+          </details>
+          <details class="profile-story">
+            <summary>
+              <span class="item-name">
+                <span class="number">4.</span>
+                책임감
+              </span>
+              <span class="item-note">동행 찾기를 개편한 뒤 실제 만남까지 확인했어요.</span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="case-text">
               <p>
                 잼핏의 동행 모집 기능이 기대만큼 쓰이지 않자 다빈님은 처음 세운 가정부터 다시 살펴봤어요.
                 오늘 당장 방탈출을 하고 싶은 사람이 글을 올리고 댓글을 기다릴 수 있을까요?
@@ -471,34 +480,104 @@
                 그다음이에요. 다빈님은 이용자 후기를 찾아보며
                 <strong>잼핏에서 만난 사람들이 실제로 함께 방탈출을 했는지까지 확인했어요.</strong>
               </p>
-              <a href="#jamfit">
+              <a class="text-link" href="#jamfit">
                 잼핏 동행 찾기 개선 과정 보기
-                <span aria-hidden="true">→</span>
+                <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="assets/icons/ui.svg#forward" />
+                </svg>
               </a>
-            </article>
-            <article class="strength-summary">
-              <h3>
-                <span>5.</span>
-                사람과 사업, 기술을 함께 바라보는 시야
-              </h3>
-              <div>
-                <p>다빈님은 하나의 서비스를 기획하면서 생각하는 범위가 넓어요.</p>
+            </div>
+          </details>
+          <details class="profile-story">
+            <summary>
+              <span class="item-name">
+                <span class="number">5.</span>
+                사업 관점
+              </span>
+              <span class="item-note">강의를 판매할 때 환불이 강사 정산에 미칠 영향까지 살펴요.</span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="case-text">
+              <p>다빈님은 하나의 서비스를 기획하면서 생각하는 범위가 넓어요.</p>
+              <p>
+                사용자의 편의성부터 개발 가능 여부, 운영 리소스, 파트너와의 관계, 수익 구조, 계약과
+                정산까지 자연스럽게 관심을 가져요.
+              </p>
+              <p>
+                그래서 저는 다빈님이 앞으로 사업적인 의사결정까지 맡는 PM으로 성장할 가능성이 크다고
+                생각해요.
+              </p>
+              <a class="text-link" href="#knowhow-policy">
+                노하우집 판매·정산 정책 보기
+                <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="assets/icons/ui.svg#forward" />
+                </svg>
+              </a>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="reflection" aria-labelledby="profile-notes-title">
+        <div class="wrap note-inner">
+          <div class="attribution">
+            <p class="profile-author">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 2C5.8 2 1.5 5.7 1.5 11c0 3.1 1.6 5.5 4 7.1l-.8 3.1a.7.7 0 0 0 1 .8l4.4-2.2 1.9.1c6.1 0 10.5-3.6 10.5-8.9S18.1 2 12 2Z"
+                />
+                <g fill="white">
+                  <circle cx="7.5" cy="11" r="1.25" />
+                  <circle cx="12" cy="11" r="1.25" />
+                  <circle cx="16.5" cy="11" r="1.25" />
+                </g>
+              </svg>
+              GPT says
+            </p>
+            <h2 id="profile-notes-title">내가 다빈님을 다른 사람에게 소개한다면</h2>
+          </div>
+          <div class="letter-side">
+            <blockquote>
+              “함께 일할수록
+              <span>더 좋은 동료가 되어가는 사람.”</span>
+            </blockquote>
+            <details class="letter">
+              <summary>
+                <span class="read">소개글 전체 읽기</span>
+                <span class="close">소개글 접기</span>
+                <svg class="line-icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="assets/icons/ui.svg#down" />
+                </svg>
+              </summary>
+              <div class="profile-letter">
+                <p>다빈님은 자신의 일에 애정이 많은 사람이에요.</p>
                 <p>
-                  사용자의 편의성부터 개발 가능 여부, 운영 리소스, 파트너와의 관계, 수익 구조, 계약과
-                  정산까지 자연스럽게 관심을 가져요.
+                  작은 불편함도 쉽게 지나치지 않고, 더 나은 방법이 있을 것 같으면 직접 찾아보고 시도해
+                  봐요. 처음 접하는 분야에도 겁이 적고, 필요한 역량이 있다면 기꺼이 시간을 들여 배워요.
                 </p>
                 <p>
-                  그래서 저는 다빈님이 앞으로 사업적인 의사결정까지 맡는 PM으로 성장할 가능성이 크다고
-                  생각해요.
+                  함께 일하는 사람들에게도 관심이 많아요. 자신의 말과 결정이 상대방에게 어떤 영향을
+                  미칠지 고민하고, 함께 일하는 과정에서 자신이 부족했던 부분을 돌아볼 줄 알아요.
+                </p>
+                <p>
+                  욕심이 많아서 가끔은 스스로 일을 어렵게 만들기도 하고, 잘하고 싶은 마음에 너무 많은
+                  것을 책임지려고 할 때도 있어요. 그래도 저는 다빈님이 가진 가장 좋은 자질은 자신의
+                  부족함을 발견했을 때 다음 행동을 바꾸려고 노력한다는 점이라고 생각해요.
+                </p>
+                <p><strong>함께 일할수록 더 좋은 동료가 되어가는 사람.</strong></p>
+                <p>지금까지 제가 지켜본 다빈님은 그런 사람이에요.</p>
+                <p>
+                  그리고 개인적으로 다빈님이 앞으로 가장 크게 성장할 수 있는 지점은 더 많은 일을 할 수
+                  있게 되는 것보다,
+                  <strong>
+                    많은 일 중에서 정말 중요한 일을 선택하고 사람들과 함께 성과를 만들어내는 능력이라고
+                    생각해요.
+                  </strong>
                 </p>
               </div>
-              <a href="#knowhow-policy">
-                노하우집 판매·정산 정책 보기
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+            </details>
           </div>
-        </section>
+        </div>
       </section>
     </main>
 
@@ -5301,6 +5380,12 @@
         <b>·</b>
         PM 포트폴리오
       </span>
+      <a class="cover-pdf" href="assets/docs/dabin-lim-portfolio.pdf" download="dabin-lim-portfolio.pdf">
+        <svg class="ui-icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24">
+          <use href="assets/icons/ui.svg#download" />
+        </svg>
+        PDF 저장
+      </a>
       <a class="hiring" href="#contact">채용 제안</a>
       <a
         href="https://github.com/olabeann2/portfolio"

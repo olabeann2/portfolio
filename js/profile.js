@@ -4,6 +4,44 @@ import { flash } from "./dom.js";
 const number = new Intl.NumberFormat("ko-KR");
 const alreadyLiked = "이미 좋아요를 누르셨어요!";
 
+export function initProfile() {
+  const all = document.querySelector('#profile [aria-controls="stories"]');
+  const stories = [...document.querySelectorAll("#stories > details")];
+  if (all && stories.length) {
+    const expanded = () => stories.every((story) => story.open);
+    const sync = () => {
+      all.textContent = expanded() ? "모두 접기" : "모두 펼치기";
+    };
+    all.addEventListener("click", () => {
+      const open = !expanded();
+      for (const story of stories) story.open = open;
+      sync();
+    });
+    for (const story of stories) story.addEventListener("toggle", sync);
+    sync();
+    all.hidden = false;
+  }
+
+  // Keep the floating launcher clear of the two links on initial mobile layout.
+  const layout = document.querySelector(".profile-layout");
+  const actions = layout?.querySelector(".actions");
+  const chat = document.querySelector("#coffee-chat");
+  if (!actions || !chat) return;
+  function reserveLinks() {
+    chat.style.removeProperty("--profile-lift");
+    if (innerWidth > 520 || !actions.getClientRects().length) return;
+    const button = chat.getBoundingClientRect();
+    const links = actions.getBoundingClientRect();
+    const top = links.top + scrollY;
+    if (button.top < top + links.height + 9 && button.bottom > top - 9 && links.right > button.left) {
+      chat.style.setProperty("--profile-lift", Math.ceil(button.bottom - top + 12) + "px");
+    }
+  }
+  if (window.ResizeObserver) new ResizeObserver(reserveLinks).observe(layout);
+  window.addEventListener("resize", reserveLinks);
+  reserveLinks();
+}
+
 // The server remembers the public IP even when the visitor changes devices.
 export function initProfileLikes() {
   const buttons = Array.from(document.querySelectorAll(".profile-like"));
