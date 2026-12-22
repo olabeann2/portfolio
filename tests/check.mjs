@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
@@ -47,7 +48,16 @@ assert.deepEqual(
   shortcuts.map((match) => match[1]),
   projects.slice(0, 3),
 );
-assert.match(html, /class="cover-pdf"\s+href="assets\/docs\/dabin-lim-portfolio.pdf"\s+download=/);
+const pdfPath = "assets/docs/dabin-lim-portfolio.pdf";
+const pdfBytes = readFileSync(join(root, pdfPath));
+const pdfVersion = createHash("sha256").update(pdfBytes).digest("hex").slice(0, 8);
+const pdfHref = pdfPath + "?v=" + pdfVersion;
+assert.equal(refs.filter((ref) => ref === pdfHref).length, 3, "All PDF links should serve the current file");
+assert.ok(html.includes(`class="cover-pdf" href="${pdfHref}" download=`));
+const pdfSize = (pdfBytes.length / 1e6).toFixed(1);
+for (const source of [html, read("js/navigation.js")]) {
+  assert.ok(source.includes(`28쪽 · ${pdfSize} MB`), "Stale portfolio download description");
+}
 for (const name of projects) {
   for (const suffix of ["", "-demo", "-process", "-evidence"])
     assert(ids.includes(name + suffix), name + suffix);

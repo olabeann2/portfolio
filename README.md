@@ -4,7 +4,7 @@
 
 교육, 결제, 예약, 커머스, 커뮤니티 서비스를 기획해 온 PM·서비스 기획자 임다빈입니다. 사용자 조사와 문제 정의에서 시작해 MVP 설계, 화면·운영 정책, 개발 협업, QA, 출시 및 성과 검증까지 제품의 전 과정을 경험했습니다. 프로토타입을 직접 제작해 이해관계자의 합의를 이끌고, 사업 기회와 제품 요구사항을 구체화합니다.
 
-**[웹 포트폴리오](https://dabin-lim.com/) · [임다빈 소개](https://dabin-lim.com/#profile) · [포트폴리오 PDF (26쪽)](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://dabin-lim.com/#contact)**
+**[웹 포트폴리오](https://dabin-lim.com/) · [임다빈 소개](https://dabin-lim.com/#profile) · [포트폴리오 PDF (28쪽)](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://dabin-lim.com/#contact)**
 
 ![임다빈 PM · 서비스 기획 포트폴리오](assets/images/home/share.jpg)
 
