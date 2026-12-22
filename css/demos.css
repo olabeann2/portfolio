@@ -374,6 +374,55 @@ html {
   width: 100%;
   margin-top: 16px;
 }
+.ticket-states {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: 15px;
+  background: #fff8d3;
+}
+.ticket-state {
+  min-height: 44px;
+  padding: 4px 1px;
+  border-radius: 11px;
+  color: #51471e;
+  font-size: clamp(0.775rem, 4.1cqi, 0.91rem);
+  font-weight: 650;
+  line-height: 1.35;
+}
+.ticket-state[aria-pressed="true"] {
+  color: white;
+  background: #1d1d1f;
+  font-weight: 750;
+}
+.ticket-reserve {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px auto 0;
+  min-height: 44px;
+  width: 100%;
+  background: white;
+  color: #1d1d1f;
+  border-radius: 12px;
+  font-size: 0.93rem;
+  font-weight: 700;
+}
+.ticket-reserve::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.entry-ticket__indicators [data-countdown] {
+  color: #ffec58;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
 /* The two panels and their states follow the mobile gate view in letsrunpark-reser. */
 #pony-stage .m-app:has(.entry-ticket) {
   background: linear-gradient(180deg, #1d1d1f 0, #1d1d1f 220px, #fff7ee 220px);
@@ -711,9 +760,14 @@ html {
   filter: none;
   opacity: 1;
 }
-.entry-ticket[data-access-state="ended"] .entry-ticket__status {
+.entry-ticket:is([data-access-state="ended"], [data-access-state="cancelled"]) .entry-ticket__status {
   border-color: rgba(255, 255, 255, 0.12);
-  background: var(--grey);
+  background: #57575d;
+}
+.entry-ticket[data-access-state="cancelled"] .entry-ticket__live {
+  background: var(--coral-100);
+  border-color: var(--coral-200);
+  color: var(--coral-600);
 }
 @keyframes ticketPulse {
   0%,

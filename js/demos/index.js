@@ -1,5 +1,5 @@
 import { $$, flash } from "../dom.js";
-import pony from "./pony.js?v=0ab43cbd";
+import pony from "./pony.js?v=455ee6b3";
 import store from "./store.js?v=4b1edb36";
 import knowhow from "./knowhow.js?v=c43f49a8";
 import jamfit from "./jamfit.js?v=8e5933f5";

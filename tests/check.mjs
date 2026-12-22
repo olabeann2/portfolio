@@ -140,9 +140,32 @@ assert.doesNotMatch(motion, /art-bg/);
 await import("./folder.mjs");
 
 const { default: booking } = await import("../js/demos/pony.js");
-assert.match(booking({ slot: 0 }), /10:00은 이미 예약/);
-assert.doesNotMatch(booking({ slot: 2 }), /다른 시간을 선택해 주세요/);
-assert.doesNotMatch(booking({ date: 1, slot: 0 }), /다른 시간을 선택해 주세요/);
+const initialTicket = booking({});
+assert.match(
+  initialTicket,
+  /data-access-state="active".*13:00:09.*지금 입장할 수 있습니다.*13:20~13:45.*DEMO-261219-1320/s,
+);
+assert.match(initialTicket, /포니 예약해 보기/);
+assert.doesNotMatch(initialTicket, /m-slots/);
+for (const [sampleGate, [access, label]] of [
+  ["upcoming", "입장 대기"],
+  ["active", "입장 가능"],
+  ["ended", "입장 종료"],
+  ["cancelled", "취소 완료"],
+].entries()) {
+  const preview = booking({ sampleGate, booked: 1, date: 2, slot: 1, qty: 3, discount: 1 });
+  assert(preview.includes('data-access-state="' + access + '"'));
+  assert.equal(preview.match(/aria-pressed="true"\s*>([^<]+)<\/button>/)?.[1], label);
+  assert.equal(preview.match(/aria-pressed="true"/g)?.length, 1);
+  assert.equal(preview.includes("is-live"), access === "active");
+  assert.doesNotMatch(preview, /할인 증빙|총 3명/);
+}
+assert.match(booking({ sampleGate: 0 }), /입장까지 15초/);
+assert.match(booking({ sampleGate: 0, sampleOpened: Date.now() - 15000 }), /data-access-state="active"/);
+assert.match(booking({ sampleGate: 3 }), /취소된 티켓으로는 입장할 수 없습니다/);
+assert.match(booking({ view: 5, slot: 0 }), /10:00은 이미 예약/);
+assert.doesNotMatch(booking({ view: 5, slot: 2 }), /다른 시간을 선택해 주세요/);
+assert.doesNotMatch(booking({ view: 5, date: 1, slot: 0 }), /다른 시간을 선택해 주세요/);
 assert.match(booking({ view: 1, qty: 3, discount: 1 }), /10,000원/);
 const pass = { view: 3, booked: 1, slot: 2, qty: 3, discount: 1 };
 assert.match(booking(pass), /입장까지 3초/);
