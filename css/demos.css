@@ -113,7 +113,7 @@ html {
 .m-person,
 .m-bank,
 .m-name,
-.m-pay-logo {
+.dm-form {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -370,9 +370,9 @@ html {
   font-weight: 460;
   margin-top: 3px;
 }
-.m-otp b {
-  font-size: 1.4rem;
-  letter-spacing: 0.12em;
+.pony-reservation .m-primary {
+  width: 100%;
+  margin-top: 16px;
 }
 /* The two panels and their states follow the mobile gate view in letsrunpark-reser. */
 #pony-stage .m-app:has(.entry-ticket) {
@@ -405,16 +405,6 @@ html {
 #pony-stage .m-body:has(.entry-ticket) {
   padding: 0 10px 8px;
   gap: 14px;
-}
-#pony-stage .m-body:has(.entry-ticket) > .m-group .m-choice {
-  color: #fff;
-  background: #303036;
-  box-shadow: inset 0 0 0 1px #68686e;
-}
-#pony-stage .m-body:has(.entry-ticket) > .m-group .m-choice[aria-pressed="true"] {
-  background: #ffec58;
-  color: #1d1d1f;
-  box-shadow: none;
 }
 .entry-ticket {
   --white: #fff;
@@ -1085,39 +1075,6 @@ html {
 .entry-ticket__pass dd {
   letter-spacing: 0;
 }
-.entry-controls {
-  margin: 0 5px;
-  position: relative;
-}
-.entry-controls .m-choice {
-  background: #fff;
-  color: #505057;
-  line-height: 1.15;
-  font-size: 13px;
-}
-.entry-controls .m-choice small {
-  display: block;
-  font-weight: 550;
-  margin-top: 5px;
-  font-size: 12px;
-}
-.entry-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 9px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #303036;
-}
-.entry-label span {
-  font-size: 12px;
-  font-weight: 500;
-  color: #685649;
-}
-#pony-stage .m-body:has(.entry-ticket) > .m-link {
-  margin: -10px 0 0;
-}
 @container (max-width:340px) {
   .entry-ticket__status {
     padding: 14px 14px 22px;
@@ -1486,9 +1443,80 @@ html {
   text-align: center;
   font-size: 0.84rem;
 }
-.m-chat-person {
-  display: grid;
-  justify-items: center;
+/* In-app conversations */
+.dm-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 116px;
+  max-height: min(34dvh, 275px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 4px;
+}
+.dm-log:empty {
+  display: none;
+}
+.dm-log .m-bubble {
+  max-width: 90%;
+  font-size: 0.91rem;
+  flex: none;
+  overflow-wrap: anywhere;
+}
+.dm-preview {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dm-suggestion {
+  align-self: flex-end;
+  border: 1px solid var(--action);
+  color: var(--action);
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 0.88rem;
+  text-align: left;
+}
+.dm-form {
+  background: var(--shade);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--edge);
+}
+.dm-form input {
+  background: transparent;
+  color: var(--copy);
+  border: 0;
+  width: 100%;
+  padding: 9px;
+  min-width: 0;
+  cursor: text;
+}
+.dm-form input::placeholder {
+  color: var(--sub);
+  font-size: 0.85rem;
+}
+.dm-form .m-primary {
+  flex: none;
+  padding: 8px 12px;
+  font-size: 0.87rem;
+}
+.jamfit .m-mate {
+  border-color: var(--edge);
+}
+.jamfit .m-mate .m-avatar {
+  border-radius: 50%;
+}
+.jamfit .dm-log .m-bubble:not(.mine) {
+  background: var(--shade);
+}
+.jamfit .m-top .m-link {
+  min-width: 44px;
+}
+.jamfit .jf-search button {
+  color: var(--action);
+  background: transparent;
 }
 .jamfit .m-bubble.mine {
   background: var(--action);
@@ -1647,6 +1675,18 @@ html {
   display: block;
   margin: 1em 0 0.32em;
 }
+.mp-care summary {
+  color: #344b14;
+  cursor: pointer;
+  min-height: 44px;
+  padding-top: 12px;
+  font-weight: 730;
+}
+.mp-care summary:focus-visible,
+.dm-log:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
 .mp-description ul {
   padding-left: 1.2em;
   margin: 0;
@@ -1763,7 +1803,7 @@ html {
   }
 }
 
-/* Knowhow creator reports */
+/* Knowhow classroom */
 .knowhow .m-app {
   --action: #5354da;
   --mark: #5354da;
@@ -1783,36 +1823,8 @@ html {
   background: linear-gradient(150deg, #304fc8, #52d4fd);
   clip-path: polygon(0 0, 37% 0, 48% 16%, 100% 16%, 100% 100%, 0 100%);
 }
-.m-lecture,
-.m-course {
-  background: url("../assets/images/knowhow/courses.jpg") 7.98% 51% /182% auto no-repeat;
-  border-radius: 12px;
-}
-.m-lecture {
-  width: min(100%, 270px);
-  aspect-ratio: 302/247;
-  align-self: center;
-}
-.m-course {
-  width: 66px;
-  flex: none;
-  aspect-ratio: 1;
-  background-size: 192%;
-  background-position: 11% 84%;
-}
-.m-revenue {
-  background: linear-gradient(125deg, #425ed9, #6e55d4);
-  color: white;
-  padding: 18px;
-  font-size: 0.78rem;
-}
-.m-revenue .m-muted {
-  color: inherit;
-  opacity: 0.93;
-}
-.m-revenue .m-title {
-  font-size: 1.8rem;
-  font-variant-numeric: tabular-nums;
+.knowhow .m-app .m-choice:disabled {
+  opacity: 1;
 }
 
 /* Egrit */
@@ -1841,19 +1853,65 @@ html {
 .m-attendance {
   text-align: left;
 }
+.eg-task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eg-task b {
+  border-radius: 50%;
+  background: var(--action);
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--on-action);
+}
+.eg-equation {
+  background: var(--shade);
+  font-size: 1.65rem;
+  border-radius: 14px;
+  padding: 26px 8px;
+  text-align: center;
+  font-weight: 650;
+  letter-spacing: normal;
+}
+.eg-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.eg-answers .m-choice {
+  min-height: 54px;
+  font-size: 1.1rem;
+}
 .m-stamps {
   display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
-  gap: 3px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
 }
 .m-stamps i {
   display: block;
-  background: #e5e4e1;
-  height: 10px;
-  border-radius: 20px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e9e0cc;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  width: min(100%, 32px);
+  justify-self: center;
 }
 .m-stamps .stamped {
-  background: #f7b916;
+  background: var(--action);
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+}
+.m-stamps .stamped::before {
+  content: "";
+  width: 33%;
+  height: 15%;
+  transform: translateY(-10%) rotate(-45deg);
+  border-left: 2px solid #603e08;
+  border-bottom: 2px solid #603e08;
 }
 .sim [data-role="film"] {
   color: #5a4216;
@@ -1868,15 +1926,9 @@ html {
 .namane .m-top h3 {
   color: #0a479d;
 }
-.m-pay-logo {
-  font-weight: 750;
-  color: #0e47a2;
-  box-shadow: inset 0 0 0 1.5px var(--action);
-  border-radius: 12px;
-  padding: 14px;
-  background: #f2f7ff;
+.np-amount .m-title {
+  font-size: 1.6rem;
 }
-.m-pay-logo b,
 .m-card-logo {
   font-size: 1.32rem;
   font-weight: 900;
@@ -1888,9 +1940,6 @@ html {
   height: 38px;
   display: grid;
   place-items: center;
-}
-.m-pay-logo span {
-  margin-left: auto;
 }
 .m-bank {
   border: 1px solid var(--edge);
@@ -1969,7 +2018,7 @@ html {
   padding-block: 6px 12px;
   border-bottom: 1px solid var(--edge);
 }
-.m-mate > span {
+.reeltrip .m-mate > span {
   background: #eff2f6;
   display: grid;
   place-items: center;
@@ -2309,64 +2358,30 @@ html {
   line-height: 1.5;
   color: white;
 }
-.rt-origin {
+.rt-sample {
+  padding: 12px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.81rem;
-  color: #36508a;
+  gap: 12px;
+  text-align: left;
+  border: 1px solid var(--edge);
+  background: #fff;
+  border-radius: 16px;
+  font-weight: 720;
 }
-.rt-origin svg,
+.rt-sample b {
+  margin-left: auto;
+  font-size: 1.25rem;
+  color: var(--action);
+}
+.rt-sample .m-muted {
+  font-weight: 500;
+}
 .rt-bookmark svg {
-  flex: none;
   vertical-align: middle;
 }
-.rt-origin span {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.rt-meter {
-  height: 6px;
-  border-radius: 10px;
-  background: #dae3f1;
-  margin-bottom: 18px;
-  overflow: hidden;
-}
-.rt-meter:after {
-  content: "";
-  display: block;
-  height: 100%;
-  background: #2864dc;
-  width: 100%;
-  transform-origin: left;
-  animation: rt-progress 1.25s ease-out;
-}
-@keyframes rt-progress {
-  from {
-    transform: scaleX(0.21);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-.rt-steps {
-  padding: 24px 12px;
+.reeltrip .dm-form {
   background: white;
-  border-radius: 17px;
-  display: grid;
-  gap: 13px;
-  color: #526484;
-}
-.rt-steps svg,
-.rt-steps b {
-  color: #2154bc;
-}
-.rt-steps .m-title {
-  font-size: 1.4rem;
-  line-height: 1.4;
-  margin-bottom: 8px;
-  color: #173b84;
 }
 .review-map-image {
   position: relative;
@@ -2401,9 +2416,6 @@ html {
 }
 .rt-shop {
   background-image: url("../assets/images/reeltrip/shop.jpg");
-}
-.rt-food {
-  background-image: url("../assets/images/reeltrip/food.jpg");
 }
 .review-photo-pin {
   position: absolute;
@@ -2441,12 +2453,6 @@ html {
 .review-photo-pin.active b {
   background: #2864dc;
 }
-.rt-notice {
-  font-size: 0.82rem;
-  color: #214a97;
-  line-height: 1.45;
-  margin-top: -4px;
-}
 .rt-results {
   display: grid;
   gap: 7px;
@@ -2477,10 +2483,6 @@ html {
 .rt-place-card .m-muted {
   font-size: 0.75rem;
 }
-.rt-place-card > .m-muted {
-  max-width: 44px;
-  text-align: center;
-}
 .rt-bookmark {
   width: 44px;
   flex: none;
@@ -2489,11 +2491,6 @@ html {
 .rt-bookmark[aria-pressed="true"] svg {
   fill: #2864dc;
   color: #2864dc;
-}
-@media (prefers-reduced-motion: reduce) {
-  .rt-meter:after {
-    animation: none;
-  }
 }
 @container (max-width:310px) {
   .reeltrip .action-import {

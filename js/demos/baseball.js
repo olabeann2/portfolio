@@ -103,7 +103,6 @@ const markup = `<div id="app">
 
 
     </div>
-    <p style="text-align:center; font-size:11px; color:var(--muted); margin-top:18px">야구 팬 서비스 MVP · 프로토타입</p>
   </section>
 
   <!-- 설정 -->
@@ -339,6 +338,7 @@ LG가 잘한 점은 적은 안타로도 8점을 만든 효율이야. 특히 홈�
   const state = {
     myTeam: null,
     // gameId → {pick, result: 'hit'|'miss'|'void'|null(대기)}
+    predictionOrder: [7, 6],
     predictions: {
       6: { pick: "KT", result: "hit" },
       7: { pick: "LT", result: null },
@@ -384,7 +384,7 @@ LG가 잘한 점은 적은 안타로도 8점을 만든 효율이야. 특히 홈�
       const winner = g.score[0] > g.score[1] ? g.home : g.away;
       return p.pick === winner ? "hit" : "miss";
     }
-    return null; // 대기중
+    return null; // 결과 대기
   }
   const RESULT_LABEL = { hit: "적중!", miss: "아쉽다…", void: "무효" };
 
@@ -564,17 +564,13 @@ LG가 잘한 점은 적은 안타로도 8점을 만든 효율이야. 특히 홈�
       notice = "";
     if (g.status === "scheduled") {
       actions = p
-        ? `<button type="button" class="btn red" data-action="end" data-key="${g.id}">경기 종료 후 결과 보기</button>`
+        ? `<button type="button" class="btn" data-action="route" data-page="mypred">내 예측 기록 보기</button>`
         : `<button type="button" class="btn red" data-action="route" data-page="predict" data-key="${g.id}">⚾ 승부 예측하기</button>`;
       if (p)
-        notice = `<div class="notice blue">이 경기에서 <b>${TEAMS[p.pick].name}</b>의 승리를 예측하셨어요. 경기가 끝나면 결과를 알려드릴게요! (MVP에서는 예측 수정이 불가능해요)</div>`;
+        notice = `<div class="notice blue"><b>${TEAMS[p.pick].name}</b>의 승리를 예측했어요. 경기 종료 후 결과가 표시돼요.</div>`;
     }
     if (g.status === "live") {
-      actions = `<button type="button" class="btn" disabled>예측 마감 — 경기가 진행 중이에요</button>`;
-      notice =
-        `<div class="notice blue">경기 결과는 종료 후에 반영돼요. 조금만 기다려 주세요!</div>` + notice;
-      if (p)
-        notice += `<div class="notice blue"><b>${TEAMS[p.pick].name}</b> 승리에 예측하셨어요. 경기가 끝날 때까지 함께 응원해요!</div>`;
+      notice = `<div class="notice blue">${p ? "<b>" + TEAMS[p.pick].name + "</b>의 승리를 예측했어요." : "경기가 시작돼 예측을 마감했어요."}</div>`;
     }
     if (g.status === "end") {
       actions = `
@@ -621,7 +617,7 @@ LG가 잘한 점은 적은 안타로도 8점을 만든 효율이야. 특히 홈�
       <h1>승부 예측하기</h1>
     </div>
     <div class="section" style="text-align:center; color:var(--muted); font-size:13px; line-height:1.7">
-      ${DAY_LABEL[g.day]} ${g.time} · ${g.stadium} 구장<br><b style="color:var(--navy); font-size:15px">오늘 누가 이길까요?</b>
+      ${DAY_LABEL[g.day]} ${g.time} · ${g.stadium} 구장<br><b style="color:var(--navy); font-size:15px">어느 팀이 이길까요?</b>
     </div>
     <div class="pick-wrap">
       <div class="pick ${pickSel === g.away ? "sel" : ""}" data-action="select" data-club="${g.away}" data-key="${g.id}">
@@ -632,13 +628,14 @@ LG가 잘한 점은 적은 안타로도 8점을 만든 효율이야. 특히 홈�
         ${tdot(g.home)}<b>${TEAMS[g.home].name}</b><small>홈</small>
       </div>
     </div>
-    <div class="notice blue" style="margin-top:20px">예측은 <b>경기 시작 전까지</b>만 가능하고, 제출 후에는 수정할 수 없어요. 경기가 취소되면 자동으로 무효 처리돼요.</div>
+    <div class="notice blue" style="margin-top:20px">제출한 예측은 바꿀 수 없어요.</div>
     <div class="action-stack">
       <button type="button" class="btn red" ${pickSel ? "" : "disabled"} data-action="submit" data-key="${g.id}">예측 제출하기</button>
     </div>`;
   }
   function submitPredict(id) {
     state.predictions[id] = { pick: pickSel, result: null };
+    state.predictionOrder.unshift(id);
     pickSel = null;
     go("predictDone", id);
   }
@@ -649,15 +646,14 @@ LG가 잘한 점은 적은 안타로도 8점을 만든 효율이야. 특히 홈�
     <div class="done-wrap">
       <img src='${MASCOT}' alt="승구">
       <h2>예측 완료!<br>${TEAMS[p.pick].name}의 승리에 한 표 ⚾</h2>
-      <p>경기 시작: ${DAY_LABEL[g.day]} ${g.time} · ${g.stadium} 구장<br>경기가 끝나면 결과를 알려드릴게요.</p>
+      <p>경기 시작: ${DAY_LABEL[g.day]} ${g.time} · ${g.stadium} 구장<br>경기 결과는 내 예측 기록에서 볼 수 있어요.</p>
       <div class="done-card">
-        <div class="card">${tdot(p.pick)}<div style="text-align:left"><b style="font-size:14px">내 픽 · ${TEAMS[p.pick].name}</b><p style="font-size:12px;color:var(--muted);margin-top:2px">${TEAMS[g.away].short} vs ${TEAMS[g.home].short}</p></div><span class="pill" style="margin-left:auto">대기중</span></div>
+        <div class="card">${tdot(p.pick)}<div style="text-align:left"><b style="font-size:14px">내 픽 · ${TEAMS[p.pick].name}</b><p style="font-size:12px;color:var(--muted);margin-top:2px">${TEAMS[g.away].short} vs ${TEAMS[g.home].short}</p></div><span class="pill" style="margin-left:auto">결과 대기</span></div>
       </div>
     </div>
     <div class="action-stack">
-      <button type="button" class="btn red" data-action="end" data-key="${g.id}">경기 종료 후 결과 보기</button>
-<button type="button" class="btn" data-action="route" data-page="home">홈으로</button>
-      <button type="button" class="btn ghost" data-action="route" data-page="games">다른 경기 예측하기</button>
+      <button type="button" class="btn red" data-action="route" data-page="mypred">내 예측 기록 보기</button>
+      <button type="button" class="btn ghost" data-action="route" data-page="games">다른 경기 보기</button>
     </div>`;
   }
 
@@ -790,7 +786,7 @@ LG가 잘한 점은 적은 안타로도 8점을 만든 효율이야. 특히 홈�
 
   /* ================== 내 예측 기록 ================== */
   function renderMyPred() {
-    const ids = Object.keys(state.predictions);
+    const ids = state.predictionOrder;
     $("#mypred-list").innerHTML = ids.length
       ? ids
           .map((id) => {
@@ -800,7 +796,7 @@ LG가 잘한 점은 적은 안타로도 8점을 만든 효율이야. 특히 홈�
             return `<div class="card" data-action="route" data-page="game" data-key="${id}">
       ${tdot(p.pick)}
       <div class="info"><b>${TEAMS[g.away].short} vs ${TEAMS[g.home].short}</b><p>내 픽: ${TEAMS[p.pick].name} · ${DAY_LABEL[g.day]} ${g.time}</p></div>
-      <span class="pill ${res || ""}">${res ? RESULT_LABEL[res] : "대기중"}</span>
+      <span class="pill ${res || ""}">${res ? RESULT_LABEL[res] : "결과 대기"}</span>
     </div>`;
           })
           .join("")
@@ -828,23 +824,6 @@ LG가 잘한 점은 적은 안타로도 8점을 만든 효율이야. 특히 홈�
     <div class="stat"><b>${Object.keys(state.records).length}개</b><span>내 기록</span></div>`;
   }
 
-  // Advance a sample fixture without relying on a live scoreboard.
-  function finish(id) {
-    const g = game(id);
-    if (!g || g.status !== "scheduled" || !state.predictions[id]) return;
-    const home = TEAMS[g.home].short,
-      away = TEAMS[g.away].short;
-    const win = id % 2 ? home : away;
-    g.status = "end";
-    g.score = id % 2 ? [5, 3] : [3, 5];
-    g.summary = [
-      "안녕! 승구야. " + g.stadium + "에서 열린 " + away + " vs " + home + " 경기 이야기야.",
-      win + "의 5 대 3 승리! 7회까지는 두 팀이 3점씩 주고받으며 팽팽하게 맞섰어.",
-      "승부를 가른 건 8회 2사 만루에서 나온 2타점 적시타였어. 9회에는 마무리 투수가 세 타자를 연달아 잡아냈지.",
-      "너는 어느 장면이 가장 기억에 남아?",
-    ].join("\n");
-    go("game", id);
-  }
   let returnTo = "home";
   function refresh() {
     const page = $(".screen.active");
@@ -899,13 +878,10 @@ LG가 잘한 점은 적은 안타로도 8점을 만든 효율이야. 특히 홈�
         renderGames();
         break;
       case "submit":
-        if (pickSel && !state.predictions[id]) submitPredict(id);
+        if (pickSel && game(id)?.status === "scheduled" && !state.predictions[id]) submitPredict(id);
         return;
       case "save":
         saveRecord(id);
-        return;
-      case "end":
-        finish(id);
         return;
     }
     refresh();

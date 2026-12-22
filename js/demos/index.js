@@ -1,13 +1,13 @@
 import { $$, flash } from "../dom.js";
-import pony from "./pony.js?v=20261219";
+import pony from "./pony.js?v=0ab43cbd";
 import store from "./store.js?v=4b1edb36";
-import knowhow from "./knowhow.js?v=20261219";
-import jamfit from "./jamfit.js?v=20261219";
-import plants from "./plants.js?v=20261219";
-import namane from "./namane.js?v=20261219";
-import reeltrip from "./reeltrip.js?v=20261219";
-import egrit from "./egrit.js?v=20261219";
-import baseball from "./baseball.js?v=20261219";
+import knowhow from "./knowhow.js?v=c43f49a8";
+import jamfit from "./jamfit.js?v=8e5933f5";
+import plants from "./plants.js?v=fd3b88d4";
+import namane from "./namane.js?v=7b0ee0b0";
+import reeltrip from "./reeltrip.js?v=c7fd42f0";
+import egrit from "./egrit.js?v=a0e1b970";
+import baseball from "./baseball.js?v=3fa0c015";
 
 const renderers = {
   pony,
@@ -48,14 +48,12 @@ function mount(stage) {
     cleanup?.();
     const before = state;
     state = reset ? {} : { ...state, ...changes };
+    const hadFocus = stage.contains(document.activeElement);
     stage.innerHTML = render(state);
     cleanup = render.bindStage?.(stage, state, paint, before);
     if (reset || !stage.getClientRects().length) return;
     if (automatic) {
-      if (button)
-        stage
-          .querySelector('button[data-set="gate"][aria-pressed="true"]')
-          ?.focus({ preventScroll: true });
+      if (hadFocus) stage.querySelector("h3")?.focus({ preventScroll: true });
       feedback.textContent = stage.querySelector("[data-announce]")?.textContent || "";
       return;
     }

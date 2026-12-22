@@ -1,43 +1,69 @@
-import { app, box, hint, muted, title, tap, row } from "./ui.js?v=20261219";
+import { app, box, hint, muted, title, tap, row, choice } from "./ui.js?v=20261219";
 
-export default function egrit({ view = 0, day = 0 }) {
-  // The home screen counts attendance automatically, without a separate check-in action.
-  const count = 12 + day;
-  const mission = box(
-    muted("열공해 보자!") +
-      row("출석 14회 달성", count + " / 14") +
-      `<div class="m-stamps" aria-label="14회 중 ${count}회 출석">${Array.from({ length: 14 }, (_, i) => '<i class="' + (i < count ? "stamped" : "") + '"></i>').join("")}</div>`,
-    "m-attendance",
-  );
+// Opening the learning home records today's attendance once.
+const stamps = 12;
+const attendance = box(
+  row("출석 목표 14회", stamps + " / 14") +
+    `<div class="m-stamps" aria-label="14회 중 ${stamps}회 출석">${Array.from(
+      { length: 14 },
+      (_, i) => '<i class="' + (i < stamps ? "stamped" : "") + '"></i>',
+    ).join("")}</div>`,
+  "m-attendance",
+);
+const answers = [2, 3, 4, 6];
+const equation = '<div class="eg-equation">3<var>x</var> + 2 = 14</div>';
+
+export default function egrit({ view = 0, pick = 0, checked = 0, solved = 0 }) {
   if (view === 0)
     return app(
       "egrit",
       '<div class="m-egg" aria-hidden="true"></div>' +
         title("아방가릿, 오늘도 반가워!") +
-        muted("04월 0" + (day + 6) + "일 출석 도장을 찍어 줄게요!") +
-        mission +
+        muted("오늘의 출석 도장을 찍었어요.") +
+        attendance +
         tap("확인했어요", { view: 1 }),
     );
   if (view === 2)
     return app(
-      "나의 미션",
-      mission +
-        hint("오늘은 이미 출석했어요. 같은 날에 다시 들어와도 한 번만 쌓여요.") +
-        tap("홈으로 돌아가기", { view: 1 }),
+      "오늘의 문제",
+      muted("수학 · 일차방정식") +
+        title("다음 식을 만족하는 x의 값은?") +
+        equation +
+        '<div class="eg-answers">' +
+        answers
+          .map((value) => choice(value, { pick: value, checked: 0 }, pick === value, "m-choice"))
+          .join("") +
+        "</div>" +
+        (checked ? hint("양변에서 2를 먼저 빼면 3x = 12가 돼요. 다시 풀어볼까요?", "m-error") : "") +
+        tap(
+          "정답 확인",
+          pick === 4 ? { view: 3, solved: 1 } : { checked: 1 },
+          "m-primary",
+          !pick || checked ? "disabled" : "",
+        ),
+      { view: 1 },
+    );
+  if (view === 3)
+    return app(
+      "오늘의 풀이",
+      title("정답이에요! x = 4") +
+        equation +
+        box(row("양변에서 2를 빼면", "3x = 12") + row("양변을 3으로 나누면", "x = 4")) +
+        hint("오늘의 첫 문제를 풀었어요.") +
+        tap("학습 홈으로", { view: 1 }),
       { view: 1 },
     );
   return app(
     "egrit",
     title("아방가릿의 학습 홈") +
-      muted("04월 0" + (day + 6) + "일") +
-      box(row("오늘 푼 문제 수", "0개") + row("오늘 공부 시간", "0시간 0분")) +
-      mission +
-      hint(
-        count === 14
-          ? "출석 미션 완료! 14번 모두 출석했어요."
-          : "오늘의 출석이 기록됐어요. " + (14 - count) + "회 더 출석하면 미션을 달성해요.",
-      ) +
-      (day < 2 ? tap("다음 날 앱 열기", { view: 0, day: day + 1 }) : "") +
-      tap("오늘의 출석 확인", { view: 2 }, "m-secondary"),
+      box(row("오늘 푼 문제 수", solved + "개") + row("오늘의 미션", solved ? "2 / 2" : "1 / 2")) +
+      title("오늘의 미션") +
+      '<div class="eg-task"><b>✓</b> 오늘 출석하기</div>' +
+      '<div class="eg-task"><b>' +
+      (solved ? "✓" : "2") +
+      "</b> 수학 문제 한 개 풀기</div>" +
+      tap(solved ? "풀이 다시 보기" : "바로 공부하러 가기", { view: solved ? 3 : 2 }) +
+      attendance +
+      muted("두 번 더 출석하면 14회 미션을 달성해요."),
   );
 }

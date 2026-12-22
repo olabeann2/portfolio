@@ -13,7 +13,9 @@ const resetChat = { view: 0, method: 0, result: 0, decision: 0, query: "" };
 const guide = `몬스테라에 대해 설명드릴게요!
 ${sample}
 <b>몬스테라</b>
-Monstera deliciosa<br>swiss cheese plant · window plant · cut leaf philodendron · fruit salad plant
+Monstera deliciosa<br>
+밝은 간접광이 드는 곳에 두고 흙이 마르면 물을 주세요.
+<details class="mp-care"><summary>관리법 자세히 보기</summary>swiss cheese plant · window plant · cut leaf philodendron · fruit salad plant
 <b>🔍 한눈에 보기</b>
 <ul><li>난이도 · 보통 (약간 잘 견딤)</li><li>빛 요구도 · 중간 광도 / 높은 광도</li><li>적정 온도 · 16~20℃</li><li>겨울 최저 온도 · 13℃ 이상</li><li>습도 · 70% 이상</li><li>냄새 · 약함</li><li>물주기<ul><li>봄 · 흙을 촉촉하게 유지 (과습 주의)</li><li>여름 · 흙을 촉촉하게 유지</li><li>가을 · 흙을 촉촉하게 유지</li><li>겨울 · 표면이 말랐을 때 충분히 관수</li></ul></li></ul>
 <b>🌱 비료</b>비료를 보통 요구함 (봄·여름 2주 1회 수용성 비료)
@@ -21,7 +23,7 @@ Monstera deliciosa<br>swiss cheese plant · window plant · cut leaf philodendro
 <b>🏡 잘 자라는 장소</b>
 <ul><li>거실 창측 (150~300cm)</li><li>발코니 내측 (50~150cm)</li><li>발코니 창측 (0~50cm)</li></ul>
 <b>⚠️ 조심할 점 (병해충)</b><ul><li>응애</li><li>깍지벌레</li><li>가정·온실 반입 시 해충 유입 주의</li></ul>
-<b>💡 TMI POINT</b>몬스테라는 대형 관엽 덩굴식물로 최대 6~8m까지 자랄 수 있어요. 큰 잎의 구멍과 독특한 형태는 폭우와 바람을 견디는 데 도움을 줘요. 직사광선을 피하면 실내에서도 잘 자라요.`;
+<b>💡 TMI POINT</b>몬스테라는 대형 관엽 덩굴식물로 최대 6~8m까지 자랄 수 있어요. 큰 잎의 구멍과 독특한 형태는 폭우와 바람을 견디는 데 도움을 줘요. 직사광선을 피하면 실내에서도 잘 자라요.</details>`;
 export default function plants({
   view = 0,
   method = 0,
@@ -45,7 +47,7 @@ export default function plants({
               '<div class="mp-collection">' +
                 sample +
                 "<b>몬스테라</b></div>" +
-                check("물주기", "water", water) +
+                check(water ? "오늘 물주기 완료" : "오늘 물주기", "water", water) +
                 link("관리법 다시 보기", { view: 0, method: 2, result: 1, decision: 0, query: "" }),
               "m-tasks",
             )
@@ -66,12 +68,16 @@ export default function plants({
     method === 1
       ? bot("찾고 싶은 식물의 사진을 보내 주세요.") +
         (!result ? opt(sample + "예시 사진 보내기", { result: 1, decision: 0 }) : "")
-      : (query && !result ? mine('<span class="mp-query"></span>') : "") +
-        bot("동일 식물명은 나오지 않았어요.<br>혹시 아래에 있나요?") +
-        (!result ? opt("몬스테라", { result: 1, decision: 0, query: "" }) : "");
+      : query
+        ? mine('<span class="mp-query"></span>') +
+          bot("같은 이름을 찾지 못했어요.<br>혹시 이 식물인가요?") +
+          (!result ? opt("몬스테라", { result: 1, decision: 0 }) : "")
+        : !result
+          ? bot("어떤 식물을 찾고 있나요?") + opt("몬스테라", { result: 1, decision: 0 })
+          : "";
   const add = decision
     ? mine(decision === 1 ? "응!" : "아니!") +
-      bot(decision === 1 ? "몬스테라를 내 식물에 추가했어요." : "알겠어요. 다른 식물도 찾아볼까요?") +
+      bot(decision === 1 ? "몬스테라를 내 식물에 추가했어요." : "알겠어요. 식물은 추가하지 않았어요.") +
       (decision === 1 ? opt("내 식물 보기", { view: 1 }) : "") +
       opt("다시 찾기", resetChat)
     : saved
@@ -109,7 +115,7 @@ export default function plants({
       ? '<button type="button" class="mp-down" aria-label="대화 맨 아래로" hidden>↓</button>'
       : "") +
     '<form class="mp-compose"><input type="text" maxlength="42" autocomplete="off" placeholder="' +
-    (method === 2 && !result ? "식물 이름을 입력해 주세요" : "") +
+    (method === 2 && !result ? "식물 이름을 입력해 주세요" : "식물 이름으로 검색") +
     '" aria-label="식물 이름 입력"><button type="submit" aria-label="보내기" hidden>↑</button></form></div>'
   );
 }
@@ -132,7 +138,7 @@ plants.bindStage = (stage, s, paint) => {
     paint({ method: 2, result: +found, decision: 0, query: found ? "" : query });
   };
   const scroll = () => {
-    if (s.decision || s.query) log.scrollTop = log.scrollHeight;
+    if (s.decision || (s.query && !s.result)) log.scrollTop = log.scrollHeight;
     else if (s.result) log.scrollTop = stage.querySelector(".mp-description").offsetTop - 6;
     else if (s.method) log.scrollTop = Math.max(0, log.scrollHeight - log.clientHeight);
     if (down) down.hidden = log.scrollHeight - log.scrollTop - log.clientHeight < 45;
@@ -144,8 +150,15 @@ plants.bindStage = (stage, s, paint) => {
     };
     log.onscroll = () => (down.hidden = log.scrollHeight - log.scrollTop - log.clientHeight < 45);
   }
+  const care = stage.querySelector(".mp-care");
+  if (care)
+    care.ontoggle = () => {
+      if (down) down.hidden = log.scrollHeight - log.scrollTop - log.clientHeight < 45;
+    };
   if (s.result && !s.decision) {
     stage.querySelector(".mp-description").setAttribute("data-next-focus", "");
+  } else if (s.method === 2 && !s.query && !s.decision) {
+    field.setAttribute("data-next-focus", "");
   } else if (s.method) {
     stage
       .querySelector(s.decision ? ".mp-decision button" : ".mp-request button")
