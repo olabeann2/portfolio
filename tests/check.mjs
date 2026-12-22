@@ -111,6 +111,19 @@ for (const slug of projects) {
   assert.ok(html.includes('href="#' + slug + '-demo"'), "Missing shortcut for " + slug);
   assert.ok(html.includes('data-scene="' + slug + '"'), "Missing desktop preview for " + slug);
 }
+// A reader can jump directly from the demo to the reasoning or the underlying QA case.
+for (const [project, anchor] of [
+  ["pony", "pony-results"],
+  ["knowhow", "knowhow-qa"],
+  ["namane", "namane-qa"],
+  ["reeltrip", "reeltrip-booking"],
+]) {
+  const demo = html.slice(
+    html.indexOf('id="' + project + '-demo"'),
+    html.indexOf('id="' + project + '-process"'),
+  );
+  assert(demo.includes('href="#' + anchor + '"'), "Missing demo link to " + anchor);
+}
 const baseballSource = read("js/demos/baseball.js");
 const teamLogos = [...baseballSource.matchAll(/logo:\s*"(assets\/images\/baseball\/[^"]+\.png)"/g)].map(
   (match) => match[1],
@@ -215,7 +228,7 @@ assert.match(jamfit({ view: 5, threads: { 2: [{ text: "안녕하세요" }] } }),
 const { default: plants } = await import("../js/demos/plants.js");
 assert.match(
   plants({}),
-  /mp-snapshot.*이 식물은 어떻게 키워.*몬스테라.*내 식물에 추가.*다른 사진 보내기/s,
+  /mp-snapshot.*이 식물은 어떻게 키워.*몬스테라.*내 식물에 추가.*흐린 사진 보내기/s,
 );
 assert.match(plants({ blurred: 1 }), /잎이 흐릿.*다시 찍어 보내기/s);
 assert.doesNotMatch(plants({ blurred: 1 }), /관리법 자세히 보기|내 식물에 추가/);
@@ -251,6 +264,8 @@ assert.equal((trip({ view: 9 }).match(/class="review-photo-pin/g) || []).length,
 assert.match(trip({ pin: 1 }), /data-also='\{"saved":\[1\]\}'/);
 assert.match(trip({ view: 10, saved: [1, 0] }), /성수동 카페.*서울숲.*메이트 여행 신청/s);
 assert.match(trip({ view: 7, route: [1, 0] }), /성수동 카페 → 서울숲/);
+assert.match(trip({ view: 1 }), /확정 대기.*메이트가 여행비의 10%.*납부.*요청 철회/s);
+assert.match(trip({ view: 3 }), /확정됐어요.*수수료를 납부/s);
 assert.doesNotMatch(trip({ view: 1 }), /일정·만남 문의/);
 assert.match(trip({ view: 3 }), /일정·만남 문의/);
 assert.match(trip({ view: 4 }), /dm-form/);

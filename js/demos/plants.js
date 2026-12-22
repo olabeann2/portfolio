@@ -37,7 +37,7 @@ function photoChat(blurred, saved) {
       ${bot("<div data-announce>" + message + "</div>" + (blurred ? "" : careGuide))}
     </div>
     <div class="mp-actions">
-      ${blurred ? opt("다시 찍어 보내기", { blurred: 0 }) : save + opt("다른 사진 보내기", { blurred: 1 })}
+      ${blurred ? opt("다시 찍어 보내기", { blurred: 0 }) : save + opt("흐린 사진 보내기", { blurred: 1 })}
     </div>
   </div>`;
 }

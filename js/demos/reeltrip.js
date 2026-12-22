@@ -37,7 +37,7 @@ export default function reeltrip(state) {
       "예약 상세",
       "<div data-announce>" +
         title("예약 확정 대기") +
-        muted("준 메이트가 요청을 확인하고 있어요.") +
+        muted("준 메이트가 여행비의 10%를 수수료로 납부하면 예약이 확정돼요.") +
         "</div>" +
         details +
         link("요청 철회", { view: 7 }),
@@ -47,6 +47,7 @@ export default function reeltrip(state) {
       "예약 상세",
       "<div data-announce>" +
         title("예약이 확정됐어요.") +
+        muted("준 메이트가 수수료를 납부했어요.") +
         "</div>" +
         details +
         tap("메이트에게 일정·만남 문의", { view: 4 }),

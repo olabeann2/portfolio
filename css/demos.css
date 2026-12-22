@@ -30,9 +30,105 @@ label {
   margin: 26px 0 8px;
   font-weight: 600;
 }
-.pony .story h1 {
-  font-size: clamp(2.05rem, 3.13vw, 3.6rem);
+.detail .story h1 {
+  font-size: clamp(1.8rem, 3.05vw, 3.12rem);
+  line-height: 1.32;
+  letter-spacing: -0.06em;
 }
+.result-part {
+  display: inline-block;
+  max-width: 100%;
+}
+.detail .story dd,
+.detail .story > p {
+  text-wrap: pretty;
+}
+.detail .story > p strong,
+.detail .spread article p strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+@media (max-width: 850px) {
+  .detail .story h1 {
+    font-size: clamp(1.42rem, 6.85vw, 2.6rem);
+  }
+}
+.sim .case-link {
+  align-self: center;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 44px;
+  margin: -6px 0 -5px;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 12px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.82);
+}
+.sim .case-link:hover,
+.sim .case-link:focus-visible {
+  background: white;
+  opacity: 1;
+}
+.detail .spread article p .text-link {
+  display: block;
+  width: fit-content;
+  margin-top: 10px;
+  font-weight: 650;
+  color: var(--blue);
+}
+.refund-example {
+  background: #f5f3ff;
+  margin-block: 18px 22px;
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 14px;
+  color: var(--quiet);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.refund-example p:first-child {
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.refund-example ol {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0 0 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid #dbd6f2;
+}
+.refund-example li {
+  display: grid;
+  gap: 2px;
+}
+.refund-example b {
+  color: var(--ink);
+  font-size: clamp(1.02rem, 1.5vw, 1.35rem);
+  letter-spacing: -0.03em;
+}
+.refund-example li:last-child b {
+  color: var(--accent);
+}
+@media (max-width: 580px) {
+  .refund-example ol {
+    grid-template-columns: 1fr;
+  }
+  .refund-example li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
 html {
   scroll-padding-top: 16px;
 }
@@ -1421,22 +1517,8 @@ button.store-delivery {
   border-radius: 9px;
   padding-inline: 13px;
 }
-@media (max-width: 550px) {
-  .pony .story h1 {
-    font-size: clamp(1.57rem, 7.15vw, 2.1rem);
-  }
-}
 
 /* Jamfit – keep each stage available when comparing the two flows. */
-.jamfit .story h1 {
-  font-size: clamp(1.8rem, 3.05vw, 3.12rem);
-  line-height: 1.32;
-  letter-spacing: -0.06em;
-}
-.jamfit .story > p strong {
-  color: var(--ink);
-  font-weight: 700;
-}
 .jf-switch {
   background: #17351018;
   border-radius: 16px;
@@ -1654,11 +1736,6 @@ button.store-delivery {
   line-height: 1.48;
   text-align: center;
   letter-spacing: -0.04em;
-}
-@media (max-width: 850px) {
-  .jamfit .story h1 {
-    font-size: clamp(1.42rem, 6.85vw, 2.6rem);
-  }
 }
 @media (max-width: 440px) {
   .jamfit .story .jumps {
