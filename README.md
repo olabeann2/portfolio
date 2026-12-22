@@ -36,7 +36,7 @@
 | [노하우집](https://dabin-lim.com/#knowhow) · 콘텐츠 | 결제월과 환불월이 다를 때의 매출·정산 정책 설계 | 강사 누적 정산액 600만 원 초과 |
 | [Egrit](https://dabin-lim.com/#egrit) · 교육 | 출석 미션과 학습 성취 피드백 설계 | 업데이트 후 새 미션 버튼 클릭 증가 |
 | [NAMANE Pay](https://dabin-lim.com/#namane) · 결제 | 앱 설치·가입·잔액 상태별 결제 예외 흐름 설계 | 화면설계서 및 관리자 정책에 결제 순서 반영 |
-| [말마프렌즈](https://dabin-lim.com/#store) · 커머스 | 기존 기능 재사용 범위, 상품 가격과 배송비 정책 결정 | 개발 3주 만에 굿즈 스토어 출시 |
+| [말마프렌즈](https://dabin-lim.com/#store) · 커머스 | 예약 시스템의 회원·결제 기능을 활용하고 굿즈 주문과 배송 관리 설계 | 개발 3주 만에 굿즈 스토어 출시 |
 | [승승야구](https://dabin-lim.com/#baseball) · 스포츠 | 경기 전 승부 예측과 경기 후 요약·기록 | iOS·Android 출시 |
 | [릴트립](https://dabin-lim.com/#reeltrip) · 여행 | 여행자·메이트 역할별 예약 상태 및 채팅 연결 조건 설계 | 출시 전 · 시안을 통한 정책 검토 |
 

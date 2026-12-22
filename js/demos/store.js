@@ -3,8 +3,6 @@ import {
   group,
   link,
   letsrun,
-  choices,
-  hint,
   row,
   box,
   muted,
@@ -16,117 +14,162 @@ import {
 } from "./ui.js?v=20261219";
 
 const products = [
-  ["말마 인형", 29000],
-  ["경주마 인형 A", 26000],
-  ["경주마 인형 B", 26000],
-  ["말마 미니 인형", 18000],
+  { name: "말마 인형", price: 29000 },
+  { name: "경주마 인형 A", price: 26000 },
+  { name: "경주마 인형 B", price: 26000, soldOut: true },
+  { name: "말마 미니 인형", price: 18000 },
 ];
-const photo = (i) => `<span class="m-toy toy-${i}" role="img" aria-label="${products[i][0]}"></span>`;
+const shipping = 3000;
+const home = { view: 0 };
+const checkout = { view: 2, terms: 0, privacy: 0 };
+const photo = (i, status = "") =>
+  `<span class="m-toy toy-${i}" aria-hidden="true">${status ? `<span>${status}</span>` : ""}</span>`;
+const sum = (items) => items.reduce((n, qty, i) => n + qty * products[i].price, 0);
+const count = (items) => items.reduce((n, qty) => n + qty, 0);
 
-export default function store({
-  view = 0,
-  item = 0,
-  qty = 1,
-  terms = 0,
-  privacy = 0,
-  price = 0,
-  delivery = 0,
-  cart = 0,
-}) {
-  const [name, unit] = products[item],
-    paid = unit * qty + 3000;
-  const product = `<div class="m-product">${photo(item)}<div>${title(name)}${muted(won(unit) + " × " + qty + "개")}</div></div>`;
-  const total = box(
-    row("상품 금액", won(unit * qty)) + row("배송비", "3,000원") + row("최종 결제 금액", won(paid)),
+function bagButton(cart) {
+  const size = count(cart);
+  return tap(
+    `<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+       <path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+     </svg>${size ? `<b>${size}</b>` : ""}`,
+    { view: 5 },
+    "store-bag",
+    `aria-label="장바구니, 상품 ${size}개"`,
+  );
+}
+
+function catalog(cart) {
+  const cards = products.map(({ name, price, soldOut }, i) =>
+    tap(
+      photo(i, soldOut ? "품절" : "판매 중") + name + `<b>${won(price)}</b>`,
+      { view: 1, item: i, qty: 1 },
+      "m-catalog-item",
+      soldOut ? 'disabled aria-label="' + name + ' 품절"' : "",
+    ),
+  );
+  return app(
+    letsrun,
+    `<div class="m-catalog">${cards.join("")}</div>`,
+    null,
+    link("주문 조회", { view: 4 }) + bagButton(cart),
+  );
+}
+
+function lineItems(items, editable = false) {
+  return items
+    .map((qty, i) => {
+      if (!qty) return "";
+      const { name, price } = products[i];
+      const key = "bag" + i;
+      const adjust = editable
+        ? `<div class="store-adjust" role="group" aria-label="${name} 수량">
+           ${counter(key, qty, 1, Infinity, "개")}
+           ${tap("삭제", { [key]: 0 }, "m-link", `aria-label="${name} 삭제"`)}
+         </div>`
+        : "";
+      return `<div class="store-line">
+        <div class="m-product">${photo(i)}
+          <div><strong>${name}</strong>${muted(won(price) + " × " + qty + "개")}</div>
+          <b>${won(price * qty)}</b>
+        </div>${adjust}
+      </div>`;
+    })
+    .join("");
+}
+
+function totals(items, paid = false) {
+  const subtotal = sum(items);
+  return box(
+    row("상품 금액", won(subtotal)) +
+      row("배송비", won(shipping)) +
+      row(paid ? "결제 금액" : "총 결제 금액", won(subtotal + shipping)),
     "m-total",
   );
-  if (view === 0)
-    return app(
-      letsrun,
-      title("공식 굿즈") +
-        '<div class="m-catalog">' +
-        products
-          .map(([n, p], i) =>
-            tap(
-              photo(i) + n + muted(i === 2 ? "품절" : won(p)),
-              { view: 1, item: i, qty: 1 },
-              "m-catalog-item",
-              i === 2 ? "disabled" : "",
-            ),
-          )
-          .join("") +
-        "</div>" +
-        muted("상품을 선택해 상세 정보를 확인해 보세요."),
-    );
-  if (view === 1)
+}
+
+export default function store(state) {
+  const { view = 0, item = 0, qty = 1, fromBag = 0, terms = 0, privacy = 0, orders = [] } = state;
+  // Individual numeric keys let each cart stepper use the common demo controls.
+  const cart = products.map((_, i) => state["bag" + i] ?? 0);
+  const shopMore = tap("쇼핑 계속하기", home, "m-secondary");
+  if (view === 0) return catalog(cart);
+  if (view === 1) {
+    const { name, price } = products[item];
+    const added = cart[item] + qty;
     return app(
       "상품 상세",
       `<div class="m-display">${photo(item)}</div>` +
-        title(name) +
-        row(won(unit), counter("qty", qty, 1, 9, "개")) +
-        row("배송비", "3,000원 · 주문당 부과") +
+        `<div class="store-name">${title(name)}<b>${won(price)}</b></div>` +
+        row("배송비", "주문당 " + won(shipping)) +
+        row("수량", counter("qty", qty, 1, 9, "개")) +
+        (qty > 1 ? row("상품 금액", won(price * qty)) : "") +
         group(
-          tap("장바구니 담기", { view: 5 }, "m-secondary"),
-          tap("바로 구매", { view: 2, cart: 0, terms: 0, privacy: 0 }),
+          tap("장바구니 담기", { view: 5, ["bag" + item]: added }, "m-secondary"),
+          tap("바로 구매", { ...checkout, fromBag: 0 }),
         ),
-      { view: 0 },
+      home,
+      bagButton(cart),
     );
-  if (view === 5)
+  }
+  if (view === 5) {
     return app(
       "장바구니",
-      product +
-        row("수량", counter("qty", qty, 1, 9, "개")) +
-        total +
-        tap(won(paid) + " 주문하기", { view: 2, cart: 1, terms: 0, privacy: 0 }) +
-        link("상품 삭제", { view: 0, qty: 1, cart: 0 }),
-      { view: 1 },
+      count(cart)
+        ? lineItems(cart, true) +
+            totals(cart) +
+            tap(won(sum(cart) + shipping) + " 주문하기", { ...checkout, fromBag: 1 }) +
+            link("쇼핑 계속하기", home)
+        : title("장바구니가 비어 있어요.") + tap("굿즈 둘러보기", home),
+      home,
     );
-  if (view === 2)
+  }
+  if (view === 2) {
+    const items = fromBag ? cart : products.map((_, i) => (i === item ? qty : 0));
+    const clearBag = fromBag ? Object.fromEntries(products.map((_, i) => ["bag" + i, 0])) : {};
     return app(
       "주문서",
-      product +
+      lineItems(items) +
         row("배송지", "경기 과천시 · 예시 주소") +
-        total +
+        totals(items) +
         '<div class="m-terms">' +
         check("구매 전 확인사항에 동의합니다. (필수)", "terms", terms) +
-        check("배송을 위한 개인정보 수집·이용에 동의합니다. (필수)", "privacy", privacy) +
+        check("주문 및 배송을 위한 개인정보 수집·이용에 동의합니다. (필수)", "privacy", privacy) +
         "</div>" +
         tap(
-          won(paid) + " 결제하기 · 체험",
-          { view: 3 },
+          won(sum(items) + shipping) + " 결제하기 · 체험",
+          { view: 3, orders: [items, ...orders], ...clearBag },
           "m-primary",
           terms && privacy ? "" : "disabled",
-        ) +
-        hint(
-          terms && privacy
-            ? "두 항목을 모두 확인했어요."
-            : "필수 항목을 모두 확인하면 결제할 수 있어요.",
         ),
-      { view: cart ? 5 : 1 },
+      { view: fromBag ? 5 : 1 },
     );
-  if (view === 3)
+  }
+  if (view === 3) {
+    const last = orders[0];
     return app(
-      "주문 조회",
-      title("주문이 완료됐어요.") +
-        product +
-        total +
-        muted("구매 조건 v1.0 · 개인정보 v1.0 동의<br>12월 19일 13:20 · 예시 주문") +
-        tap("판매 조건이 바뀌면?", { view: 4 }),
+      "주문 완료",
+      `<div class="store-success"><span aria-hidden="true">✓</span>
+        ${title("주문이 완료됐어요.")}${muted("체험 주문으로 실제 결제되지는 않았어요.")}</div>` +
+        lineItems(last) +
+        row("결제 금액", won(sum(last) + shipping)) +
+        tap("주문 내역 보기", { view: 4 }) +
+        link("쇼핑 계속하기", home),
     );
+  }
   return app(
-    "주문 내역 비교",
-    product +
-      muted("현재 판매가") +
-      choices([won(unit), won(unit + 5000)], "price", price) +
-      muted("현재 배송비") +
-      choices(["3,000원", "무료"], "delivery", delivery) +
-      box(
-        row("지금 구매하면", won(qty * (unit + price * 5000) + (delivery ? 0 : 3000))) +
-          row("내 주문 결제액", won(paid)),
-        "m-total",
-      ) +
-      hint("이전 주문에는 결제 당시의 상품가와 배송비가 그대로 남아요.") +
-      tap("주문 내역 보기", { view: 3 }),
-    { view: 3 },
+    "주문 조회",
+    orders.length
+      ? orders
+          .map(
+            (items, i) =>
+              `<details class="store-order" ${i ? "" : "open"}>
+            <summary>주문 ${orders.length - i} · 총 ${count(items)}개 <b>${won(sum(items) + shipping)}</b></summary>
+            ${lineItems(items)}${totals(items, true)}
+          </details>`,
+          )
+          .join("") + shopMore
+      : title("아직 주문 내역이 없어요.") + tap("굿즈 둘러보기", home),
+    home,
   );
 }

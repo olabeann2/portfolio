@@ -1,6 +1,6 @@
 import { $$, flash } from "../dom.js";
 import pony from "./pony.js?v=20261219";
-import store from "./store.js?v=20261219";
+import store from "./store.js?v=4b1edb36";
 import knowhow from "./knowhow.js?v=20261219";
 import jamfit from "./jamfit.js?v=20261219";
 import plants from "./plants.js?v=20261219";

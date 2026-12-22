@@ -1176,48 +1176,192 @@ html {
 .entry-ticket__status > p {
   margin-bottom: 7px;
 }
+/* Malma Friends store */
+.store .m-lets {
+  background: url("../assets/images/store/catalog.jpg") 4.37% 3.9%/448% auto no-repeat;
+}
+.store-bag {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  margin-right: -8px;
+}
+.store-bag b {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  padding: 1px 4px;
+  border-radius: 10px;
+  background: var(--mark);
+  color: white;
+  font-size: 0.7rem;
+}
 .m-catalog {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 12px;
 }
 .m-catalog-item {
   text-align: left;
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.93rem;
+  font-weight: 650;
 }
-.m-toy {
+.m-catalog-item b {
   display: block;
+  margin-top: 3px;
+  font-size: 0.9rem;
+}
+.m-app .m-catalog-item:disabled {
+  color: var(--sub);
+  opacity: 1;
+}
+.m-catalog-item:not(:disabled):hover .m-toy {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+/* Crop just the artwork from the 824 × 1760 catalog. The labels stay readable at any size. */
+.m-toy {
+  display: grid;
+  place-items: center;
+  position: relative;
   aspect-ratio: 1;
   border-radius: 12px;
-  background: url("../assets/images/store/catalog.jpg") 7.3% 16%/225.5% auto no-repeat;
+  background: #e9e6df;
 }
-.m-catalog-item .m-toy {
-  margin-bottom: 7px;
+.m-toy::before {
+  content: "";
+  width: 65%;
+  aspect-ratio: 1;
+  background: url("../assets/images/store/catalog.jpg") 16.44% 18.95%/343.33% auto no-repeat;
 }
 .toy-1 {
-  background-position: 92.7% 16%;
+  background: #e0ebdb;
+}
+.toy-1::before {
+  background-position: 83.56% 18.95%;
 }
 .toy-2 {
-  background-position: 7.3% 60.1%;
+  background: #faefeb;
 }
-.toy-3 {
-  background-position: 92.7% 60.1%;
+.toy-2::before {
+  background-position: 16.44% 59.61%;
+}
+.toy-3::before {
+  background-position: 83.56% 59.61%;
+}
+.m-catalog-item .m-toy {
+  margin-bottom: 8px;
+}
+.m-toy > span {
+  position: absolute;
+  left: 6%;
+  top: 6%;
+  color: #fff;
+  background: #201f21;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+}
+.toy-2 > span {
+  background: #676462;
 }
 .m-display .m-toy {
-  width: min(100%, 216px);
+  width: min(100%, 226px);
   margin: auto;
 }
 .m-product .m-toy {
-  width: 64px;
+  width: clamp(46px, 16cqi, 60px);
   flex: none;
 }
+.store-name,
+.store-adjust,
+.store-order summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.store-name {
+  font-size: 1.15rem;
+}
+.store-name b,
+.store-line .m-product > b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.store-adjust {
+  margin-top: 8px;
+}
+.store-adjust .m-link {
+  min-width: 44px;
+}
+.store-line + .store-line,
 .m-terms {
   border-top: 1px solid var(--edge);
-  padding-top: 7px;
+  padding-top: 9px;
 }
 .m-terms .m-check {
   font-size: 0.86rem;
+}
+.store-success {
+  text-align: center;
+  padding: 8px 0 20px;
+  border-bottom: 1px solid var(--edge);
+}
+.store-success > span:first-child {
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  background: var(--action);
+  border-radius: 50%;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.store-order summary {
+  cursor: pointer;
+  min-height: 44px;
+  font-weight: 650;
+}
+.store-order summary::-webkit-details-marker {
+  display: none;
+}
+.store-order summary b {
+  margin-left: auto;
+}
+.store-order summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.store-order[open] summary::after {
+  margin-top: 6px;
+  transform: rotate(225deg);
+}
+.store-order > * + * {
+  margin-top: 12px;
+}
+.store-order + .store-order {
+  border-top: 1px solid var(--edge);
+}
+@container (max-width: 315px) {
+  .m-catalog-item .m-toy::before {
+    margin-top: 11%;
+  }
+  .store-line .m-product {
+    gap: 6px;
+    font-size: 0.85rem;
+  }
+  .store-line .m-muted {
+    font-size: 0.77rem;
+  }
 }
 .pony .m-top .m-link {
   background: #ffeb54;
