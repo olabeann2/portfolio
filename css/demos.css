@@ -1427,7 +1427,263 @@ button.store-delivery {
   }
 }
 
-/* Jamfit */
+/* Jamfit – keep each stage available when comparing the two flows. */
+.jamfit .story h1 {
+  font-size: clamp(1.8rem, 3.05vw, 3.12rem);
+  line-height: 1.32;
+  letter-spacing: -0.06em;
+}
+.jamfit .story > p strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.jf-switch {
+  background: #17351018;
+  border-radius: 16px;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  margin-bottom: 13px;
+}
+.jf-option {
+  font-size: clamp(0.81rem, 4.45cqi, 1rem);
+  font-weight: 690;
+  min-height: 44px;
+  color: #304622;
+  letter-spacing: -0.045em;
+  border-radius: 12px;
+}
+.jf-option[aria-pressed="true"] {
+  background: #171818;
+  color: white;
+  box-shadow: 0 2px 7px #2c430f25;
+}
+.jf-option[aria-pressed="true"]::before {
+  content: "";
+  display: inline-block;
+  background: #d4fc62;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin: 0 6px 2px 0;
+}
+.jf-post,
+.jf-theme,
+.jf-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.jf-post {
+  padding: 12px;
+  border-radius: 14px;
+  text-align: left;
+  color: var(--copy);
+  background: #212122;
+}
+.jf-post:hover {
+  background: #2d2d2d;
+}
+.jf-post strong {
+  display: block;
+  font-size: clamp(0.9rem, 4.65cqi, 1.02rem);
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+.jf-post .m-muted {
+  font-size: clamp(0.79rem, 4.1cqi, 0.89rem);
+}
+.jf-post > span:last-child {
+  min-width: 0;
+}
+.jf-cover {
+  flex: none;
+  display: block;
+  width: clamp(55px, 20cqi, 75px);
+  aspect-ratio: 0.77;
+  border-radius: 9px;
+}
+.jf-cover-0 {
+  background: url("../assets/images/jamfit/board-detail.webp") 7.86% 75.1%/646% auto no-repeat;
+}
+.jf-cover-1 {
+  background: url("../assets/images/jamfit/board-list.webp") 11.2% 37.4%/512% auto no-repeat;
+}
+.jf-cover-2 {
+  background: url("../assets/images/jamfit/recruitment.jpg") 11.4% 54.65%/517% auto no-repeat;
+}
+.jf-add-post {
+  color: var(--action);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.jf-subject {
+  background: #050505;
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 1px;
+  padding: 14px var(--pad);
+}
+.jf-subject > span {
+  background: #c6bbff;
+  color: #211635;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 6px;
+}
+.jf-subject .m-title {
+  margin-top: 7px;
+}
+.jf-author {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.jf-author > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  aspect-ratio: 1;
+  background: #453d70;
+  border-radius: 50%;
+}
+.jf-facts {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 7px;
+  font-size: 0.88rem;
+  padding: 4px;
+}
+.jf-facts dt {
+  color: #c1c2c7;
+}
+.jf-facts dd,
+.jf-comments em {
+  color: var(--action);
+  font-style: normal;
+}
+.jf-theme .jf-cover {
+  width: 42px;
+}
+.jf-body {
+  line-height: 1.63;
+  white-space: pre-wrap;
+}
+.jf-comments {
+  border-top: 1px solid var(--edge);
+  padding-top: 11px;
+  font-size: 0.88rem;
+}
+.jf-comments [role="log"] {
+  max-height: 145px;
+  overflow: auto;
+}
+.jf-comments p {
+  margin-top: 7px;
+}
+.jf-write {
+  display: grid;
+  gap: 16px;
+}
+.jf-write label {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.jf-write :is(input, textarea) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  cursor: text;
+  color: var(--copy);
+  background: var(--shade);
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  resize: vertical;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.jf-write :is(input, textarea)::placeholder {
+  color: #b7b7bd;
+}
+.jf-compare {
+  scroll-margin-top: calc(var(--bar) + 25px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 36px);
+  margin-block: 30px 32px;
+}
+.jf-compare h4 {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: clamp(1rem, 1.38vw, 1.22rem);
+  letter-spacing: -0.045em;
+}
+.jf-compare h4 span {
+  font-size: 0.86rem;
+  color: #596c86;
+}
+.jf-compare > div + div h4 span {
+  color: var(--blue);
+}
+.jf-compare .pics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  margin-top: 15px;
+}
+.jf-compare .enlarge {
+  padding: 0;
+  background: #171717;
+  border: 0;
+  aspect-ratio: 0.475;
+  width: 100%;
+  border-radius: 12px;
+}
+.jf-compare .enlarge img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+.jf-compare .pics figcaption {
+  font-size: 0.85rem;
+  line-height: 1.48;
+  text-align: center;
+  letter-spacing: -0.04em;
+}
+@media (max-width: 850px) {
+  .jamfit .story h1 {
+    font-size: clamp(1.42rem, 6.85vw, 2.6rem);
+  }
+}
+@media (max-width: 440px) {
+  .jamfit .story .jumps {
+    justify-content: space-between;
+    gap: 0 7px;
+  }
+  .jamfit .story .jumps a:not(.try-link) svg {
+    display: none;
+  }
+}
+@media (max-width: 1080px) and (min-width: 851px), (max-width: 600px) {
+  .jf-compare {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .jf-compare h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .jf-compare > div {
+    max-width: 430px;
+    width: 100%;
+  }
+}
 .jamfit .m-app {
   --surface: #141414;
   --copy: #fafafa;

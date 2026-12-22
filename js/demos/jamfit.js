@@ -22,7 +22,173 @@ const tag = (name, id) =>
 function options(key, value, labels, empty) {
   return group(...[empty, ...labels].map((t, i) => choice(t, { [key]: i }, i === value)));
 }
-export default function jamfit({
+// Keep the two experiences independent when comparing the old and new flows.
+const posts = [
+  [
+    "검은마법사 하실 분 구해요!",
+    "검은 마법사",
+    "12월 28일",
+    "시간 무관",
+    "1 / 3인",
+    "강남에서 검은 마법사 같이 하실 분 있나요? 가능하신 시간대를 댓글로 남겨 주세요.",
+    "방탈출 초보",
+  ],
+  [
+    "이번 주말에 같이 탈출해요!",
+    "환생시험",
+    "1월 12일",
+    "오후 2시",
+    "1 / 3인",
+    "이번 주말에 환생시험 같이 하실 두 분 구해요. 처음 오시는 분도 환영해요!",
+    "열쇠지기",
+  ],
+  [
+    "조각모음 한 분 더 모십니다",
+    "조각모음",
+    "1월 16일",
+    "오후 6시",
+    "3 / 4인",
+    "한 자리가 비었어요. 함께하실 분은 댓글 남겨 주세요!",
+    "탈출왕",
+  ],
+];
+function board({ post = -1, myPost, comments = {} }) {
+  if (post === -2)
+    return app(
+      myPost ? "모집글 수정" : "모집글 쓰기",
+      '<form class="jf-write"><label>제목<input name="subject" required maxlength="45" placeholder="어떤 동행을 찾으세요?"></label><label>내용<textarea required name="body" maxlength="300" rows="5" placeholder="테마, 일시, 모집 인원을 적어 주세요."></textarea></label><button class="m-primary" type="submit">저장</button></form>',
+      { post: -1 },
+    );
+  if (post === -1) {
+    const item = (i, title, info) =>
+      tap(
+        (i === 3 ? "" : '<span class="jf-cover jf-cover-' + i + '" aria-hidden="true"></span>') +
+          "<span><strong>" +
+          title +
+          "</strong>" +
+          info +
+          "</span>",
+        { post: i },
+        "jf-post",
+      );
+    return app(
+      "우리 함께 탈출해요!",
+      (myPost
+        ? item(3, "<span data-subject></span>", muted("내 모집글 · 댓글 " + (comments[3]?.length || 0)))
+        : "") +
+        posts
+          .map(([label, game, date, time, party], i) =>
+            item(i, label, muted(game) + muted(date + " · " + time) + muted(party)),
+          )
+          .join(""),
+      null,
+      tap(myPost ? "내 모집글 수정" : "＋ 모집글 쓰기", { post: -2 }, "jf-add-post"),
+    );
+  }
+  const [subject, game, date, time, party, body, host] = posts[post] || [
+    "<span data-subject></span>",
+    "",
+    "",
+    "",
+    "",
+    "<span data-post-body></span>",
+    "나",
+  ];
+  return app(
+    "모집글 상세",
+    '<div class="jf-subject"><span>모집중</span>' +
+      title(subject) +
+      "</div>" +
+      '<div class="jf-author"><span aria-hidden="true">' +
+      host[0] +
+      "</span>" +
+      host +
+      "</div>" +
+      (game
+        ? '<dl class="jf-facts"><dt>날짜</dt><dd>' +
+          date +
+          "</dd><dt>시간</dt><dd>" +
+          time +
+          "</dd><dt>모집인원</dt><dd>" +
+          party +
+          "</dd></dl>"
+        : "") +
+      '<p class="jf-body">' +
+      body +
+      "</p>" +
+      (game
+        ? '<div class="jf-theme"><span class="jf-cover jf-cover-' +
+          post +
+          '" aria-hidden="true"></span><b>' +
+          game +
+          "</b></div>"
+        : "") +
+      '<div class="jf-comments"><b>댓글 <em>' +
+      (comments[post]?.length || 0) +
+      '</em></b><div role="log"></div></div>' +
+      '<form class="dm-form jf-comment"><input name="comment" aria-label="댓글" required maxlength="140" autocomplete="off" placeholder="댓글을 입력해주세요"><button type="submit" class="m-primary">등록</button></form>',
+    { post: -1 },
+  );
+}
+
+function bindBoard(stage, state, paint) {
+  const { post = -1, comments = {}, myPost } = state;
+  // User text is written only to text nodes and stays in this demo.
+  const subject = stage.querySelector("[data-subject]"),
+    body = stage.querySelector("[data-post-body]");
+  if (subject) subject.textContent = myPost.subject;
+  if (body) body.textContent = myPost.body;
+  const writer = stage.querySelector(".jf-write");
+  if (writer) {
+    if (myPost) {
+      writer.elements.subject.value = myPost.subject;
+      writer.elements.body.value = myPost.body;
+    }
+    writer.onsubmit = (e) => {
+      e.preventDefault();
+      const subject = writer.elements.subject.value.trim(),
+        body = writer.elements.body.value.trim();
+      if (!subject || !body) return writer.elements[!subject ? "subject" : "body"].focus();
+      paint({ post: 3, myPost: { subject, body } });
+    };
+    return;
+  }
+  const form = stage.querySelector(".jf-comment");
+  if (!form) return;
+  const log = stage.querySelector('[role="log"]');
+  const drawComment = (message) => {
+    const el = document.createElement("p");
+    el.textContent = "나 · " + message;
+    log.append(el);
+    log.scrollTop = log.scrollHeight;
+  };
+  (comments[post] || []).forEach(drawComment);
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const field = form.elements.comment;
+    const message = field.value.trim();
+    if (!message) return field.focus();
+    const updated = [...(comments[post] || []), message];
+    comments[post] = updated;
+    state.comments = comments;
+    drawComment(message);
+    stage.querySelector(".jf-comments em").textContent = updated.length;
+    field.value = "";
+    field.focus();
+  };
+}
+
+export default function jamfit(state) {
+  const before = !!state.before;
+  const compare =
+    '<div class="jf-switch" role="group" aria-label="동행 찾기 개편 전후">' +
+    choice("개편 전 · 게시판", { before: 1 }, before, "jf-option") +
+    choice("개편 후 · 프로필", { before: 0 }, !before, "jf-option") +
+    "</div>";
+  return compare + (before ? board(state) : profiles(state));
+}
+
+function profiles({
   view = 0,
   area = 0,
   when = 0,
@@ -182,6 +348,7 @@ export default function jamfit({
 }
 
 jamfit.bindStage = (stage, state, paint) => {
+  if (state.before) return bindBoard(stage, state, paint);
   if (state.view === 2) {
     const [, r, t, f] = people[state.person];
     return bindConversation(stage, state, state.person, {
