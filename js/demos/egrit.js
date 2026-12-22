@@ -6,22 +6,24 @@ const attendance = box(
   row("출석 목표 14회", stamps + " / 14") +
     `<div class="m-stamps" aria-label="14회 중 ${stamps}회 출석">${Array.from(
       { length: 14 },
-      (_, i) => '<i class="' + (i < stamps ? "stamped" : "") + '"></i>',
+      (_, i) =>
+        '<i class="' + (i < stamps ? (i === stamps - 1 ? "stamped today" : "stamped") : "") + '"></i>',
     ).join("")}</div>`,
   "m-attendance",
 );
 const answers = [2, 3, 4, 6];
 const equation = '<div class="eg-equation">3<var>x</var> + 2 = 14</div>';
 
-export default function egrit({ view = 0, pick = 0, checked = 0, solved = 0 }) {
+export default function egrit({ view = 0, pick = 0, checked = 0, solved = 0, fromHome = 0 }) {
   if (view === 0)
     return app(
       "egrit",
       '<div class="m-egg" aria-hidden="true"></div>' +
         title("아방가릿, 오늘도 반가워!") +
-        muted("오늘의 출석 도장을 찍었어요.") +
+        muted("오늘 출석 완료! " + stamps + "번째 도장을 받았어요.") +
         attendance +
-        tap("확인했어요", { view: 1 }),
+        tap("오늘의 첫 문제 풀기", { view: 2, fromHome: 0 }) +
+        tap("오늘의 미션 보기", { view: 1 }, "m-link"),
     );
   if (view === 2)
     return app(
@@ -41,7 +43,7 @@ export default function egrit({ view = 0, pick = 0, checked = 0, solved = 0 }) {
           "m-primary",
           !pick || checked ? "disabled" : "",
         ),
-      { view: 1 },
+      { view: fromHome ? 1 : 0 },
     );
   if (view === 3)
     return app(
@@ -62,7 +64,7 @@ export default function egrit({ view = 0, pick = 0, checked = 0, solved = 0 }) {
       '<div class="eg-task"><b>' +
       (solved ? "✓" : "2") +
       "</b> 수학 문제 한 개 풀기</div>" +
-      tap(solved ? "풀이 다시 보기" : "바로 공부하러 가기", { view: solved ? 3 : 2 }) +
+      tap(solved ? "풀이 다시 보기" : "바로 공부하러 가기", { view: solved ? 3 : 2, fromHome: 1 }) +
       attendance +
       muted("두 번 더 출석하면 14회 미션을 달성해요."),
   );

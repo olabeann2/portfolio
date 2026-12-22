@@ -894,6 +894,10 @@ LG가 잘한 점은 적은 안타로도 8점을 만든 효율이야. 특히 홈�
       if (selector) $(selector)?.focus({ preventScroll: true });
     }
   });
-  go("home");
+  const firstGame = GAMES.find(
+    (g) => g.day === "today" && g.status === "scheduled" && !state.predictions[g.id],
+  );
+  if (firstGame) go("predict", firstGame.id);
+  else go("home");
   return () => clearTimeout($("#toast")._tm);
 };

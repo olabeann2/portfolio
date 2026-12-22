@@ -42,7 +42,9 @@ function player() {
     mediaTabs(0) +
       '<video class="kh-player" aria-label="예시 영상 강의 · 임장 노트 만들기, 무음 자막 영상" controls playsinline preload="metadata" src="assets/videos/knowhow-sample.mp4" poster="assets/images/knowhow/lesson.jpg"></video>' +
       title("임장 노트 만들기") +
-      '<div class="kh-tools"><span class="kh-pos">00:00 / 00:24</span><button type="button" class="kh-speed" aria-label="재생 속도 변경">1×</button></div>' +
+      '<div class="kh-tools"><span class="kh-pos">00:00 / 00:24</span>' +
+      tap("전자책 1쪽 보기", { view: 5, page: 0 }, "kh-read") +
+      '<button type="button" class="kh-speed" aria-label="재생 속도 변경">1×</button></div>' +
       '<div class="kh-chapters">' +
       lessons
         .map(
@@ -117,12 +119,17 @@ knowhow.bindStage = (stage, state) => {
   const chapters = Array.from(stage.querySelectorAll("[data-second]")),
     speed = stage.querySelector(".kh-speed");
   const stamp = stage.querySelector(".kh-pos");
+  const read = stage.querySelector(".kh-read");
   const update = () => {
     const seconds = Math.floor(player.currentTime);
     stamp.textContent = "00:" + String(seconds).padStart(2, "0") + " / 00:24";
-    chapters.forEach((node, i) =>
-      node.setAttribute("aria-current", String(i === Math.min(3, Math.floor(seconds / 6)))),
-    );
+    const page = Math.min(chapters.length - 1, Math.floor(seconds / 6));
+    if (read.dataset.page !== String(page)) {
+      read.dataset.page = page;
+      read.dataset.also = JSON.stringify({ page });
+      read.textContent = "전자책 " + (page + 1) + "쪽 보기";
+    }
+    chapters.forEach((node, i) => node.setAttribute("aria-current", String(i === page)));
   };
   const setSpeed = (rate) => {
     player.playbackRate = rate;

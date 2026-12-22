@@ -178,6 +178,8 @@ assert.doesNotMatch(read("js/demos/pony.js"), /관리자 로그인|입장 시각
 const { default: shop } = await import("../js/demos/store.js");
 assert.doesNotMatch(html, /상품 가격이 바뀌면|지난 주문도 바뀔까/);
 assert.match(shop({}), /disabled aria-label="경주마 인형 B 품절"/);
+assert.equal((shop({}).match(/한 개 담기/g) || []).length, 3);
+assert.match(shop({ bag0: 1, bag3: 1 }), /장바구니 2개 · 배송비 포함 50,000원/);
 assert.match(shop({ view: 1, qty: 2 }), /58,000원/);
 assert.match(shop({ view: 2, terms: 1 }), /disabled[^>]*>32,000원 결제하기/);
 assert.match(shop({ view: 2, privacy: 1 }), /disabled[^>]*>32,000원 결제하기/);
@@ -196,6 +198,8 @@ assert.match(shop({ view: 4 }), /아직 주문 내역이 없어요/);
 assert.match(shop({ view: 5 }), /장바구니가 비어 있어요/);
 assert.doesNotMatch(shop({ view: 3, orders }), /판매 조건|동의 문서|v1\.0/);
 const { default: jamfit } = await import("../js/demos/jamfit.js");
+assert.equal((jamfit({}).match(/class="jf-chat"/g) || []).length, 4);
+assert.match(jamfit({ area: 1, when: 1 }), /행복한귀뚜라미님과 1:1 채팅하기/);
 assert.match(jamfit({ view: 4 }), /나만 보기/);
 assert.match(jamfit({ view: 4, theme: 2 }), /동행 찾기에 프로필을 공개/);
 assert.match(jamfit({ keyword: "강남 주말" }), /도망/);
@@ -203,29 +207,42 @@ assert.doesNotMatch(jamfit({ keyword: "강남 주말" }), /행복한귀뚜라미
 assert.match(jamfit({ view: 2 }), /dm-form/);
 assert.match(jamfit({ view: 5, threads: { 2: [{ text: "안녕하세요" }] } }), /하얀/);
 const { default: plants } = await import("../js/demos/plants.js");
-assert.match(plants({}), /식물을 어떤 방식으로 찾고 싶으세요/);
-assert.doesNotMatch(plants({ method: 2 }), /찾지 못했어요/);
-assert.match(plants({ method: 2, query: "몬스" }), /혹시 이 식물인가요/);
-assert.match(plants({ method: 2, result: 1 }), /관리법 자세히 보기.*내 식물에 추가해드릴까요/s);
-assert.match(plants({ method: 1 }), /예시 사진 보내기/);
+assert.match(
+  plants({}),
+  /mp-snapshot.*이 식물은 어떻게 키워.*몬스테라.*내 식물에 추가.*다른 사진 보내기/s,
+);
+assert.match(plants({ blurred: 1 }), /잎이 흐릿.*다시 찍어 보내기/s);
+assert.doesNotMatch(plants({ blurred: 1 }), /관리법 자세히 보기|내 식물에 추가/);
+assert.match(plants({ view: 3 }), /식물을 어떤 방식으로 찾고 싶으세요/);
+assert.doesNotMatch(plants({ view: 3, method: 2 }), /찾지 못했어요/);
+assert.match(plants({ view: 3, method: 2, query: "몬스" }), /혹시 이 식물인가요/);
+assert.match(plants({ view: 3, method: 2, result: 1 }), /관리법 자세히 보기.*내 식물에 추가해드릴까요/s);
+assert.match(plants({ view: 3, method: 1 }), /예시 사진 보내기/);
 assert.match(plants({ view: 1, saved: 1, water: 1 }), /오늘 물주기 완료/);
 const { default: classroom } = await import("../js/demos/knowhow.js");
-assert.match(classroom({}), /kh-player/);
+assert.match(classroom({}), /kh-player.*전자책 1쪽 보기/s);
 assert.match(classroom({ view: 5, page: 2, marked: 4 }), /책갈피 해제.*3쪽.*"playhead":12/s);
 assert.doesNotMatch(read("js/demos/knowhow.js"), /환불|관리자|매출/);
 const { default: attendance } = await import("../js/demos/egrit.js");
+assert.match(attendance({}), /오늘 출석 완료.*오늘의 첫 문제 풀기/s);
 assert.match(attendance({ view: 1 }), /바로 공부하러 가기/);
 assert.match(attendance({ view: 2, pick: 2, checked: 1 }), /다시 풀어볼까요/);
 assert.match(attendance({ view: 1, solved: 1 }), /2 \/ 2.*풀이 다시 보기.*12 \/ 14/s);
 assert.doesNotMatch(read("js/demos/egrit.js"), /다음 날 앱 열기/);
 const { default: pay } = await import("../js/demos/namane.js");
-assert.match(pay({}), /5,000원이 부족/);
+assert.match(
+  pay({}),
+  /5,000원이 부족.*여행 카드.*5,000원 충전 후 결제.*신용카드로 나머지 5,000원 결제/s,
+);
 assert.doesNotMatch(pay({}), /미설치|가입 완료|체험할 앱/);
 assert.match(pay({ view: 1, method: 2 }), /25,000원.*신용카드.*5,000원/s);
 assert.match(pay({ view: 2, method: 1 }), /잔액 0원.*충전 완료.*5,000원/s);
 assert.match(pay({ view: 3, card: 1 }), /10,000원/);
 const { default: trip } = await import("../js/demos/reeltrip.js");
+assert.match(trip({}), /video-url.*성수 예시 코스.*서울숲 저장/s);
+assert.equal((trip({}).match(/class="review-photo-pin/g) || []).length, 3);
 assert.equal((trip({ view: 9 }).match(/class="review-photo-pin/g) || []).length, 3);
+assert.match(trip({ pin: 1 }), /data-also='\{"saved":\[1\]\}'/);
 assert.match(trip({ view: 10, saved: [1, 0] }), /성수동 카페.*서울숲.*메이트 여행 신청/s);
 assert.match(trip({ view: 7, route: [1, 0] }), /성수동 카페 → 서울숲/);
 assert.doesNotMatch(trip({ view: 1 }), /일정·만남 문의/);
@@ -236,6 +253,7 @@ const { default: baseball } = await import("../js/demos/baseball.js");
 assert.equal(typeof baseball.bindStage, "function");
 assert.match(baseball({}), /data-daily-baseball/);
 assert.doesNotMatch(baseballSource, /data-action="end"|MVP에서는/);
+assert.match(baseballSource, /go\("predict", firstGame.id\)/);
 assert.match(baseballSource, /내 예측 기록 보기/);
 
 console.log(

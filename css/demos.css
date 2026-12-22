@@ -1191,6 +1191,48 @@ html {
 .store .m-lets {
   background: url("../assets/images/store/catalog.jpg") 4.37% 3.9%/448% auto no-repeat;
 }
+.store-tile {
+  position: relative;
+}
+.store-delivery {
+  display: grid;
+  align-content: center;
+  min-height: 46px;
+  padding: 9px 12px;
+  border-radius: 12px;
+}
+.store-delivery:not(button) {
+  background: #faf7f1;
+}
+button.store-delivery {
+  font-size: 0.9rem;
+}
+.store-tile .m-catalog-item {
+  width: 100%;
+}
+.store-add {
+  position: absolute;
+  right: 5px;
+  top: 0;
+  margin-top: calc(100% - 49px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #1c1e251a;
+}
+.store-add b {
+  position: absolute;
+  right: -2px;
+  top: -3px;
+  min-width: 20px;
+  padding: 2px 5px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  background: var(--mark);
+  color: white;
+}
 .store-bag {
   position: relative;
   display: grid;
@@ -1415,6 +1457,43 @@ html {
   border-radius: 40px;
   font-weight: 520;
 }
+.jf-match {
+  display: flex;
+  align-items: center;
+  background: var(--shade);
+  border-radius: 14px;
+  padding-right: 9px;
+  gap: 4px;
+}
+.jf-match .m-person {
+  min-width: 0;
+  padding-right: 2px;
+}
+.jf-chat {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  color: var(--action);
+  border-radius: 50%;
+  background: #373e25;
+}
+.jf-match .m-name {
+  flex-wrap: wrap;
+}
+@container (max-width:325px) {
+  .jf-match {
+    padding-right: 6px;
+  }
+  .jf-match .m-person .m-muted {
+    font-size: 0.72rem;
+  }
+  .jf-match .m-name {
+    gap: 3px;
+  }
+  .jf-match .m-rank {
+    padding: 2px 4px;
+  }
+}
 .m-person {
   width: 100%;
   padding: 14px 12px;
@@ -1601,6 +1680,49 @@ html {
   font-size: clamp(0.9rem, 4.02cqi, 1.02rem);
   font-weight: 500;
 }
+.mp-photo {
+  min-height: 500px;
+}
+.mp-photo .mp-log {
+  padding-top: 9px;
+}
+.mp-photo .mp-mine {
+  padding: 9px 12px 12px;
+}
+.mp-snapshot {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  margin: 0 auto 8px;
+  width: clamp(100px, 17dvh, 144px);
+}
+.mp-snapshot.blurred .mp-tree {
+  filter: blur(6px);
+  transform: scale(1.16);
+}
+.mp-photo .mp-snapshot .mp-tree {
+  width: 100%;
+  margin: 0;
+}
+.mp-actions {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 10px 8px 14px;
+}
+.mp-photo .mp-actions .mp-option {
+  padding-inline: clamp(8px, 3.4cqi, 16px);
+  font-size: clamp(13px, 4.4cqi, 15px);
+}
+.mp-photo .mp-actions .mp-option:first-child {
+  color: white;
+  border-color: var(--action);
+  background: var(--action);
+}
+.mp-photo .mp-care {
+  font-size: 0.94em;
+}
 .mp-close {
   margin: 8px 0 0 7px;
   width: 44px;
@@ -1725,7 +1847,8 @@ html {
   line-height: 1.53;
   padding: 0.77em 1em 1.15em;
 }
-.mp-description b {
+.mp-description b,
+.mp-photo .mp-care b {
   display: block;
   margin: 1em 0 0.32em;
 }
@@ -1741,11 +1864,11 @@ html {
   outline: 2px solid currentColor;
   outline-offset: 1px;
 }
-.mp-description ul {
+.mp-care ul {
   padding-left: 1.2em;
   margin: 0;
 }
-.mp-description li {
+.mp-care li {
   margin-bottom: 0.16em;
 }
 .mp-compose {
@@ -1959,6 +2082,11 @@ html {
   display: grid;
   place-items: center;
 }
+.m-stamps .today {
+  box-shadow:
+    0 0 0 2px #974500,
+    inset 0 0 0 2px white;
+}
 .m-stamps .stamped::before {
   content: "";
   width: 33%;
@@ -1979,6 +2107,24 @@ html {
 }
 .namane .m-top h3 {
   color: #0a479d;
+}
+.np-amount {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px;
+}
+.np-amount > .m-muted {
+  grid-column: 1/-1;
+}
+.m-box.np-amount > * {
+  margin: 0;
+}
+.np-status {
+  font-size: 0.88rem;
+  color: #144bb9;
+  font-weight: 700;
+  text-align: right;
 }
 .np-amount .m-title {
   font-size: 1.6rem;
@@ -2214,6 +2360,13 @@ html {
   color: #4e6079;
   font-variant-numeric: tabular-nums;
 }
+.kh-read {
+  font-weight: 700;
+  color: #484ac1;
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .kh-speed {
   color: #484ac1;
   font-size: 0.94rem;
@@ -2341,38 +2494,25 @@ html {
     no-repeat;
 }
 .reeltrip .action-import {
-  padding: 19px;
-  background: linear-gradient(125deg, #2864dc, #2154bc 48%, #2864dc);
-  box-shadow: 0 12px 26px #2154bc28;
-  border-radius: 24px;
-  color: #fff;
+  border: 1px solid #a3bce8;
+  background: white;
+  border-radius: 15px;
 }
-.import-heading {
+.rt-caption {
+  font-size: 0.91rem;
+  font-weight: 720;
+}
+.rt-save {
   display: flex;
-  gap: 11px;
-  align-items: flex-start;
-  margin-bottom: 19px;
+  gap: 3px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
 }
-.import-heading h4 {
-  font-size: 1.55rem;
-  margin: 0;
-  line-height: 1.24;
-  letter-spacing: -0.055em;
-}
-.import-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 38px;
-  height: 38px;
-  background: #ffffff2e;
-  border-radius: 14px;
-}
-.sim .import-subtext {
-  margin: 7px 0 0;
-  font-size: 0.86rem;
-  line-height: 1.45;
-  color: #eff6ff;
+.rt-save[aria-pressed="true"] {
+  color: var(--action);
 }
 .import-input-row {
   display: flex;
@@ -2407,29 +2547,11 @@ html {
   display: none;
 }
 .sim .action-import .error {
-  margin: 9px 0 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: white;
-}
-.rt-sample {
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-align: left;
-  border: 1px solid var(--edge);
-  background: #fff;
-  border-radius: 16px;
-  font-weight: 720;
-}
-.rt-sample b {
-  margin-left: auto;
-  font-size: 1.25rem;
-  color: var(--action);
-}
-.rt-sample .m-muted {
-  font-weight: 500;
+  margin: 0;
+  padding: 4px 10px 10px;
+  color: #a42e12;
+  font-size: 0.86rem;
+  line-height: 1.45;
 }
 .rt-bookmark svg {
   vertical-align: middle;
@@ -2547,19 +2669,11 @@ html {
   color: #2864dc;
 }
 @container (max-width:310px) {
-  .reeltrip .action-import {
-    padding: 12px;
+  .import-input-row input {
+    padding-inline: 5px;
   }
-  .import-heading h4 {
-    font-size: 1.25rem;
-  }
-  .import-icon {
-    width: 30px;
-    height: 30px;
-  }
-  .import-input-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+  .import-input-row button {
+    padding-inline: 6px;
   }
   .review-photo-pin {
     width: 34px;

@@ -1,4 +1,4 @@
-import { app, box, tap, title, muted, row, hint, badge, won, choice } from "./ui.js?v=20261219";
+import { app, box, tap, title, muted, row, badge, won, choice } from "./ui.js?v=20261219";
 
 const cards = [
   ["여행 카드", "0812", 25000],
@@ -18,7 +18,14 @@ export default function namane({ view = 0, card = 0, method = 0 }) {
   if (view === 0)
     return app(
       "NAMANE Pay",
-      box(muted(merchant) + title(won(price)), "np-amount") +
+      box(
+        muted(merchant) +
+          title(won(price)) +
+          '<div class="np-status" data-announce>' +
+          (shortage ? won(shortage) + "이 부족해요." : "이 카드로 결제할 수 있어요.") +
+          "</div>",
+        "np-amount",
+      ) +
         title("결제할 카드") +
         cards
           .map(([label, digits, b], i) =>
@@ -31,9 +38,8 @@ export default function namane({ view = 0, card = 0, method = 0 }) {
           )
           .join("") +
         (shortage
-          ? hint(won(shortage) + "이 부족해요.") +
-            tap(won(shortage) + " 충전 후 결제", { view: 1, method: 1 }) +
-            tap("신용카드와 함께 결제", { view: 1, method: 2 }, "m-secondary")
+          ? tap(won(shortage) + " 충전 후 결제", { view: 1, method: 1 }) +
+            tap("신용카드로 나머지 " + won(shortage) + " 결제", { view: 1, method: 2 }, "m-secondary")
           : tap("이 카드로 결제", { view: 1, method: 0 })),
     );
   const bill = box(

@@ -9,13 +9,14 @@ const bot = (text) =>
   text +
   "</div>";
 const opt = (text, changes) => tap(text, changes, "mp-option");
-const resetChat = { view: 0, method: 0, result: 0, decision: 0, query: "" };
+const resetChat = { view: 3, method: 0, result: 0, decision: 0, query: "" };
+const advice = "밝은 간접광이 드는 곳에 두고 흙이 마르면 물을 주세요.";
 const guide = `몬스테라에 대해 설명드릴게요!
 ${sample}
 <b>몬스테라</b>
 Monstera deliciosa<br>
-밝은 간접광이 드는 곳에 두고 흙이 마르면 물을 주세요.
-<details class="mp-care"><summary>관리법 자세히 보기</summary>swiss cheese plant · window plant · cut leaf philodendron · fruit salad plant
+${advice}`;
+const careGuide = `<details class="mp-care"><summary>관리법 자세히 보기</summary>swiss cheese plant · window plant · cut leaf philodendron · fruit salad plant
 <b>🔍 한눈에 보기</b>
 <ul><li>난이도 · 보통 (약간 잘 견딤)</li><li>빛 요구도 · 중간 광도 / 높은 광도</li><li>적정 온도 · 16~20℃</li><li>겨울 최저 온도 · 13℃ 이상</li><li>습도 · 70% 이상</li><li>냄새 · 약함</li><li>물주기<ul><li>봄 · 흙을 촉촉하게 유지 (과습 주의)</li><li>여름 · 흙을 촉촉하게 유지</li><li>가을 · 흙을 촉촉하게 유지</li><li>겨울 · 표면이 말랐을 때 충분히 관수</li></ul></li></ul>
 <b>🌱 비료</b>비료를 보통 요구함 (봄·여름 2주 1회 수용성 비료)
@@ -24,7 +25,25 @@ Monstera deliciosa<br>
 <ul><li>거실 창측 (150~300cm)</li><li>발코니 내측 (50~150cm)</li><li>발코니 창측 (0~50cm)</li></ul>
 <b>⚠️ 조심할 점 (병해충)</b><ul><li>응애</li><li>깍지벌레</li><li>가정·온실 반입 시 해충 유입 주의</li></ul>
 <b>💡 TMI POINT</b>몬스테라는 대형 관엽 덩굴식물로 최대 6~8m까지 자랄 수 있어요. 큰 잎의 구멍과 독특한 형태는 폭우와 바람을 견디는 데 도움을 줘요. 직사광선을 피하면 실내에서도 잘 자라요.</details>`;
+function photoChat(blurred, saved) {
+  const message = blurred
+    ? "잎이 흐릿해서 어떤 식물인지 알기 어려워요. 밝은 곳에서 잎 모양이 잘 보이게 다시 찍어 주실래요?"
+    : "<b>몬스테라</b>로 보여요. " + advice;
+  const save = saved ? opt("내 식물 보기", { view: 1 }) : opt("내 식물에 추가", { view: 1, saved: 1 });
+  return `<div class="m-app mp-chat mp-photo">
+    <div class="m-top"><h3 tabindex="-1">모식이와 사진 상담</h3>${link("식물 검색", resetChat)}</div>
+    <div class="mp-log" role="region" tabindex="0" aria-label="모식이와의 대화">
+      ${mine('<span class="mp-snapshot' + (blurred ? " blurred" : "") + '">' + sample + "</span>이 식물은 어떻게 키워?")}
+      ${bot("<div data-announce>" + message + "</div>" + (blurred ? "" : careGuide))}
+    </div>
+    <div class="mp-actions">
+      ${blurred ? opt("다시 찍어 보내기", { blurred: 0 }) : save + opt("다른 사진 보내기", { blurred: 1 })}
+    </div>
+  </div>`;
+}
+
 export default function plants({
+  blurred = 0,
   view = 0,
   method = 0,
   result = 0,
@@ -33,14 +52,16 @@ export default function plants({
   water = 0,
   query = "",
 }) {
+  if (view === 0) return photoChat(blurred, saved);
   if (view === 1)
     return app(
       "모두의 식물",
       '<div class="m-cactus">' +
-        tap('<span class="sr-only">대화 시작</span>', resetChat, "m-cactus-start") +
+        tap('<span class="sr-only">대화 시작</span>', { view: 0, blurred: 0 }, "m-cactus-start") +
         tap('<span class="sr-only">대화 목록</span>', { view: 2 }, "m-cactus-list") +
         "</div>" +
-        tap("모식이와 대화 시작", resetChat) +
+        tap("모식이에게 사진으로 묻기", { view: 0, blurred: 0 }) +
+        link("식물 검색", resetChat) +
         title("내 식물 · " + saved) +
         (saved
           ? box(
@@ -48,7 +69,7 @@ export default function plants({
                 sample +
                 "<b>몬스테라</b></div>" +
                 check(water ? "오늘 물주기 완료" : "오늘 물주기", "water", water) +
-                link("관리법 다시 보기", { view: 0, method: 2, result: 1, decision: 0, query: "" }),
+                link("관리법 다시 보기", { view: 3, method: 2, result: 1, decision: 0, query: "" }),
               "m-tasks",
             )
           : hint("모식이와 식물을 찾아 내 식물에 추가해 보세요.")) +
@@ -59,7 +80,7 @@ export default function plants({
       "대화 목록",
       tap(
         "식물을 검색하고 싶어" + muted(result ? "몬스테라" : methods[method] || "모식이와의 대화"),
-        { view: 0 },
+        { view: 3 },
         "m-secondary",
       ) + tap("새 대화 시작", resetChat),
       { view: 1 },
@@ -105,7 +126,7 @@ export default function plants({
     (result
       ? '<div class="mp-description" tabindex="-1">' +
         mine(method === 1 ? sample : "몬스테라") +
-        bot(guide) +
+        bot(guide + careGuide) +
         '</div><div class="mp-decision">' +
         add +
         "</div>"
@@ -122,7 +143,7 @@ export default function plants({
 
 plants.bindStage = (stage, s, paint) => {
   const log = stage.querySelector(".mp-log");
-  if (!log) return;
+  if (!log || !stage.querySelector("form")) return;
   const form = stage.querySelector("form"),
     field = form.querySelector("input"),
     send = form.querySelector("button"),

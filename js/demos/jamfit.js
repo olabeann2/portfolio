@@ -35,6 +35,7 @@ export default function jamfit({
   threads = {},
   keyword = "",
   fromChats = 0,
+  fromList = 0,
   savedRegion = 1,
   savedHours = 2,
   savedTheme = 0,
@@ -91,7 +92,7 @@ export default function jamfit({
                 '</strong><span class="m-muted dm-preview" data-preview="' +
                 i +
                 '"></span></span>',
-              { view: 2, person: i, fromChats: 1 },
+              { view: 2, person: i, fromChats: 1, fromList: 0 },
               "m-person",
             )
           : "",
@@ -114,7 +115,7 @@ export default function jamfit({
         muted(fears[f]) +
         "</div></div>" +
         conversation(),
-      { view: fromChats ? 5 : 1 },
+      { view: fromChats ? 5 : fromList ? 0 : 1 },
       link("동행 찾기", { view: 0 }),
     );
   if (view === 1)
@@ -123,7 +124,11 @@ export default function jamfit({
       box(avatar(person) + `<div class="m-name">${tag(name, person)}</div>` + bio, "m-profile") +
         muted("선호 지역 · 시간대") +
         group(...[regions[r], times[t], fears[f]].map((x) => `<span class="m-chip">${x}</span>`)) +
-        tap(threads[person]?.length ? "대화 이어가기" : "1:1 채팅하기", { view: 2, fromChats: 0 }),
+        tap(threads[person]?.length ? "대화 이어가기" : "1:1 채팅하기", {
+          view: 2,
+          fromChats: 0,
+          fromList: 0,
+        }),
       { view: 0 },
     );
   const filters = [area, when, fear],
@@ -137,12 +142,20 @@ export default function jamfit({
         .split(/\s+/)
         .every((word) => [n, regions[a], times[w], fears[g], people[i][5]].join(" ").includes(word))
         ? ""
-        : tap(
+        : '<div class="jf-match">' +
+          tap(
             avatar(i) +
               `<span><span class="m-name">${tag(n, i)}</span>${muted(regions[a] + " · " + times[w] + " · " + fears[g])}</span>`,
             { view: 1, person: i, panel: 0 },
             "m-person",
-          ),
+          ) +
+          tap(
+            '<svg viewBox="0 0 24 24" aria-hidden="true" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a9 9 0 1 1 4 3l-5 1z"/><path d="M8 12h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.6"/></svg>',
+            { view: 2, person: i, fromList: 1, fromChats: 0, panel: 0 },
+            "jf-chat",
+            `aria-label="${n}님과 1:1 채팅하기"`,
+          ) +
+          "</div>",
     )
     .join("");
   return app(

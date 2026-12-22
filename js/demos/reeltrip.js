@@ -80,14 +80,12 @@ function locationOnMap(p) {
   return x > 25 && x < 615 && y > 25 && y < 420 ? { x: (x / 640) * 100, y: (y / 490) * 100 } : null;
 }
 
-const linkIcon =
-  '<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>';
 const symbol = (path) =>
   '<svg viewBox="0 0 24 24" fill="none" width="21" height="21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   path +
   "</svg>";
 function importCard() {
-  return `<div class="import-card action-import"><div class="import-heading"><span class="import-icon">${symbol(linkIcon)}</span><div><h4>영상 속 그곳,<br>여행으로!</h4><p class="import-subtext">유튜브 쇼츠나 인스타그램 릴스 링크를 넣어 주세요.</p></div></div><form id="extract-form" novalidate><label class="sr-only" for="video-url">유튜브 쇼츠 또는 인스타그램 릴스 링크</label><div class="import-input-row"><input id="video-url" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="url-error" placeholder="영상 링크 붙여넣기" maxlength="2048"><button class="import-search btn light small" data-entry="check" type="submit">장소 찾기</button></div><p id="url-error" class="error" role="alert"></p></form></div>`;
+  return `<div class="action-import"><form id="extract-form" novalidate><label class="sr-only" for="video-url">유튜브 쇼츠 또는 인스타그램 릴스 링크</label><div class="import-input-row"><input id="video-url" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="url-error" placeholder="쇼츠·릴스 링크" maxlength="2048"><button class="import-search btn light small" data-entry="check" type="submit">장소 찾기</button></div><p id="url-error" class="error" role="alert"></p></form></div>`;
 }
 function supported(url) {
   const ok =
@@ -120,46 +118,21 @@ function mapImage({ pin = 0 }) {
     '</div><div class="rt-credit">Google Maps · 지도 데이터 ©2026 TMap Mobility</div>'
   );
 }
-function poiCards({ saved = [], pin = 0 }, board = false) {
-  return (board ? saved : places.map((_, i) => i))
-    .map((i, index) => {
-      const place = places[i],
-        exists = saved.includes(i);
-      const content =
-        photo(place) +
-        '<span class="rt-entry"><b>' +
-        (index + 1) +
-        ". " +
-        place.name +
-        "</b>" +
-        muted(place.address) +
-        "</span>";
-      const toggle = exists ? saved.filter((n) => n !== i) : [...saved, i];
-      return (
-        '<div class="rt-place-card ' +
-        (pin === i && !board ? "focused" : "") +
-        '">' +
-        (board
-          ? '<div class="rt-place-select">' + content + "</div>"
-          : tap(
-              content,
-              { pin: i },
-              "rt-place-select",
-              'aria-label="지도에서 ' + place.name + ' 보기"',
-            )) +
-        tap(
-          bookIcon,
-          { pin: i, saved: toggle },
-          "rt-bookmark",
-          'aria-pressed="' +
-            exists +
-            '" aria-label="' +
-            place.name +
-            (exists ? " 저장 해제" : " 장소 저장") +
-            '"',
-        ) +
-        "</div>"
-      );
+function savedCards(saved) {
+  return saved
+    .map((id, index) => {
+      const place = places[id];
+      return `<div class="rt-place-card">
+      <div class="rt-place-select">${photo(place)}
+        <span class="rt-entry"><b>${index + 1}. ${place.name}</b>${muted(place.address)}</span>
+      </div>
+      ${tap(
+        bookIcon,
+        { pin: id, saved: saved.filter((n) => n !== id) },
+        "rt-bookmark",
+        `aria-pressed="true" aria-label="${place.name} 저장 해제"`,
+      )}
+    </div>`;
     })
     .join("");
 }
@@ -167,46 +140,44 @@ function explorer(state) {
   const { view = 0, saved = [], pin = 0, confirmed = 0 } = state;
   const n = saved.length;
   const myTrip = confirmed ? tap("내 예약 보기", { view: 3 }) : "";
-  if (view === 0)
+  if (view === 0 || view === 9) {
+    const selected = places[pin],
+      exists = saved.includes(pin);
+    const toggle = exists ? saved.filter((id) => id !== pin) : [...saved, pin];
     return app(
       '<span class="rt-logo" role="img" aria-label="릴트립"></span>',
-      importCard() +
+      (view === 0 ? importCard() : "") +
+        '<div class="rt-caption">성수 예시 코스 · ' +
+        places.length +
+        "곳</div>" +
+        mapImage(state) +
+        '<div class="rt-place-card focused" data-announce><div class="rt-place-select">' +
+        photo(selected) +
+        "<span><b>" +
+        (pin + 1) +
+        ". " +
+        selected.name +
+        "</b>" +
+        muted(selected.address) +
+        "</span></div>" +
         tap(
-          photo(places[0]) +
-            "<span>성수 산책 코스" +
-            muted("예시 지도 바로 보기") +
-            '</span><b aria-hidden="true">→</b>',
-          { view: 9, source: "", pin: 0 },
-          "rt-sample",
+          bookIcon + (exists ? "저장됨" : "저장"),
+          { view, saved: toggle },
+          "rt-bookmark rt-save",
+          `aria-pressed="${exists}" aria-label="${selected.name} ${exists ? "저장 해제" : "저장"}"`,
         ) +
-        myTrip,
-      null,
-      link("저장한 장소 " + n, { view: 10, from: 0 }),
-    );
-  if (view === 9)
-    return app(
-      "성수 예시 코스 · " + places.length + "곳",
-      mapImage(state) +
-        '<div class="rt-results">' +
-        poiCards(state) +
         "</div>" +
-        '<span class="sr-only" data-announce>' +
-        places[pin].name +
-        " · 저장한 장소 " +
-        n +
-        "곳</span>" +
-        (n
-          ? tap("저장한 장소 보기 · " + n, { view: 10, from: 9 })
-          : tap(places[pin].name + " 저장", { pin, saved: [pin] })),
-      { view: 0 },
+        (n ? tap("저장한 장소 보기 · " + n, { view: 10, from: view }) : "") +
+        myTrip,
+      view === 9 ? { view: 0 } : null,
+      link("저장한 장소 " + n, { view: 10, from: view }),
     );
+  }
   return app(
     "저장한 장소",
-    (n
-      ? '<div class="rt-results">' + poiCards(state, true) + "</div>"
-      : muted("저장한 장소가 없어요.")) +
+    (n ? '<div class="rt-results">' + savedCards(saved) + "</div>" : muted("저장한 장소가 없어요.")) +
       (confirmed ? myTrip : n ? tap("이 코스로 메이트 여행 신청", { view: 7, route: saved }) : "") +
-      tap("지도에서 장소 고르기", { view: 9 }, "m-secondary"),
+      tap("지도에서 장소 고르기", { view: state.from === 9 ? 9 : 0 }, "m-secondary"),
     { view: state.from === 9 ? 9 : 0 },
   );
 }
@@ -230,6 +201,7 @@ reeltrip.bindStage = (stage, s, paint) => {
     error = form.querySelector("#url-error");
   input.value = s.source || "";
   input.oninput = () => {
+    s.source = input.value;
     error.textContent = "";
     input.removeAttribute("aria-invalid");
   };

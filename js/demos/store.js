@@ -27,12 +27,13 @@ const photo = (i, status = "") =>
 const sum = (items) => items.reduce((n, qty, i) => n + qty * products[i].price, 0);
 const count = (items) => items.reduce((n, qty) => n + qty, 0);
 
+const bagIcon = `<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+       <path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+     </svg>`;
 function bagButton(cart) {
   const size = count(cart);
   return tap(
-    `<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
-       <path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/>
-     </svg>${size ? `<b>${size}</b>` : ""}`,
+    bagIcon + (size ? `<b>${size}</b>` : ""),
     { view: 5 },
     "store-bag",
     `aria-label="장바구니, 상품 ${size}개"`,
@@ -40,17 +41,36 @@ function bagButton(cart) {
 }
 
 function catalog(cart) {
-  const cards = products.map(({ name, price, soldOut }, i) =>
-    tap(
-      photo(i, soldOut ? "품절" : "판매 중") + name + `<b>${won(price)}</b>`,
-      { view: 1, item: i, qty: 1 },
-      "m-catalog-item",
-      soldOut ? 'disabled aria-label="' + name + ' 품절"' : "",
-    ),
+  const cards = products.map(
+    ({ name, price, soldOut }, i) =>
+      '<div class="store-tile">' +
+      tap(
+        photo(i, soldOut ? "품절" : "판매 중") + name + `<b>${won(price)}</b>`,
+        { view: 1, item: i, qty: 1 },
+        "m-catalog-item",
+        soldOut ? 'disabled aria-label="' + name + ' 품절"' : "",
+      ) +
+      (soldOut
+        ? ""
+        : tap(
+            bagIcon + (cart[i] ? `<b>${cart[i]}</b>` : ""),
+            { ["bag" + i]: cart[i] + 1 },
+            "store-add",
+            `aria-label="${name} 한 개 담기"`,
+          )) +
+      "</div>",
   );
   return app(
     letsrun,
-    `<div class="m-catalog">${cards.join("")}</div>`,
+    (count(cart)
+      ? tap(
+          `장바구니 ${count(cart)}개 · 배송비 포함 ${won(sum(cart) + shipping)} ›`,
+          { view: 5 },
+          "m-primary store-delivery",
+          "data-announce",
+        )
+      : '<div class="store-delivery">' + row("배송비", "주문당 " + won(shipping)) + "</div>") +
+      `<div class="m-catalog">${cards.join("")}</div>`,
     null,
     link("주문 조회", { view: 4 }) + bagButton(cart),
   );
