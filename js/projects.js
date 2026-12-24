@@ -8,6 +8,7 @@ export const names = {
   pony: "렛츠런플레이 · 임다빈 PM 포트폴리오",
   jamfit: "잼핏 · 임다빈 PM 포트폴리오",
   plants: "모두의 식물 · 임다빈 PM 포트폴리오",
+  yonilog: "요니로그 · 임다빈 PM 포트폴리오",
   knowhow: "노하우집 · 임다빈 PM 포트폴리오",
   egrit: "Egrit · 임다빈 PM 포트폴리오",
   namane: "NAMANE Pay · 임다빈 PM 포트폴리오",

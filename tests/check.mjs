@@ -56,7 +56,7 @@ assert.equal(refs.filter((ref) => ref === pdfHref).length, 3, "All PDF links sho
 assert.ok(html.includes(`class="cover-pdf" href="${pdfHref}" download=`));
 const pdfSize = (pdfBytes.length / 1e6).toFixed(1);
 for (const source of [html, read("js/navigation.js")]) {
-  assert.ok(source.includes(`28쪽 · ${pdfSize} MB`), "Stale portfolio download description");
+  assert.ok(source.includes(`31쪽 · ${pdfSize} MB`), "Stale portfolio download description");
 }
 for (const name of projects) {
   for (const suffix of ["", "-demo", "-process", "-evidence"])
@@ -114,7 +114,18 @@ assert.equal(new Set(destinations.map((id) => names[id])).size, destinations.len
 assert.match(read("js/profile.js"), /rpc\("portfolio_profile_like"/);
 
 // Every project can be entered directly by hash on mobile.
-assert.equal(projects.length, 9);
+assert.equal(projects.length, 10);
+assert.deepEqual(projects.slice(0, 4), ["pony", "jamfit", "plants", "yonilog"]);
+const { default: yonilog } = await import("../js/demos/yonilog.js");
+for (const [view, file] of ["complete", "feed", "matched", "result", "today"].entries()) {
+  assert(yonilog({ view }).includes("yonilog/" + file + ".jpg"));
+  assert(existsSync(join(root, "assets/images/yonilog/" + file + ".jpg")));
+}
+assert.match(yonilog({ view: 4 }), /내일 매칭만/);
+assert.match(yonilog({ view: 3 }), /프로필 공개/);
+assert.ok(ids.includes("yonilog-sources"));
+assert.ok(ids.includes("more-youniverse"));
+assert.ok(html.includes("escape-home.jpg") && html.includes("escape-result.jpg"));
 assert.equal(new Set(projects).size, projects.length);
 assert.ok(html.includes("프로젝트 " + projects.length + "건"));
 for (const slug of projects) {

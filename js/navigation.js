@@ -1,7 +1,7 @@
 import { initAwards } from "./awards.js?v=35d63b41";
 import { $, $$, flash } from "./dom.js";
-import { names, shortName, preview } from "./projects.js?v=707b7fe3";
-import { createViewer } from "./viewer.js?v=2d922121";
+import { names, shortName, preview } from "./projects.js?v=f71ca9c5";
+import { createViewer } from "./viewer.js?v=6b4fc06c";
 import { initContact } from "./contact.js?v=c34ccf4c";
 
 export function initNavigation() {
@@ -246,6 +246,6 @@ export function initNavigation() {
   });
   jump(currentTarget(), { moveFocus: false, restore: true });
   $$("a[download]").forEach((link) =>
-    link.addEventListener("click", () => flash("PDF 다운로드를 요청했어요. 28쪽 · 5.4 MB")),
+    link.addEventListener("click", () => flash("PDF 다운로드를 요청했어요. 31쪽 · 6.0 MB")),
   );
 }

@@ -4,7 +4,7 @@
 
 교육, 결제, 예약, 커머스, 커뮤니티 서비스를 기획해 온 PM·서비스 기획자 임다빈입니다. 사용자 조사와 문제 정의에서 시작해 MVP 설계, 화면·운영 정책, 개발 협업, QA, 출시 및 성과 검증까지 제품의 전 과정을 경험했습니다. 프로토타입을 직접 제작해 이해관계자의 합의를 이끌고, 사업 기회와 제품 요구사항을 구체화합니다.
 
-**[웹 포트폴리오](https://dabin-lim.com/) · [임다빈 소개](https://dabin-lim.com/#profile) · [포트폴리오 PDF (28쪽)](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://dabin-lim.com/#contact)**
+**[웹 포트폴리오](https://dabin-lim.com/) · [임다빈 소개](https://dabin-lim.com/#profile) · [포트폴리오 PDF (31쪽)](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://dabin-lim.com/#contact)**
 
 ![임다빈 PM · 서비스 기획 포트폴리오](assets/images/home/share.jpg)
 
@@ -20,8 +20,8 @@
 완성된 화면만 나열하는 대신, **어떤 문제를 발견했고, 어떤 정책과 선택으로 해결했는지** 확인할 수 있도록 구성했습니다.
 
 - **[임다빈 소개](https://dabin-lim.com/#profile)** — 일하는 방식과 관심사, 대표 프로젝트, 프로필 사진 아래 좋아요
-- **[9개 대표 프로젝트](https://dabin-lim.com/#work)** — 문제 정의, 기획 의사결정, 담당 역할, 결과 및 기획 자료
-- **9개 인터랙티브 시연 + 1개 실제 앱 영상** — 프로젝트별 화면과 사용자 흐름 체험
+- **[10개 대표 프로젝트](https://dabin-lim.com/#work)** — 문제 정의, 기획 의사결정, 담당 역할, 결과 및 기획 자료
+- **10개 인터랙티브 시연 + 1개 실제 앱 영상** — 프로젝트별 화면과 사용자 흐름 체험
 - **[기획 산출물 12건](https://dabin-lim.com/#methods)** — 화면 설계, 운영 정책, QA 및 검증·분석 자료를 유형별로 탐색
 - **[경력과 학력](https://dabin-lim.com/#about)** — 회사별 역할과 기간, 전공 및 재학 정보, [수상 내역](https://dabin-lim.com/#awards)
 - **[채용 제안](https://dabin-lim.com/#contact) 및 커피챗** — 프로젝트 상세에서 관련 프로젝트를 포함해 문의할 수 있는 양식과 카카오톡 연결
@@ -33,22 +33,23 @@
 | [렛츠런플레이](https://dabin-lim.com/#pony) · 예약 | 중복 예약 방지, 현장 검표 및 관리자 인증 정책 | 온라인 예약 시스템 수주 · 굿즈 스토어 후속 수주 |
 | [잼핏](https://dabin-lim.com/#jamfit) · 커뮤니티 | 모집글 중심 구조에서 취향 기반 동행 탐색으로 개편 | 메인 진입 직후 이탈률 3.24% → 0.96% |
 | [모두의 식물](https://dabin-lim.com/#plants) · AI | 사진 품질에 따른 AI 응답과 50·60대 사용자 경험 설계 | 2026년 9월 누적 가입자 1,342명 |
+| [요니로그](https://dabin-lim.com/#yonilog) · 영상 소개팅 | 셋로그 이용 추이에서 직접 제안한 일상 영상 소개팅, 상호 호감 후 프로필 공개 | 2026.12.24 기획 완료 · 출시 예정 |
 | [노하우집](https://dabin-lim.com/#knowhow) · 콘텐츠 | 결제월과 환불월이 다를 때의 매출·정산 정책 설계 | 강사 누적 정산액 600만 원 초과 |
-| [Egrit](https://dabin-lim.com/#egrit) · 교육 | 출석 미션과 학습 성취 피드백 설계 | 업데이트 후 새 미션 버튼 클릭 증가 |
 | [NAMANE Pay](https://dabin-lim.com/#namane) · 결제 | 앱 설치·가입·잔액 상태별 결제 예외 흐름 설계 | 화면설계서 및 관리자 정책에 결제 순서 반영 |
+| [Egrit](https://dabin-lim.com/#egrit) · 교육 | 출석 미션과 학습 성취 피드백 설계 | 업데이트 후 새 미션 버튼 클릭 증가 |
 | [말마프렌즈](https://dabin-lim.com/#store) · 커머스 | 예약 시스템의 회원·결제 기능을 활용하고 굿즈 주문과 배송 관리 설계 | 개발 3주 만에 굿즈 스토어 출시 |
 | [승승야구](https://dabin-lim.com/#baseball) · 스포츠 | 경기 전 승부 예측과 경기 후 요약·기록 | iOS·Android 출시 |
 | [릴트립](https://dabin-lim.com/#reeltrip) · 여행 | 여행자·메이트 역할별 예약 상태 및 채팅 연결 조건 설계 | 출시 전 · 시안을 통한 정책 검토 |
 
 ### 요니버스의 영상 소개팅, 요니로그
 
-[요니로그 기획 사례](https://dabin-lim.com/#more-youniverse) · [공개 프로토타입 체험](https://yonilog-ut-145.wiiee-dev.chatgpt.site/)
+[요니로그 기획 사례](https://dabin-lim.com/#yonilog) · [공개 프로토타입 체험](https://yonilog-ut-145.wiiee-dev.chatgpt.site/)
 
-아침·낮·저녁에 촬영한 일상을 보고 서로 하트를 보내면 프로필을 공개합니다. 오늘 촬영을 놓쳐도 어제 완성한 영상의 매칭은 자정까지 유지하도록 설계했습니다. 2026년 12월 24일에 기획을 마친 출시 전 기능입니다.
+[셋로그 이용 추이와 이용자 인터뷰](https://dabin-lim.com/#yonilog-sources)를 바탕으로 제안했습니다. 아침·낮·저녁에 촬영한 일상을 보고 서로 하트를 보내면 프로필을 공개합니다. 오늘 촬영을 놓쳐도 어제 완성한 영상의 매칭은 자정까지 유지하도록 설계했습니다. 2026년 12월 24일에 기획을 마쳤으며 출시 예정입니다. [매칭 결과 화면 보기](https://dabin-lim.com/#yonilog-evidence)
 
 ### 체험 바로가기
 
-[렛츠런플레이](https://dabin-lim.com/#pony-demo) · [잼핏](https://dabin-lim.com/#jamfit-demo) · [모두의 식물](https://dabin-lim.com/#plants-demo) · [노하우집](https://dabin-lim.com/#knowhow-demo) · [Egrit](https://dabin-lim.com/#egrit-demo) · [NAMANE Pay](https://dabin-lim.com/#namane-demo) · [말마프렌즈](https://dabin-lim.com/#store-demo) · [릴트립](https://dabin-lim.com/#reeltrip-demo) · [승승야구](https://dabin-lim.com/#baseball-demo)
+[렛츠런플레이](https://dabin-lim.com/#pony-demo) · [잼핏](https://dabin-lim.com/#jamfit-demo) · [모두의 식물](https://dabin-lim.com/#plants-demo) · [요니로그](https://dabin-lim.com/#yonilog-demo) · [노하우집](https://dabin-lim.com/#knowhow-demo) · [Egrit](https://dabin-lim.com/#egrit-demo) · [NAMANE Pay](https://dabin-lim.com/#namane-demo) · [말마프렌즈](https://dabin-lim.com/#store-demo) · [릴트립](https://dabin-lim.com/#reeltrip-demo) · [승승야구](https://dabin-lim.com/#baseball-demo)
 
 체험은 브라우저 안에서 예시 데이터로 동작합니다. 실제 결제, 예약, 채팅 전송이나 외부 영상 분석은 발생하지 않습니다. 승승야구의 경기 결과와 AI 요약도 예시이며, 입력한 경기 기록은 새로고침하면 사라집니다.
 

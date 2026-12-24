@@ -1,6 +1,7 @@
 import { $$, flash } from "../dom.js";
 import pony from "./pony.js?v=455ee6b3";
 import store from "./store.js?v=38e0ae7d";
+import yonilog from "./yonilog.js?v=79d00bbe";
 import knowhow from "./knowhow.js?v=4c68172c";
 import jamfit from "./jamfit.js?v=2962c33e";
 import plants from "./plants.js?v=ead7bc12";
@@ -12,6 +13,7 @@ import baseball from "./baseball.js?v=919771d1";
 const renderers = {
   pony,
   store,
+  yonilog,
   knowhow,
   jamfit,
   plants,
