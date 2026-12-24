@@ -1424,8 +1424,8 @@ nav .pdf:hover {
 .puzzle-chart-scroll:focus-visible { outline: 2px solid #1556d9; outline-offset: 3px; }
 @media (max-width: 640px) { .puzzle-chart-scroll img { min-width: 650px; } }
 
-.yonilog { --bg: #ffdae2; --accent: #ad234b; }
-.yonilog .m-app { --action: #b72750; --edge: #f6dde4; }
+.yonilog { --bg: #ddeaff; --accent: #244fa8; }
+.yonilog .m-app { --action: #2056c6; --edge: #dde6f5; }
 .yonilog .sim .m-body { gap: 10px; padding-top: 10px; }
 .yonilog .yl-frame {
   display: block;
@@ -1434,7 +1434,7 @@ nav .pdf:hover {
   object-fit: contain;
   margin: 0 auto;
   border-radius: 12px;
-  background: #fff5f7;
+  background: #f4f7fc;
 }
 .yonilog .yl-caption {
   min-height: 2.95em;
