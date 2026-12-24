@@ -31,7 +31,7 @@
 | 프로젝트 | 주요 기획 판단 | 성과 및 검토 결과 |
 | --- | --- | --- |
 | [렛츠런플레이](https://dabin-lim.com/#pony) · 예약 | 중복 예약 방지, 현장 검표 및 관리자 인증 정책 | 온라인 예약 시스템 수주 · 굿즈 스토어 후속 수주 |
-| [잼핏](https://dabin-lim.com/#jamfit) · 커뮤니티 | 모집글 중심 구조에서 취향 기반 동행 탐색으로 개편 | 메인 진입 직후 이탈률 3.24% → 0.96% |
+| [잼핏](https://dabin-lim.com/#jamfit) · 커뮤니티와 게임 | 동행 프로필 검색 개편, 웹 문제풀이를 스토리형 게임으로 확장 | 첫 화면 이탈률 3.24% → 0.96% · [방구석 방탈출](https://dabin-lim.com/#jamfit-game) 5개 에피소드, 50문제 출시 |
 | [모두의 식물](https://dabin-lim.com/#plants) · AI | 사진 품질에 따른 AI 응답과 50·60대 사용자 경험 설계 | 2026년 9월 누적 가입자 1,342명 |
 | [요니로그](https://dabin-lim.com/#yonilog) · 영상 소개팅 | 셋로그 이용 추이에서 직접 제안한 일상 영상 소개팅, 상호 호감 후 프로필 공개 | 2026.12.24 기획 완료 · 출시 예정 |
 | [노하우집](https://dabin-lim.com/#knowhow) · 콘텐츠 | 결제월과 환불월이 다를 때의 매출·정산 정책 설계 | 강사 누적 정산액 600만 원 초과 |
@@ -49,7 +49,7 @@
 
 ### 체험 바로가기
 
-[렛츠런플레이](https://dabin-lim.com/#pony-demo) · [잼핏](https://dabin-lim.com/#jamfit-demo) · [모두의 식물](https://dabin-lim.com/#plants-demo) · [요니로그](https://dabin-lim.com/#yonilog-demo) · [노하우집](https://dabin-lim.com/#knowhow-demo) · [Egrit](https://dabin-lim.com/#egrit-demo) · [NAMANE Pay](https://dabin-lim.com/#namane-demo) · [말마프렌즈](https://dabin-lim.com/#store-demo) · [릴트립](https://dabin-lim.com/#reeltrip-demo) · [승승야구](https://dabin-lim.com/#baseball-demo)
+[렛츠런플레이](https://dabin-lim.com/#pony-demo) · [잼핏 동행 찾기](https://dabin-lim.com/#jamfit-demo) · [잼핏 방구석 방탈출](https://web.zamfit.kr/zamfit-escape) · [모두의 식물](https://dabin-lim.com/#plants-demo) · [요니로그](https://dabin-lim.com/#yonilog-demo) · [노하우집](https://dabin-lim.com/#knowhow-demo) · [Egrit](https://dabin-lim.com/#egrit-demo) · [NAMANE Pay](https://dabin-lim.com/#namane-demo) · [말마프렌즈](https://dabin-lim.com/#store-demo) · [릴트립](https://dabin-lim.com/#reeltrip-demo) · [승승야구](https://dabin-lim.com/#baseball-demo)
 
 체험은 브라우저 안에서 예시 데이터로 동작합니다. 실제 결제, 예약, 채팅 전송이나 외부 영상 분석은 발생하지 않습니다. 승승야구의 경기 결과와 AI 요약도 예시이며, 입력한 경기 기록은 새로고침하면 사라집니다.
 

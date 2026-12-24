@@ -231,6 +231,14 @@ assert.match(shop({ view: 4, orders }), /주문 2 · 총 3개.*79,000원.*주문
 assert.match(shop({ view: 4 }), /아직 주문 내역이 없어요/);
 assert.match(shop({ view: 5 }), /장바구니가 비어 있어요/);
 assert.doesNotMatch(shop({ view: 3, orders }), /판매 조건|동의 문서|v1\.0/);
+// Both cases live on the same project page, including links from earlier PDFs.
+const jamfitPage = html.slice(html.indexOf('<main class="jamfit detail"')).split("</main>")[0];
+assert.match(jamfitPage, /id="jamfit-process"[\s\S]*id="jamfit-evidence"[\s\S]*id="jamfit-game"[\s\S]*id="more-game"/);
+assert.match(jamfitPage, /href="#jamfit-game"/);
+assert.match(jamfitPage, /7,335건[\s\S]*puzzle-starts.svg[\s\S]*escape-home.jpg[\s\S]*escape-result.jpg/);
+assert.ok(jamfitPage.includes('href="https://web.zamfit.kr/zamfit-escape"'));
+assert.ok(html.includes('data-section="-game" href="#jamfit-game"'));
+assert.doesNotMatch(html.slice(html.indexOf('<main id="more"')).split("</main>")[0], /방구석 방탈출|more-game/);
 const { default: jamfit } = await import("../js/demos/jamfit.js");
 assert.equal((jamfit({}).match(/class="jf-chat"/g) || []).length, 4);
 assert.match(jamfit({}), /개편 전 · 게시판.*개편 후 · 프로필.*동행 찾기/s);

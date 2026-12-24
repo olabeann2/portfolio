@@ -92,7 +92,13 @@ export function initNavigation() {
       }
     }
     if (detail && !extra) {
-      for (const a of sectionNav) a.href = "#" + page.id + a.dataset.section;
+      const isJamfit = page.id === "jamfit";
+      $(".mast").classList.toggle("jf-nav", isJamfit);
+      const gameLink = sectionNav.find((link) => link.dataset.section === "-game");
+      gameLink.hidden = !isJamfit;
+      for (const a of sectionNav) {
+        if (a !== gameLink) a.href = "#" + page.id + a.dataset.section;
+      }
       sectionNav[1].textContent = "체험";
       currentSections = [
         [page, sectionNav[0]],
@@ -101,8 +107,9 @@ export function initNavigation() {
         [byID(page.id + "-evidence"), sectionNav[3]],
       ];
       const together = matchMedia("(min-width:851px)").matches;
-      if (together) currentSections.splice(1, 1);
-      sectionNav[1].hidden = together;
+      if (isJamfit) currentSections.push([byID("jamfit-game"), gameLink]);
+      if (together || isJamfit) currentSections.splice(1, 1);
+      sectionNav[1].hidden = together || isJamfit;
       sectionNav[0].textContent = together ? "개요·체험" : "개요";
       if (matchMedia("(max-width:340px)").matches && where === "methods") {
         loc.querySelector("span").textContent = "목록";
@@ -246,6 +253,6 @@ export function initNavigation() {
   });
   jump(currentTarget(), { moveFocus: false, restore: true });
   $$("a[download]").forEach((link) =>
-    link.addEventListener("click", () => flash("PDF 다운로드를 요청했어요. 31쪽 · 6.0 MB")),
+    link.addEventListener("click", () => flash("PDF 다운로드를 요청했어요. 31쪽 · 6.3 MB")),
   );
 }
