@@ -1412,3 +1412,14 @@ nav .pdf:hover {
   font-style: normal;
   font-display: swap;
 }
+
+/* Existing extra-project layout: responsive, accessible chart. */
+.puzzle-chart { margin: 26px 0 32px; }
+.puzzle-chart img { display: block; width: 100%; height: auto; }
+.puzzle-chart figcaption { font-size: 0.9rem; color: #516785; margin-top: 10px; line-height: 1.6; }
+#more-game h4 { margin-top: 26px; font-size: 1.25rem; color: #10284b; }
+#more-game .primary { display: inline-block; margin-top: 24px; }
+
+.puzzle-chart-scroll { overflow-x: auto; border-radius: 16px; }
+.puzzle-chart-scroll:focus-visible { outline: 2px solid #1556d9; outline-offset: 3px; }
+@media (max-width: 640px) { .puzzle-chart-scroll img { min-width: 650px; } }

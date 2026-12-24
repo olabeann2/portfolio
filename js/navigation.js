@@ -246,6 +246,6 @@ export function initNavigation() {
   });
   jump(currentTarget(), { moveFocus: false, restore: true });
   $$("a[download]").forEach((link) =>
-    link.addEventListener("click", () => flash("PDF 다운로드를 요청했어요. 28쪽 · 5.0 MB")),
+    link.addEventListener("click", () => flash("PDF 다운로드를 요청했어요. 28쪽 · 5.1 MB")),
   );
 }
