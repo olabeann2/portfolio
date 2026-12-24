@@ -1423,3 +1423,67 @@ nav .pdf:hover {
 .puzzle-chart-scroll { overflow-x: auto; border-radius: 16px; }
 .puzzle-chart-scroll:focus-visible { outline: 2px solid #1556d9; outline-offset: 3px; }
 @media (max-width: 640px) { .puzzle-chart-scroll img { min-width: 650px; } }
+
+#more-youniverse > div { min-width: 0; }
+#more-youniverse h4 {
+  margin: 2.2rem 0 0;
+  font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+  line-height: 1.45;
+}
+#more-youniverse h4 + p { margin-top: .65rem; }
+.yonilog-try {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  background: var(--blue);
+  color: white;
+  margin-top: 1.45rem;
+  padding: .95rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.yonilog-note {
+  display: block;
+  margin-top: .7rem;
+  color: var(--quiet);
+  line-height: 1.55;
+}
+.yonilog-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 24px);
+  margin-top: 1.45rem;
+  padding: clamp(10px, 2.2vw, 28px);
+  background: #eef4fd;
+  border-radius: 18px;
+}
+.yonilog-screens .enlarge { background: none; padding: 0; }
+.yonilog-screens .enlarge img {
+  width: min(100%, 255px);
+  height: auto;
+  max-height: none;
+  border-radius: 12px;
+}
+.yonilog-screens .zoom-badge { top: 8px; right: 8px; bottom: auto; }
+.yonilog-screens figcaption {
+  color: var(--ink);
+  text-align: center;
+  font-size: clamp(.83rem, 1.15vw, 1rem);
+  font-weight: 600;
+}
+.yonilog-background {
+  margin-top: 1.6rem;
+  border-block: 1px solid var(--line);
+  padding-block: 1.15rem;
+}
+.yonilog-background summary {
+  color: var(--blue);
+  font-weight: 650;
+  cursor: pointer;
+  line-height: 1.6;
+}
+.yonilog-background summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+@media (max-width: 600px) {
+  #more-youniverse > div:first-child { flex-wrap: wrap; }
+  .yonilog-screens .zoom-badge { width: 25px; height: 25px; top: 3px; right: 3px; }
+}
