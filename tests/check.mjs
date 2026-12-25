@@ -94,7 +94,11 @@ assert.match(intro, /href="#selected-work"[\s\S]+id="selected-work"[\s\S]+href="
 assert.equal(intro.match(/class="result-value"/g)?.length, 5);
 assert.equal(intro.match(/<details class="profile-story">/g)?.length, 5);
 assert.match(intro, /aria-controls="stories"[\s\S]+id="stories"/);
-assert.doesNotMatch(intro, /GPT says|다빈님은/);
+const letter = intro.match(/<section id="gpt-says" class="reflection"[\s\S]*?<\/section>/)?.[0];
+assert.ok(letter, "Missing GPT says");
+assert.match(letter, /GPT says[\s\S]*?<details class="letter">[\s\S]*?소개글 전체 읽기[\s\S]*?소개글 접기[\s\S]*?class="profile-letter"/);
+assert.match(letter, /함께 일할수록 더 좋은 동료가 되어가는 사람/);
+assert.doesNotMatch(intro.replace(letter, ""), /GPT says|다빈님은/);
 assert.deepEqual(
   [...intro.matchAll(/<li>\s*<a href="#([a-z]+)">/g)].map((match) => match[1]),
   projects.slice(0, 5),
