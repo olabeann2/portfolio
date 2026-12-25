@@ -1,8 +1,8 @@
 import { initAwards } from "./awards.js?v=35d63b41";
 import { $, $$, flash } from "./dom.js";
 import { names, shortName, preview } from "./projects.js?v=f71ca9c5";
-import { createViewer } from "./viewer.js?v=6b4fc06c";
-import { initContact } from "./contact.js?v=c34ccf4c";
+import { createViewer } from "./viewer.js?v=abd86c62";
+import { initContact } from "./contact.js?v=9b68f647";
 
 export function initNavigation() {
   const selectProject = initContact();
@@ -253,6 +253,6 @@ export function initNavigation() {
   });
   jump(currentTarget(), { moveFocus: false, restore: true });
   $$("a[download]").forEach((link) =>
-    link.addEventListener("click", () => flash("PDF 다운로드를 요청했어요. 31쪽 · 6.3 MB")),
+    link.addEventListener("click", () => flash("포트폴리오 PDF 다운로드 · 13쪽 · 5.8 MB")),
   );
 }

@@ -71,9 +71,9 @@ export function initContact() {
     const errors = [
       /^[^\s@<>?&#:;%,]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(mail.value.trim())
         ? ""
-        : "답변을 받을 이메일 주소를 확인해 주세요.",
-      msg.value.trim().length >= 10 ? "" : "제안 내용을 10자 이상 적어 주세요.",
-      consent.checked ? "" : "내용을 확인하고 수집·이용에 동의해 주세요.",
+        : "올바른 회신 이메일 주소를 입력해야 합니다.",
+      msg.value.trim().length >= 10 ? "" : "제안 내용은 10자 이상 입력해야 합니다.",
+      consent.checked ? "" : "개인정보 수집·이용 동의가 필요합니다.",
     ];
     fields.forEach(([el, tip], i) => {
       tip.textContent = errors[i];
@@ -107,11 +107,11 @@ export function initContact() {
     try {
       const result = await rpc("portfolio_submit", { p: { ...data, id: sentID } });
       if (result.error === "limited") {
-        err.textContent = "잠시 동안 접수가 많아 전송이 제한됐어요. 나중에 다시 시도해 주세요.";
+        err.textContent = "요청이 많아 전송이 일시적으로 제한되었습니다. 잠시 후 다시 시도할 수 있습니다.";
         return;
       }
       if (result.error === "invalid") {
-        err.textContent = "이메일과 제안 내용을 다시 확인해 주세요.";
+        err.textContent = "이메일과 제안 내용을 다시 확인하시기 바랍니다.";
         return;
       }
       if (result.received !== true) throw Error();
@@ -120,10 +120,10 @@ export function initContact() {
       form.hidden = true;
       complete.hidden = false;
       if (!one("#contact").hidden && location.hash === "#contact") complete.focus();
-      else flash("제안이 접수됐어요.");
+      else flash("제안이 접수되었습니다.");
     } catch {
       err.textContent =
-        "접수 결과를 확인하지 못했어요. 작성한 내용은 그대로 두었으니 연결을 확인하고 다시 보내 주세요.";
+        "접수 결과를 확인하지 못했습니다. 작성 내용은 유지됩니다. 연결 상태를 확인한 후 다시 전송하시기 바랍니다.";
     } finally {
       inputs.forEach((t) => (t.disabled = false));
       sending = false;
@@ -284,8 +284,8 @@ function initCoffeeChat(url) {
     inviteTimer = setTimeout(() => {
       inviteTimer = 0;
       if (!canInvite()) return;
-      title.textContent = "커피 한 잔 어떠세요? ☕";
-      message.textContent = "프로젝트에 궁금한 점이 있다면 편하게 이야기 나눠요.";
+      title.textContent = "프로젝트 관련 문의";
+      message.textContent = "프로젝트 관련 질문과 협업 제안은 카카오톡으로도 접수합니다.";
       open();
       // Unlike a manual open, keep the current keyboard focus where it is.
     }, 1000);

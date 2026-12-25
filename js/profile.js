@@ -2,7 +2,7 @@ import { rpc } from "./api.js";
 import { flash } from "./dom.js";
 
 const number = new Intl.NumberFormat("ko-KR");
-const alreadyLiked = "이미 좋아요를 누르셨어요!";
+const alreadyLiked = "이미 좋아요를 등록했습니다.";
 
 export function initProfile() {
   const all = document.querySelector('#profile [aria-controls="stories"]');
@@ -85,14 +85,14 @@ export function initProfileLikes() {
     const count = total === null ? "…" : number.format(total);
     const hint = {
       loading: "좋아요 확인 중",
-      open: "임다빈님에게 좋아요 보내기. 한 번 보내면 취소할 수 없어요.",
+      open: "좋아요 등록. 등록 후에는 취소할 수 없습니다.",
       sending: "좋아요 보내는 중",
       liked: alreadyLiked,
       error: "좋아요 상태 다시 확인하기",
     }[phase];
     if (rule) {
       rule.textContent =
-        phase === "error" ? "연결을 확인한 뒤 하트를 눌러 상태를 다시 확인해 주세요." : "";
+        phase === "error" ? "네트워크 연결 후 하트를 눌러 상태를 다시 확인할 수 있습니다." : "";
       rule.hidden = !rule.textContent;
     }
     for (const button of buttons) {
@@ -135,7 +135,7 @@ export function initProfileLikes() {
       if (phase === "liked") return;
       hideThanks();
       render("error");
-      if (trigger) flash("좋아요 상태를 확인하지 못했어요. 하트를 눌러 다시 확인해 주세요.");
+      if (trigger) flash("좋아요 상태를 확인하지 못했습니다. 하트 버튼으로 다시 확인할 수 있습니다.");
     }
   }
 

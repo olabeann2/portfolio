@@ -64,7 +64,7 @@ export function createViewer(remember) {
     };
     im.onerror = () => {
       if (im === canvas.firstChild)
-        canvas.textContent = "자료를 불러오지 못했어요. 다른 자료를 선택하거나 화면을 닫아 주세요.";
+        canvas.textContent = "자료를 불러오지 못했습니다. 다른 자료를 선택하거나 화면을 닫을 수 있습니다.";
     };
     im.src = source.currentSrc || source.src;
     if (im.complete && im.naturalWidth) zoomTo(1, 0, 0, true);

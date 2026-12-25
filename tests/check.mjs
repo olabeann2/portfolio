@@ -56,7 +56,7 @@ assert.equal(refs.filter((ref) => ref === pdfHref).length, 3, "All PDF links sho
 assert.ok(html.includes(`class="cover-pdf" href="${pdfHref}" download=`));
 const pdfSize = (pdfBytes.length / 1e6).toFixed(1);
 for (const source of [html, read("js/navigation.js")]) {
-  assert.ok(source.includes(`31쪽 · ${pdfSize} MB`), "Stale portfolio download description");
+  assert.ok(source.includes(`13쪽 · ${pdfSize} MB`), "Stale portfolio download description");
 }
 for (const name of projects) {
   for (const suffix of ["", "-demo", "-process", "-evidence"])
@@ -91,10 +91,19 @@ for (const key of ["profile-like", "like-count", "profile-folder"]) {
 assert.match(html, /<footer\b[^>]*>[\s\S]*?class="cover-pdf"/);
 assert.match(intro, /class="profile-portrait"[\s\S]+<figcaption>[\s\S]+class="profile-like"/);
 assert.match(intro, /href="#selected-work"[\s\S]+id="selected-work"[\s\S]+href="#work"/);
-assert.equal(intro.match(/class="result-value"/g)?.length, 3);
+assert.equal(intro.match(/class="result-value"/g)?.length, 5);
 assert.equal(intro.match(/<details class="profile-story">/g)?.length, 5);
 assert.match(intro, /aria-controls="stories"[\s\S]+id="stories"/);
-assert.match(intro, /<details class="letter">[\s\S]+class="profile-letter"/);
+assert.doesNotMatch(intro, /GPT says|다빈님은/);
+assert.deepEqual(
+  [...intro.matchAll(/<li>\s*<a href="#([a-z]+)">/g)].map((match) => match[1]),
+  projects.slice(0, 5),
+);
+assert.match(html, /동행 모집 방식 개편 후[\s\S]*?초기 이탈률 <b>3.24% → 0.96%/);
+assert.match(html, /메인 진입 직후 78.37%/);
+assert.deepEqual([...html.matchAll(/data-scene="([a-z]+)"/g)].map((match) => match[1]), projects);
+assert.doesNotMatch(html, /<h[1-4][^>]*>[^<]*[?]/);
+assert.doesNotMatch(html, /31쪽|6\.3 MB|예약 시안을 직접 만들어 제안했어요/);
 assert.doesNotMatch(intro, /data-spacing|previewLiked|id="comparison"|target="_blank"/);
 assert.equal(html.match(/class="profile-like"/g)?.length, 1);
 assert.equal(html.match(/services-motion\.svg/g)?.length, 1);
@@ -115,7 +124,7 @@ assert.match(read("js/profile.js"), /rpc\("portfolio_profile_like"/);
 
 // Every project can be entered directly by hash on mobile.
 assert.equal(projects.length, 10);
-assert.deepEqual(projects.slice(0, 4), ["pony", "jamfit", "plants", "yonilog"]);
+assert.deepEqual(projects.slice(0, 5), ["pony", "jamfit", "plants", "knowhow", "yonilog"]);
 const { default: yonilog } = await import("../js/demos/yonilog.js");
 for (const [view, file] of ["complete", "feed", "matched", "result", "today"].entries()) {
   assert(yonilog({ view }).includes("yonilog/" + file + ".jpg"));
@@ -322,7 +331,7 @@ assert.doesNotMatch(likes, /["']unlike["']|p_receipt|localStorage/);
 // A confirmed heart stays interactive, but a second click only shows the status toast.
 assert.match(likes, /button.disabled = busy;/);
 assert.match(likes, /if \(phase === "liked"\) return flash\(alreadyLiked\)/);
-assert.match(likes, /이미 좋아요를 누르셨어요!/);
+assert.match(likes, /이미 좋아요를 등록했습니다/);
 const career = html.slice(html.indexOf('<main id="about"')).split("</main>")[0];
 assert.doesNotMatch(intro, /#awards|id="awards"/);
 assert.match(career, /id="profile-school-title"[\s\S]+id="awards"/);

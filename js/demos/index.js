@@ -100,7 +100,7 @@ function mount(stage) {
     if (film) film.currentTime = 0;
     paint({}, null, true);
     feedback.textContent = "체험을 처음으로 되돌렸습니다.";
-    flash("체험을 초기화했어요.");
+    flash("체험을 초기화했습니다.");
   });
   showFilm(false);
   paint({}, null, true);
