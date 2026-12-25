@@ -19,7 +19,7 @@
 
 **사용자 조사, 기획 판단, 출시 및 검증 결과**를 프로젝트별로 정리했습니다.
 
-- **[임다빈 소개](https://dabin-lim.com/#profile)** — 대표 프로젝트 5건과 역량별 기획 사례
+- **[임다빈 소개](https://dabin-lim.com/#profile)** — 대표 프로젝트 5건과 역량별 기획 사례, 프로필 사진 아래 좋아요
 - **[전체 프로젝트 10건](https://dabin-lim.com/#work)** — 문제 정의, 기획 의사결정, 담당 역할, 결과 및 기획 자료
 - **10개 인터랙티브 시연 + 1개 실제 앱 영상** — 프로젝트별 화면과 사용자 흐름 체험
 - **[기획 산출물 12건](https://dabin-lim.com/#methods)** — 화면 설계, 운영 정책, QA 및 검증·분석 자료를 유형별로 탐색
@@ -74,7 +74,7 @@
 | --- | --- |
 | 프런트엔드 | HTML5, CSS, Vanilla JavaScript (ES Modules) |
 | 배포 | GitHub Pages · GitHub Actions · 개인 도메인 `dabin-lim.com` |
-| 데이터 | Supabase — 채용 제안 접수 및 공개 연락 경로 조회 |
+| 데이터 | Supabase — 프로필 좋아요 집계, 채용 제안 접수 및 공개 연락 경로 조회 |
 | 검증 | Node.js 기반 정적 검사 및 시뮬레이션 조건 테스트 |
 
 프레임워크나 별도 빌드 단계 없이 실행되는 정적 웹 구조입니다. 시연 로직과 탐색·자료 뷰어·문의 기능을 분리해 수정 범위를 명확히 했습니다. 프로젝트 시연은 실제 서비스에 연결되지 않으며, 예약·결제·채팅 등은 브라우저에서만 재현하는 프로토타입입니다.
@@ -112,7 +112,7 @@ Node.js 20 이상에서 내부 링크, 자산 경로, 모듈 문법 및 주요 �
 npm test
 ```
 
-채용 제안 양식은 운영 중인 Supabase와 연결되어 있으므로 로컬에서도 실제 연락처를 입력하거나 테스트 제안을 전송하지 않습니다.
+프로필 좋아요와 채용 제안 양식은 운영 중인 Supabase에 연결됩니다. 로컬에서도 실제 좋아요나 테스트 제안을 전송하지 않습니다.
 
 </details>
 
@@ -121,7 +121,7 @@ npm test
 
 - 본문과 메타데이터: [index.html](index.html)
 - 공통 디자인 및 반응형: [css/base.css](css/base.css), [css/portfolio.css](css/portfolio.css), [css/responsive.css](css/responsive.css)
-- 소개 — [css/profile.css](css/profile.css), [js/profile.js](js/profile.js), [js/api.js](js/api.js)
+- 소개 및 좋아요 — [css/profile.css](css/profile.css), [js/profile.js](js/profile.js), [js/api.js](js/api.js)
 - 수상 기록과 증빙 자료 — [css/awards.css](css/awards.css), [js/awards.js](js/awards.js), [assets/images/awards/](assets/images/awards/)
 - 좋아요 집계 변경 이력 — [Supabase 마이그레이션](supabase/migrations/20261221085409_keep_profile_likes_once_per_ip.sql)
 - 화면 탐색: [js/navigation.js](js/navigation.js), [js/projects.js](js/projects.js)
@@ -136,7 +136,7 @@ npm test
 
 기본 주소는 소개 화면을 엽니다. 소개, 프로젝트, 기획 자료, 경력, 채용 제안은 각각 별도의 `main`을 사용합니다. 기존 공유 주소를 유지하기 위해 해시 라우터가 주소에 맞는 페이지 하나만 표시합니다.
 
-프로필의 좋아요 표시와 집계 요청은 비활성화했습니다. 기존 집계 데이터는 유지합니다.
+프로필 사진 아래 하트는 기존 Supabase RPC `portfolio_profile_like`를 사용합니다. `status`로 총 개수와 현재 공인 IP의 등록 여부를 조회하고, 사용자가 하트를 누르면 `like`로 한 번만 등록합니다. 등록 후에는 취소할 수 없습니다. 이미 채워진 하트를 다시 누르면 추가 요청 없이 “이미 좋아요를 등록했습니다.”라는 안내가 표시됩니다.
 
 문의 양식은 공개용 키와 제한된 Supabase RPC를 이용합니다. 관리자 제안함과 데이터베이스 정책은 별도로 관리하며, 접수 데이터와 서버 비밀 키는 저장소에 포함하지 않습니다.
 

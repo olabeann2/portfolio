@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="css/profile.css?v=6099fca0" />
     <link rel="stylesheet" href="css/awards.css?v=2aab192e" />
     <noscript><link rel="stylesheet" href="css/noscript.css?v=df8967a6" /></noscript>
-    <script type="module" src="js/main.js?v=41227bd1"></script>
+    <script type="module" src="js/main.js?v=8eb23f76"></script>
   </head>
   <body class="portfolio">
     <a class="skip" href="#profile" data-skip>본문으로 이동</a>
@@ -167,6 +167,52 @@
                 fetchpriority="high"
               />
             </div>
+            <figcaption>
+              <div class="profile-reaction">
+                <button
+                  class="profile-like"
+                  hidden
+                  type="button"
+                  aria-label="임다빈님에게 좋아요"
+                  aria-pressed="false"
+                >
+                  <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 20.7C10.7 19.8 2.3 14.4 2.3 8.7A5.5 5.5 0 0 1 12 5.2a5.5 5.5 0 0 1 9.7 3.5c0 5.7-8.4 11.1-9.7 12Z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span class="like-label">좋아요</span>
+                  <span class="like-count">…</span>
+                  <span class="like-thanks" aria-hidden="true" hidden>감사합니다</span>
+                </button>
+                <details class="like-info">
+                  <summary aria-label="좋아요 집계 방식 안내">
+                    <svg
+                      width="19"
+                      height="19"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    >
+                      <circle cx="12" cy="12" r="9.25" />
+                      <circle cx="12" cy="7.9" r="1.2" fill="currentColor" stroke="none" />
+                      <path d="M12 11v5" stroke-linecap="round" stroke-width="2.2" />
+                    </svg>
+                  </summary>
+                  <div class="like-guide" role="region" aria-label="좋아요 집계 방식" tabindex="0">
+                    <strong>좋아요는 공인 IP당 한 번 등록할 수 있습니다.</strong>
+                    <p>등록한 좋아요는 취소할 수 없습니다. 동일한 IP로 방문하면 등록 상태가 유지됩니다.</p>
+                    <p>같은 네트워크에서는 공인 IP를 공유할 수 있습니다. 중복 집계를 방지하기 위해 IP를 변환한 값만 저장합니다.</p>
+                  </div>
+                </details>
+              </div>
+              <p class="like-rule" role="status" hidden></p>
+            </figcaption>
           </figure>
           <div class="actions">
             <a class="primary" href="#selected-work">

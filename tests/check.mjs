@@ -85,11 +85,14 @@ assert.match(html, /href="#work">프로젝트/);
 assert.match(html, /<main id="work"[^>]*hidden>\s*<section[^>]+id="projects"/);
 assert.doesNotMatch(html, /class="cover"|class="coverpic"|id="opening"/);
 const intro = html.slice(html.indexOf(mains[0]), html.indexOf(mains[1]));
-for (const key of ["profile-portrait", "profile-folder"]) {
+for (const key of ["profile-portrait", "profile-like", "like-count", "profile-folder"]) {
   assert(intro.includes('class="' + key + '"'));
 }
 assert.match(html, /<footer\b[^>]*>[\s\S]*?class="cover-pdf"/);
-assert.doesNotMatch(intro, /profile-like|like-count|좋아요/);
+assert.match(intro, /class="profile-portrait"[\s\S]+<figcaption>[\s\S]+class="profile-like"/);
+assert.equal(html.match(/class="profile-like"/g)?.length, 1);
+assert.match(intro, /class="like-count">…<\/span>/);
+assert.match(intro, /class="like-info"/);
 assert.match(intro, /href="#selected-work"[\s\S]+id="selected-work"[\s\S]+href="#work"/);
 assert.equal(intro.match(/class="result-value"/g)?.length, 5);
 assert.equal(intro.match(/<details class="profile-story">/g)?.length, 5);
@@ -113,7 +116,8 @@ assert.deepEqual([...html.matchAll(/data-scene="([a-z]+)"/g)].map((match) => mat
 assert.doesNotMatch(html, /<h[1-4][^>]*>[^<]*[?]/);
 assert.doesNotMatch(html, /31쪽|6\.3 MB|예약 시안을 직접 만들어 제안했어요/);
 assert.doesNotMatch(intro, /data-spacing|previewLiked|id="comparison"|target="_blank"/);
-assert.doesNotMatch(read("js/main.js"), /initProfileLikes/);
+assert.match(read("js/main.js"), /import \{[^}]*initProfileLikes[^}]*\} from "\.\/profile\.js/);
+assert.equal(read("js/main.js").match(/^initProfileLikes\(\);$/gm)?.length, 1);
 assert.equal(html.match(/services-motion\.svg/g)?.length, 1);
 const { names } = await import("../js/projects.js");
 // Each global destination has its own document title, main landmark and level-one heading.
