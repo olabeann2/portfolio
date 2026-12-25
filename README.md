@@ -4,22 +4,22 @@
 
 교육, 결제, 예약, 커머스, 커뮤니티 서비스를 기획해 온 PM·서비스 기획자 임다빈입니다. 사용자 조사와 문제 정의에서 시작해 MVP 설계, 화면·운영 정책, 개발 협업, QA, 출시 및 성과 검증까지 제품의 전 과정을 경험했습니다. 프로토타입을 직접 제작해 이해관계자의 합의를 이끌고, 사업 기회와 제품 요구사항을 구체화합니다.
 
-**[웹 포트폴리오](https://dabin-lim.com/) · [임다빈 소개](https://dabin-lim.com/#profile) · [포트폴리오 PDF (13쪽)](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://dabin-lim.com/#contact)**
+**[웹 포트폴리오](https://dabin-lim.com/) · [임다빈 소개](https://dabin-lim.com/#profile) · [포트폴리오 PDF (12쪽)](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://dabin-lim.com/#contact)**
 
 ![임다빈 PM · 서비스 기획 포트폴리오](assets/images/home/share.jpg)
 
 ## 주요 성과
 
-| 사업 기회 발굴 | 제품 출시 | 사용자 행동 개선 |
+| 사업 기회 발굴 | 제품 출시 | 사용자 행동 분석 |
 | --- | --- | --- |
-| 한국마사회 사업 2건 수주 | 신규 서비스 5개 출시 | 잼핏 메인 진입 직후 이탈률 |
-| 온라인 예약 제안 → 후속 굿즈 스토어 | 모두의 식물 2026년 9월 누적 가입자 1,342명 | 3.24% → 0.96% |
+| 한국마사회 사업 2건 수주 | 신규 서비스 5개 출시 | 잼핏 개편 후 메인 직후 동행 목록 조회 |
+| 온라인 예약 제안 → 후속 굿즈 스토어 | 모두의 식물 2026년 9월 누적 가입자 1,342명 | 78.37% (1,638건 / 2,090건) |
 
 ## 이 포트폴리오에서 확인할 수 있는 것
 
 **사용자 조사, 기획 판단, 출시 및 검증 결과**를 프로젝트별로 정리했습니다.
 
-- **[임다빈 소개](https://dabin-lim.com/#profile)** — 대표 프로젝트 5건과 역량별 기획 사례, 프로필 사진 아래 좋아요
+- **[임다빈 소개](https://dabin-lim.com/#profile)** — 대표 프로젝트 5건과 역량별 기획 사례
 - **[전체 프로젝트 10건](https://dabin-lim.com/#work)** — 문제 정의, 기획 의사결정, 담당 역할, 결과 및 기획 자료
 - **10개 인터랙티브 시연 + 1개 실제 앱 영상** — 프로젝트별 화면과 사용자 흐름 체험
 - **[기획 산출물 12건](https://dabin-lim.com/#methods)** — 화면 설계, 운영 정책, QA 및 검증·분석 자료를 유형별로 탐색
@@ -31,12 +31,12 @@
 | 프로젝트 | 주요 기획 판단 | 성과 및 검토 결과 |
 | --- | --- | --- |
 | [렛츠런플레이](https://dabin-lim.com/#pony) · 예약 | 예약·결제 프로토타입 제작 및 고객사 제안 | 온라인 예약 시스템 수주 · 굿즈 스토어 후속 수주 |
-| [잼핏](https://dabin-lim.com/#jamfit) · 커뮤니티와 게임 | 동행 프로필 검색 개편, 웹 문제풀이를 스토리형 게임으로 확장 | 첫 화면 이탈률 3.24% → 0.96% · [방구석 방탈출](https://dabin-lim.com/#jamfit-game) 5개 에피소드, 50문제 출시 |
+| [잼핏](https://dabin-lim.com/#jamfit) · 커뮤니티와 게임 | 동행 프로필 검색 개편, 웹 문제풀이를 스토리형 게임으로 확장 | 개편 후 메인 직후 동행 목록 조회 78.37% · [방구석 방탈출](https://dabin-lim.com/#jamfit-game) 5개 에피소드, 50문제 출시 |
 | [모두의 식물](https://dabin-lim.com/#plants) · AI | 50·60대 초보자를 위한 AI 사진 진단과 식물별 관리 기록 | 앱 내 사진 진단 이용 빈도 1위 · 누적 가입자 1,342명(2026.09) |
 | [노하우집](https://dabin-lim.com/#knowhow) · 콘텐츠 | 초기 수강생 확보를 위한 크리에이터 제휴 및 강의 판매 구조 설계 | 크리에이터 8명 계약 · 강사 누적 정산액 600만 원 초과 |
 | [요니로그](https://dabin-lim.com/#yonilog) · 영상 소개팅 | 셋로그 이용 추이에서 직접 제안한 일상 영상 소개팅, 상호 호감 후 프로필 공개 | 2026.12.24 기획 완료 · 출시 예정 |
 | [NAMANE Pay](https://dabin-lim.com/#namane) · 결제 | 앱 설치·가입·잔액 상태별 결제 예외 흐름 설계 | 화면설계서 및 관리자 정책에 결제 순서 반영 |
-| [Egrit](https://dabin-lim.com/#egrit) · 교육 | 출석 미션과 학습 성취 피드백 설계 | 업데이트 후 새 미션 버튼 클릭 증가 |
+| [Egrit](https://dabin-lim.com/#egrit) · 교육 | 출석 미션과 학습 성취 피드백 설계 | 출석과 첫 문제 풀이 연계 |
 | [말마프렌즈](https://dabin-lim.com/#store) · 커머스 | 예약 시스템의 회원·결제 기능을 활용하고 굿즈 주문과 배송 관리 설계 | 개발 3주 만에 굿즈 스토어 출시 |
 | [승승야구](https://dabin-lim.com/#baseball) · 스포츠 | 경기 전 승부 예측과 경기 후 요약·기록 | iOS·Android 출시 |
 | [릴트립](https://dabin-lim.com/#reeltrip) · 여행 | 여행자·메이트 역할별 예약 상태 및 채팅 연결 조건 설계 | 출시 전 · 시안을 통한 정책 검토 |
@@ -74,7 +74,7 @@
 | --- | --- |
 | 프런트엔드 | HTML5, CSS, Vanilla JavaScript (ES Modules) |
 | 배포 | GitHub Pages · GitHub Actions · 개인 도메인 `dabin-lim.com` |
-| 데이터 | Supabase — 프로필 좋아요 집계, 채용 제안 접수 및 공개 연락 경로 조회 |
+| 데이터 | Supabase — 채용 제안 접수 및 공개 연락 경로 조회 |
 | 검증 | Node.js 기반 정적 검사 및 시뮬레이션 조건 테스트 |
 
 프레임워크나 별도 빌드 단계 없이 실행되는 정적 웹 구조입니다. 시연 로직과 탐색·자료 뷰어·문의 기능을 분리해 수정 범위를 명확히 했습니다. 프로젝트 시연은 실제 서비스에 연결되지 않으며, 예약·결제·채팅 등은 브라우저에서만 재현하는 프로토타입입니다.
@@ -112,7 +112,7 @@ Node.js 20 이상에서 내부 링크, 자산 경로, 모듈 문법 및 주요 �
 npm test
 ```
 
-좋아요와 채용 제안 양식은 운영 중인 Supabase와 연결되어 있으므로 로컬에서도 실제 연락처를 입력하거나 테스트 제안을 전송하지 않습니다.
+채용 제안 양식은 운영 중인 Supabase와 연결되어 있으므로 로컬에서도 실제 연락처를 입력하거나 테스트 제안을 전송하지 않습니다.
 
 </details>
 
@@ -121,7 +121,7 @@ npm test
 
 - 본문과 메타데이터: [index.html](index.html)
 - 공통 디자인 및 반응형: [css/base.css](css/base.css), [css/portfolio.css](css/portfolio.css), [css/responsive.css](css/responsive.css)
-- 소개 및 좋아요 — [css/profile.css](css/profile.css), [js/profile.js](js/profile.js), [js/api.js](js/api.js)
+- 소개 — [css/profile.css](css/profile.css), [js/profile.js](js/profile.js), [js/api.js](js/api.js)
 - 수상 기록과 증빙 자료 — [css/awards.css](css/awards.css), [js/awards.js](js/awards.js), [assets/images/awards/](assets/images/awards/)
 - 좋아요 집계 변경 이력 — [Supabase 마이그레이션](supabase/migrations/20261221085409_keep_profile_likes_once_per_ip.sql)
 - 화면 탐색: [js/navigation.js](js/navigation.js), [js/projects.js](js/projects.js)
@@ -136,7 +136,7 @@ npm test
 
 기본 주소는 소개 화면을 엽니다. 소개, 프로젝트, 기획 자료, 경력, 채용 제안은 각각 별도의 `main`을 사용합니다. 기존 공유 주소를 유지하기 위해 해시 라우터가 주소에 맞는 페이지 하나만 표시합니다.
 
-프로필 좋아요는 Supabase RPC `portfolio_profile_like`에서 집계합니다. `status`로 총 개수와 현재 공인 IP의 등록 여부를 확인하고, `like`로 한 번만 등록합니다. 채워진 하트를 다시 누르면 집계 요청 없이 “이미 좋아요를 누르셨어요!”라는 안내가 표시됩니다. 좋아요는 취소할 수 없습니다. 서버가 공인 IP를 비밀 키로 변환해 기존 키와 대조하고 고유 제약으로 동시 요청의 중복을 방지합니다. 브라우저 데이터를 지우거나 기기를 바꿔도 같은 IP라면 하트가 채워집니다. 같은 네트워크의 여러 기기가 IP를 공유하거나 한 기기의 IP가 바뀔 수 있습니다.
+프로필의 좋아요 표시와 집계 요청은 비활성화했습니다. 기존 집계 데이터는 유지합니다.
 
 문의 양식은 공개용 키와 제한된 Supabase RPC를 이용합니다. 관리자 제안함과 데이터베이스 정책은 별도로 관리하며, 접수 데이터와 서버 비밀 키는 저장소에 포함하지 않습니다.
 

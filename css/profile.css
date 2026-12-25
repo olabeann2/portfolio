@@ -1610,3 +1610,15 @@ footer .cover-pdf {
   #profile .projects a { min-height: 0; padding-block: 18px; }
   #profile .projects .result-label { margin-right: 0.2em; }
 }
+
+.prior-awards > summary {
+  cursor: pointer;
+  padding: 1.1rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a54ba;
+}
+.prior-awards > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

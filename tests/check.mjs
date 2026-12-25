@@ -56,7 +56,7 @@ assert.equal(refs.filter((ref) => ref === pdfHref).length, 3, "All PDF links sho
 assert.ok(html.includes(`class="cover-pdf" href="${pdfHref}" download=`));
 const pdfSize = (pdfBytes.length / 1e6).toFixed(1);
 for (const source of [html, read("js/navigation.js")]) {
-  assert.ok(source.includes(`13쪽 · ${pdfSize} MB`), "Stale portfolio download description");
+  assert.ok(source.includes(`12쪽 · ${pdfSize} MB`), "Stale portfolio download description");
 }
 for (const name of projects) {
   for (const suffix of ["", "-demo", "-process", "-evidence"])
@@ -85,11 +85,11 @@ assert.match(html, /href="#work">프로젝트/);
 assert.match(html, /<main id="work"[^>]*hidden>\s*<section[^>]+id="projects"/);
 assert.doesNotMatch(html, /class="cover"|class="coverpic"|id="opening"/);
 const intro = html.slice(html.indexOf(mains[0]), html.indexOf(mains[1]));
-for (const key of ["profile-like", "like-count", "profile-folder"]) {
+for (const key of ["profile-portrait", "profile-folder"]) {
   assert(intro.includes('class="' + key + '"'));
 }
 assert.match(html, /<footer\b[^>]*>[\s\S]*?class="cover-pdf"/);
-assert.match(intro, /class="profile-portrait"[\s\S]+<figcaption>[\s\S]+class="profile-like"/);
+assert.doesNotMatch(intro, /profile-like|like-count|좋아요/);
 assert.match(intro, /href="#selected-work"[\s\S]+id="selected-work"[\s\S]+href="#work"/);
 assert.equal(intro.match(/class="result-value"/g)?.length, 5);
 assert.equal(intro.match(/<details class="profile-story">/g)?.length, 5);
@@ -99,13 +99,17 @@ assert.deepEqual(
   [...intro.matchAll(/<li>\s*<a href="#([a-z]+)">/g)].map((match) => match[1]),
   projects.slice(0, 5),
 );
-assert.match(html, /동행 모집 방식 개편 후[\s\S]*?초기 이탈률 <b>3.24% → 0.96%/);
+assert.match(html, /프로필 검색과 채팅을 통한[\s\S]*?동행 모집 방식 개편/);
+assert.doesNotMatch(html.slice(0, html.indexOf('id="jamfit-evidence"')), /3\.24%|0\.96%/);
+assert.match(intro, /동행 목록 조회[\s\S]*?78\.37%[\s\S]*?2,090건 중 1,638건/);
+assert.match(html, /<details class="prior-awards">[\s\S]*?2017[\s\S]*?2013/);
+assert.doesNotMatch(html, /refund-example|2026\s*\/\s*2026/);
 assert.match(html, /메인 진입 직후 78.37%/);
 assert.deepEqual([...html.matchAll(/data-scene="([a-z]+)"/g)].map((match) => match[1]), projects);
 assert.doesNotMatch(html, /<h[1-4][^>]*>[^<]*[?]/);
 assert.doesNotMatch(html, /31쪽|6\.3 MB|예약 시안을 직접 만들어 제안했어요/);
 assert.doesNotMatch(intro, /data-spacing|previewLiked|id="comparison"|target="_blank"/);
-assert.equal(html.match(/class="profile-like"/g)?.length, 1);
+assert.doesNotMatch(read("js/main.js"), /initProfileLikes/);
 assert.equal(html.match(/services-motion\.svg/g)?.length, 1);
 const { names } = await import("../js/projects.js");
 // Each global destination has its own document title, main landmark and level-one heading.

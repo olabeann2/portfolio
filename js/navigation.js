@@ -253,6 +253,6 @@ export function initNavigation() {
   });
   jump(currentTarget(), { moveFocus: false, restore: true });
   $$("a[download]").forEach((link) =>
-    link.addEventListener("click", () => flash("포트폴리오 PDF 다운로드 · 13쪽 · 5.8 MB")),
+    link.addEventListener("click", () => flash("포트폴리오 PDF 다운로드 · 12쪽 · 5.0 MB")),
   );
 }
