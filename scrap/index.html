@@ -6,11 +6,11 @@
     <meta name="pm-daily" content="v1">
     <meta name="referrer" content="no-referrer">
     <title>오늘의 스크랩 · 임다빈 PM 포트폴리오</title>
-    <meta name="description" content="달력에서 날짜를 골라 IT 기사 다섯 편과 제품을 기획할 때 던질 질문, 실무에 적용할 방법을 살펴보세요.">
+    <meta name="description" content="출근길에 읽는 IT 기사 다섯 편과 한 줄 메모를 날짜별로 모았습니다.">
     <link rel="icon" href="../assets/icons/favicon.ico">
     <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="scrap.css">
-    <script type="module" src="scrap.js?v=648539b7"></script>
+    <link rel="stylesheet" href="scrap.css?v=eed80fc7">
+    <script type="module" src="scrap.js?v=07d756b8"></script>
   </head>
   <body>
     <a class="skip" href="#stories">기사로 건너뛰기</a>
@@ -28,7 +28,7 @@
         <div>
           <p class="eyebrow"><svg viewBox="0 0 20 22" width="15" height="17" aria-hidden="true"><path d="M2 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18l-8-5-8 5Z" fill="currentColor"/><path d="M6 6h8M6 10h5" stroke="white" stroke-width="1.6"/></svg>IT PM DAILY</p>
           <h1>오늘의 스크랩</h1>
-          <p class="sub">IT 기사 다섯 편에서 제품을 기획할 때 던질 질문을 찾습니다.</p>
+          <p class="sub">매일 아침 9시, 출근길에 IT 기사 다섯 편을 읽습니다.</p>
         </div>
         <button class="how" id="how" aria-haspopup="dialog">
           <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14M10 7h4.5a3 3 0 0 1 3 3v4"/></svg>
@@ -50,6 +50,7 @@
           <div class="search">
             <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>
             <input type="search" id="search" aria-label="선택한 달의 기사 검색" placeholder="이달의 기사 검색" maxlength="80" autocomplete="off">
+            <button id="saved" aria-haspopup="dialog"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></svg>저장한 기사 <span id="total">0</span></button>
           </div>
         </aside>
         <section id="stories" tabindex="-1" aria-labelledby="day">
@@ -67,19 +68,27 @@
           <noscript>달력과 기사 목록을 보려면 자바스크립트를 켜 주세요.</noscript>
         </section>
       </div>
-      <p class="credit">AI로 공개 기사를 요약하고 기획 관점의 질문을 구성했습니다. 기사 발행일과 스크랩 날짜는 다를 수 있습니다.</p>
+      <p class="credit">기사 요약과 한 줄 메모는 AI의 도움으로 정리했습니다. 기사 발행일과 스크랩 날짜는 다를 수 있습니다.</p>
     </main>
     <dialog id="plan" aria-labelledby="plan-title">
       <form method="dialog"><button aria-label="닫기"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
       <p class="eyebrow">PRODUCT NOTE</p>
       <h2 id="plan-title">읽은 기사를 다시 찾으려면?</h2>
-      <p>매일 다섯 편씩 받아도 며칠 뒤에 기억나는 건 기사 속 단어 하나거나 읽었던 날입니다. 두 가지 단서로 같은 기록에 도달하도록 설계했습니다.</p>
+      <p>읽은 날이나 단어 하나만 기억나도 기사를 찾을 수 있게 했습니다. 시간이 부족한 아침에는 마음에 드는 기사만 따로 저장할 수 있습니다.</p>
       <ol>
         <li><strong>읽은 날짜로 찾기</strong>기사 발행일이 달라도 같은 날 받은 다섯 편을 하나로 묶습니다. 발행일은 출처 옆에 따로 표시합니다.</li>
-        <li><strong>단어로 찾기</strong>한 달치 제목과 본문, 매체명을 검색하면 해당 날짜와 기사만 남습니다. 날짜별 링크를 복사해 같은 기록을 다시 열 수 있습니다.</li>
-        <li><strong>실무에 연결하기</strong>기사 요약과 기획 질문을 나누고, 관련 있는 글에는 포트폴리오의 실제 기획 자료를 연결했습니다.</li>
+        <li><strong>단어로 찾기</strong>한 달치 기사 제목과 요약, 메모, 매체명을 검색하면 해당 날짜와 기사만 남습니다. 날짜별 링크를 복사해 같은 기록을 다시 열 수 있습니다.</li>
+        <li><strong>나중에 읽기</strong>저장한 기사는 날짜와 상관없이 한곳에서 다시 열 수 있습니다. 로그인 없이 지금 쓰는 브라우저에만 저장됩니다.</li>
         <li><strong>빈 날짜 처리하기</strong>한국 시간 오전 8시부터 새 리포트를 확인합니다. 준비가 늦어지면 가장 최근에 발행한 날짜를 명시하고 기존 기록을 계속 보여 줍니다.</li>
       </ol>
+    </dialog>
+    <dialog id="shelf" aria-labelledby="shelf-title">
+      <form method="dialog"><button aria-label="닫기"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+      <p class="eyebrow">READING LIST</p>
+      <h2 id="shelf-title">저장한 기사</h2>
+      <p>지금 쓰는 브라우저에만 저장됩니다.</p>
+      <p id="shelf-message" role="status"></p>
+      <ul id="bookmarks"></ul>
     </dialog>
     <template id="story">
       <article>
@@ -95,10 +104,13 @@
           <div class="body">
             <p class="summary"></p>
             <div class="note">
-              <h3>PM의 질문</h3><p class="insight"></p>
-              <h3>실무에 적용한다면</h3><p class="action"></p>
+              <h3>한 줄 메모</h3><p class="memo"></p>
             </div>
-            <div class="links"></div>
+            <div class="links">
+              <div class="sources"></div>
+              <button class="save" aria-pressed="false"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></svg><span>나중에 읽기</span></button>
+            </div>
+            <p class="feedback" role="status"></p>
           </div>
         </details>
       </article>

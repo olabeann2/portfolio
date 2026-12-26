@@ -1,4 +1,4 @@
-import { today, start, pad, offset, monthInfo, isDate, dayLabel, examples, selectIssues, searchIssues } from "./archive.js?v=05f54ae9";
+import { today, start, pad, offset, monthInfo, isDate, dayLabel, savedArticles, selectIssues, searchIssues } from "./archive.js?v=5add2c26";
 
 const $ = id => document.getElementById(id);
 const search = $("search");
@@ -17,18 +17,86 @@ const resetURL = value => {
   if (value) url.searchParams.set("date",value);
   try { history.replaceState(null,"",url); } catch { /* Embedded previews can block URL updates. */ }
 };
-function link(label, url, external = true) {
+function link(label, url) {
   const a = document.createElement("a");
-  a.textContent = label + (external ? " ↗" : " →");
+  a.textContent = label + " ↗";
   a.href = url;
-  if (external) {
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.setAttribute("aria-label", label + " (새 창)");
-  } else a.className = "example";
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.setAttribute("aria-label", label + " (새 창)");
   return a;
 }
-function story(row, index, open) {
+
+const storeKey = "dabin.scrap.bookmarks.v1";
+function readSaved() {
+  return savedArticles(JSON.parse(localStorage.getItem(storeKey) || "[]"));
+}
+let saved = new Map();
+function paintSave(button) {
+  const selected = saved.has(button.dataset.url);
+  button.setAttribute("aria-pressed", String(selected));
+  button.querySelector("span").textContent = selected ? "저장됨" : "나중에 읽기";
+  button.title = selected ? "저장 취소" : "이 브라우저에 저장";
+}
+function updateShelf() {
+  $("total").textContent = saved.size;
+  list.querySelectorAll(".feedback").forEach(p => { p.textContent = ""; });
+  list.querySelectorAll(".save").forEach(paintSave);
+  if (!$("shelf").open) return;
+  const message = $("shelf-message");
+  message.textContent = saved.size ? "" : "기사 아래 ‘나중에 읽기’를 누르면 여기에 모여요.";
+  const bookmarks = $("bookmarks");
+  bookmarks.replaceChildren();
+  [...saved.values()].reverse().forEach((row,index) => {
+    const item = document.createElement("li");
+    const meta = document.createElement("small");
+    meta.textContent = row.date.replaceAll("-",".") + " 스크랩 · " + row.source;
+    const title = link(row.title, row.url);
+    const remove = document.createElement("button");
+    remove.textContent = "저장 취소";
+    remove.setAttribute("aria-label", row.title + " 저장 취소");
+    remove.onclick = () => {
+      if (!setSaved(row, false, message)) return;
+      const remaining = bookmarks.querySelectorAll("button");
+      (remaining[index] || remaining[index-1] || $("shelf").querySelector("form button")).focus();
+    };
+    item.append(meta,title,remove);
+    bookmarks.append(item);
+  });
+}
+function setSaved({date, url, title, source}, selected, feedback) {
+  try {
+    const next = readSaved();
+    if (selected) next.set(url, {date, url, title, source});
+    else next.delete(url);
+    if (next.size) localStorage.setItem(storeKey, JSON.stringify([...next.values()]));
+    else localStorage.removeItem(storeKey);
+    saved = next;
+  } catch {
+    feedback.textContent = "저장 목록을 변경하지 못했어요. 브라우저의 저장 공간과 설정을 확인해 주세요.";
+    return false;
+  }
+  updateShelf();
+  if (feedback !== $("shelf-message")) feedback.textContent = selected ? "이 브라우저의 ‘저장한 기사’에서 다시 볼 수 있어요." : "";
+  return true;
+}
+function syncSaved() {
+  try { saved = readSaved(); }
+  catch { saved = new Map(); }
+  updateShelf();
+}
+$("saved").onclick = () => {
+  $("shelf").showModal();
+  syncSaved();
+};
+window.addEventListener("storage", event => {
+  if (event.key === storeKey || event.key === null) {
+    syncSaved();
+  }
+});
+syncSaved();
+
+function story(row, index, open, date) {
   const article = $("story").content.firstElementChild.cloneNode(true);
   const get = selector => article.querySelector(selector);
   get("details").open = open;
@@ -38,14 +106,15 @@ function story(row, index, open) {
   get("time").dateTime = row.published;
   get("time").textContent = row.published.replaceAll("-", ".");
   get("strong").textContent = row.title;
-  for (const key of ["summary","insight","action"]) get("." + key).textContent = row[key];
-  const links = get(".links");
-  links.append(link("원문 보기", row.url));
-  if (row.official) links.append(link("공식 발표", row.official));
-  if (row.related) {
-    const [id, title] = examples.get(row.related);
-    links.append(link("관련 기획 · " + title, "../#" + id, false));
-  }
+  get(".summary").textContent = row.summary;
+  get(".memo").textContent = row.note;
+  const sources = get(".sources");
+  sources.append(link("원문 보기", row.url));
+  if (row.official) sources.append(link("공식 발표", row.official));
+  const save = get(".save");
+  save.dataset.url = row.url;
+  paintSave(save);
+  save.onclick = () => setSaved({...row, date}, !saved.has(row.url), get(".feedback"));
   return article;
 }
 function calendar(matches) {
@@ -111,7 +180,7 @@ function render() {
       button.onclick = () => { choose(date); $("stories").focus(); };
       fragment.append(button);
     }
-    rows.forEach((row,i) => fragment.append(story(row,i,!query && i===0)));
+    rows.forEach((row,i) => fragment.append(story(row,i,!query && i===0,date)));
   }
   list.replaceChildren(fragment);
 }
@@ -134,7 +203,7 @@ days.onclick = event => {
   }
 };
 async function readMonth(key, now) {
-  const res = await fetch("./data/" + key + ".json", {cache:"no-store",signal:AbortSignal.timeout(12000)});
+  const res = await fetch("./data/" + key + ".json?v=2", {cache:"no-store",signal:AbortSignal.timeout(12000)});
   if (res.status === 404 && key !== start) return new Map();
   if (!res.ok) throw Error("Archive unavailable");
   return selectIssues(await res.json(), key, now);

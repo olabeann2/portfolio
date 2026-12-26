@@ -23,28 +23,31 @@ export function dayLabel(day) {
   const dt = new Date(day + "T00:00:00Z");
   return dt.getUTCMonth()+1 + "월 " + dt.getUTCDate() + "일 " + "일월화수목금토"[dt.getUTCDay()] + "요일";
 }
-export const examples = new Map([
-  ["namane", ["namane-evidence", "나마네페이 결제 흐름"]],
-  ["store", ["store-evidence", "말마프렌즈 주문·배송 화면"]],
-  ["pony", ["pony-evidence", "렛츠런플레이 예약 설계"]],
-  ["egrit", ["egrit-evidence", "Egrit 학습 미션 분석"]],
-  ["jamfit", ["jamfit-flows", "잼핏 사용자 행동 분석"]],
-  ["plants", ["plants-calendar-feedback", "모두의 식물 관리 캘린더 개선 사례"]],
-  ["knowhow", ["knowhow-qa", "노하우집 환불 QA"]],
-  ["reeltrip", ["reeltrip-ia", "릴트립 화면 구성"]],
-]);
 function isPublicLink(link) {
   try {
     const url = new URL(link);
-    return url.protocol === "https:" && !url.username && !url.password && url.hostname.includes(".");
+    return url.protocol === "https:" && !url.username && !url.password && url.hostname.includes(".") &&
+      !/(^|\.)dabin-lim\.(com|co\.kr)\.?$/i.test(url.hostname);
   } catch { return false; }
+}
+// Keep a small snapshot so readers can open originals without loading every past month.
+export function savedArticles(raw) {
+  const articles = new Map();
+  if (!Array.isArray(raw)) return articles;
+  for (const row of raw) {
+    if (!row || !isDate(row.date) || typeof row.url !== "string" || !isPublicLink(row.url) ||
+      ![row.title,row.source].every(v => typeof v === "string" && v.trim())) continue;
+    const {date, url, title, source} = row;
+    articles.set(url, {date, url, title, source});
+  }
+  return articles;
 }
 export function validIssue(day, items) {
   return isDate(day) && Array.isArray(items) && items.length === 5 &&
-    items.every(item => item && ["title","topic","source","summary","insight","action"].every(
+    items.every(item => item && ["title","topic","source","summary","note"].every(
       key => typeof item[key] === "string" && item[key].trim().length > 0) &&
       isDate(item.published) && item.published <= day && isPublicLink(item.url) &&
-      (!item.official || isPublicLink(item.official)) && (!item.related || examples.has(item.related))) &&
+      (!item.official || isPublicLink(item.official))) &&
     new Set(items.map(x => x.url)).size === items.length;
 }
 export function selectIssues(raw, month, now) {
@@ -60,6 +63,6 @@ const normalized = s => s.normalize("NFC").toLowerCase().replace(/\s+/g, "");
 export function searchIssues(dates, term) {
   const query = normalized(term);
   return new Map([...dates].map(([date, articles]) => [date, articles.filter(row =>
-    ["topic","source","title","summary","insight","action"].some(key=>normalized(row[key]).includes(query))
+    ["topic","source","title","summary","note"].some(key=>normalized(row[key]).includes(query))
   )]).filter(([, rows]) => rows.length));
 }
