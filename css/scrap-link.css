@@ -1,0 +1,31 @@
+#methods .scrap-link {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:28px;
+  padding:16px;
+  max-width:318px;
+  background:#f2f6ff;
+  color:var(--blue);
+  border-radius:12px;
+  font-size:1.03rem;
+  font-weight:750;
+}
+#methods .scrap-link small {
+  display:block;
+  font-size:.82rem;
+  font-weight:500;
+  color:var(--quiet);
+  margin-top:4px;
+  line-height:1.45;
+}
+#methods .scrap-link svg { flex:none; }
+#methods .scrap-link svg:last-child { margin-left:auto; }
+#methods .scrap-link:hover { background:#e6eeff; opacity:1; }
+@media(max-width:850px) {
+  #methods .scrap-link { max-width:none; margin:18px 0 24px; padding:12px 14px; }
+}
+@media(min-width:851px) and (max-width:1050px),(max-width:359px) {
+  #methods .scrap-link { gap:8px; padding:12px; }
+  #methods .scrap-link small { font-size:.77rem; }
+}
