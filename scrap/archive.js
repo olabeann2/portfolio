@@ -29,7 +29,7 @@ export const examples = new Map([
   ["pony", ["pony-evidence", "렛츠런플레이 예약 설계"]],
   ["egrit", ["egrit-evidence", "Egrit 학습 미션 분석"]],
   ["jamfit", ["jamfit-flows", "잼핏 사용자 행동 분석"]],
-  ["plants", ["plants-calendar", "모두의 식물 관리 캘린더"]],
+  ["plants", ["plants-calendar-feedback", "모두의 식물 관리 캘린더 개선 사례"]],
   ["knowhow", ["knowhow-qa", "노하우집 환불 QA"]],
   ["reeltrip", ["reeltrip-ia", "릴트립 화면 구성"]],
 ]);

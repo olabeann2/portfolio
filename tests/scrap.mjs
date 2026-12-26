@@ -7,6 +7,9 @@ const index = load('index.html');
 assert.equal((index.match(/href="scrap\/"/g)||[]).length,1);
 assert.equal((index.match(/data-kind="/g)||[]).length,12);
 for(const [anchor] of examples.values()) assert.ok(index.includes('id="' + anchor + '"'),anchor);
+assert.ok(index.includes('id="plants-calendar"'), "Preserve the existing calendar rationale link");
+assert.ok(index.split('id="' + examples.get("plants")[0] + '"')[1].split("</article>")[0]
+  .includes("관리 캘린더 개선과 사용자 답변"), "Point the reading example to the feedback board");
 assert.equal(today(new Date('2026-12-31T14:59:59Z')), '2026-12-31');
 assert.equal(today(new Date('2026-12-31T15:00:00Z')), '2027-01-01');
 assert.equal(offset('2027-01',-1), start);

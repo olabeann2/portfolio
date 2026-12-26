@@ -1,4 +1,4 @@
-import { today, start, pad, offset, monthInfo, isDate, dayLabel, examples, selectIssues, searchIssues } from "./archive.js";
+import { today, start, pad, offset, monthInfo, isDate, dayLabel, examples, selectIssues, searchIssues } from "./archive.js?v=05f54ae9";
 
 const $ = id => document.getElementById(id);
 const search = $("search");
