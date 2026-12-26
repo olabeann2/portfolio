@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="PM·PO·서비스기획 공개 채용 공고를 날짜별로 확인하고 개인 지원 현황을 관리하는 캘린더.">
+<title>PM 채용 캘린더 | 임다빈</title>
+<link rel="icon" href="../assets/icons/favicon.ico"><link rel="stylesheet" href="jobs.css?v=1">
+<script type="module" src="jobs.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#calendar">캘린더로 건너뛰기</a>
+<header><div class="shell head"><a href="../#methods" class="brand"><span class="back" aria-hidden="true">←</span><span>임다빈 <small>· Portfolio</small></span></a><div class="header-label"><span class="dot"></span> CAREER BOARD</div></div></header>
+<main class="shell">
+<section class="intro">
+<div><div class="eyebrow"><span class="tag">PM RESOURCE</span> &nbsp; PUBLIC JOB TRACKER</div><h1>PM 채용 캘린더<span>.</span></h1><p>흩어진 공고를 한곳에서. 마감 일정부터 지원 진행까지 간편하게 관리하세요.</p></div>
+<div class="update"><span>공고 데이터 기준일</span><strong id="updated">불러오는 중</strong><small>한국시간 · 공고 원문 우선</small></div>
+</section>
+<section class="summary" aria-label="공고와 내 지원 통계">
+<div class="stat"><span>등록 공고</span><strong id="total">–</strong><small>공개 채용 정보</small></div>
+<div class="stat"><span>7일 내 마감</span><strong id="soon">–</strong><small>마감 확인된 공고</small></div>
+<div class="stat"><span>마감일 미공개</span><strong id="rolling">–</strong><small>상시 모집 포함</small></div>
+<div class="stat personal"><span>내 지원 완료</span><strong id="submitted">–</strong><small>이 브라우저에만 저장</small></div>
+</section>
+<section class="toolbar" aria-label="공고 검색과 보기">
+<div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="기업, 직무, 분야 검색" aria-label="공고 검색"></label><select id="category" aria-label="분야"><option value="">전체 분야</option></select><select id="progressFilter" aria-label="내 지원 상태"><option value="">모든 지원 상태</option><option value="tracked">내 관심·진행 공고</option><option value="none">미체크</option><option value="saved">관심</option><option value="preparing">준비 중</option><option value="submitted">지원 완료</option><option value="interview">면접 중</option><option value="done">최종 결과</option></select></div>
+<div class="segmented" role="group" aria-label="보기 방식"><button type="button" id="calendarView" aria-pressed="true">▦ 캘린더</button><button type="button" id="listView" aria-pressed="false">☷ 목록</button></div>
+</section>
+<div class="board">
+<section id="calendar" class="panel calendar" aria-label="월간 채용 캘린더">
+<div class="panel-head"><div><div class="kicker">DEADLINES</div><h2 id="monthLabel" aria-live="polite"></h2></div><div class="month-nav"><button id="prev" type="button" aria-label="이전 달">‹</button><button id="todayBtn" type="button">오늘</button><button id="next" type="button" aria-label="다음 달">›</button></div></div>
+<div class="week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+<div id="days" class="days"></div>
+<div class="legend"><span><i class="legend-mark"></i> 공고 마감</span><span><i class="legend-mark uncertain"></i> 확인 필요 / 종료</span><span><i class="legend-mark target"></i> 내 목표일</span></div>
+<p class="calendar-note">날짜를 선택하면 해당 날짜의 공고와 개인 목표일을 볼 수 있어요. 마감일이 없는 공고는 목록에서 확인하세요.</p>
+</section>
+<section class="panel postings" aria-label="공고 목록">
+<div class="panel-head list-head"><div><div class="kicker">JOB LIST</div><h2 id="listTitle">전체 공고</h2></div><button class="subtle" id="clearDate" type="button" hidden>날짜 해제 ×</button></div>
+<div class="tabs" role="group" aria-label="공고 상태 필터"><button data-filter="all" aria-pressed="true">전체</button><button data-filter="open" aria-pressed="false">마감 예정</button><button data-filter="rolling" aria-pressed="false">상시·미정</button><button data-filter="check" aria-pressed="false">확인 필요</button><button data-filter="closed" aria-pressed="false">마감</button></div>
+<div id="resultCount" class="count" aria-live="polite"></div><div id="jobs" class="jobs" aria-live="polite"><p class="empty">공고를 불러오는 중…</p></div>
+</section>
+</div>
+<section class="privacy"><div><h2>개인 지원 현황은 비공개</h2><p>지원 단계와 목표일은 서버 전송 없이 이 기기의 브라우저에 저장됩니다. 다른 방문자에게 보이지 않으며, 다른 기기에서는 백업 파일로 옮길 수 있어요.</p></div><div class="backup"><button type="button" id="export">데이터 내보내기</button><label class="import">가져오기<input type="file" id="import" accept="application/json,.json"></label></div><p class="feedback" id="feedback" role="status"></p></section>
+</main>
+<footer class="shell"><span>© 임다빈 · PM Resource</span><span>공고는 변경·조기종료될 수 있습니다. 지원 전 원문을 확인하세요.</span><a href="../#methods">포트폴리오로 돌아가기 ↗</a></footer>
+<noscript><p class="shell">캘린더를 사용하려면 JavaScript를 켜주세요.</p></noscript>
+</body></html>
