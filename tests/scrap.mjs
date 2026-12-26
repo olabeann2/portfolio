@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { readFileSync as read, readdirSync as ls } from 'node:fs';
-import { today, start, isDate, monthInfo, dayLabel, offset, savedArticles, validIssue, searchIssues, selectIssues } from '../scrap/archive.js';
+import { today, start, isDate, monthInfo, dayLabel, offset, savedArticles, savedPage, validIssue, searchIssues, selectIssues } from '../scrap/archive.js';
 const root = new URL('../',import.meta.url);
 const load = name => read(new URL(name,root),'utf8');
 const index = load('index.html');
@@ -53,6 +53,36 @@ const saves = savedArticles([entry,entry,null,{...entry,url:"javascript:bad()"},
 assert.equal(saves.size,1);
 assert.deepEqual([...saves.values()],[{date:entry.date,url:entry.url,title:entry.title,source:entry.source}]);
 assert.equal(savedArticles(null).size,0);
+assert.equal(savedPage(saves).unread,1);
+// Use mixed dates and deliberately different save order. Queries cover hidden pages too.
+const fixtures = Array.from({length:25},(_,i)=>({
+  title: i===0 ? "한글 검색어" : "Article "+i, url:"https://example.org/news/"+i,
+  source:i%2 ? "매체 하나" : "매체 둘", read:i%3===1,
+  date:["2026-12-25","2027-01-10","2026-11-03","2027-12-25"][i%4]
+}));
+const shelf = savedArticles(JSON.parse(JSON.stringify(fixtures)));
+const recent = savedPage(shelf);
+assert.equal(recent.total,25);
+assert.equal(recent.unread,17);
+assert.equal(recent.rows[0].url,fixtures.at(-1).url);
+assert.equal(recent.rows.length,10);
+assert.equal(recent.remaining,15);
+assert.equal(savedPage(shelf,{limit:20}).remaining,5);
+const complete = savedPage(shelf,{limit:30});
+assert.equal(complete.remaining,0);
+assert.deepEqual(complete.rows.map(row=>row.url),fixtures.map(row=>row.url).reverse());
+assert.equal(savedPage(shelf,{query:"한 글 검 색 어".normalize("NFD")}).rows[0].url,fixtures[0].url);
+assert.equal(savedPage(shelf,{query:"매체하나"}).total,12);
+assert.equal(savedPage(shelf,{query:"없는 기사"}).total,0);
+assert.equal(savedPage(shelf,{month:"12"}).total,13);
+assert.equal(savedPage(shelf,{year:"2027"}).total,12);
+assert.equal(savedPage(shelf,{year:"2026",month:"01"}).total,0);
+assert.equal(savedPage(shelf,{unread:true}).remaining,7);
+const subset = savedPage(shelf,{query:"aRTiCle",year:"2027",month:"01",unread:true,order:"oldest"});
+assert.deepEqual(subset.rows.map(row=>row.title),[5,9,17,21].map(i=>fixtures[i].title));
+assert.deepEqual([...shelf.keys()],fixtures.map(row=>row.url));
+assert.equal(savedPage(new Map()).remaining,0);
+console.log("Passed: legacy bookmarks, read flags, pagination, sorting, full-list search, year/month filters");
 const baseline = Object.fromEntries([...all].filter(([d])=>d<='2026-12-26'));
 assert.deepEqual([...selectIssues(baseline,start,'2026-12-25').keys()],['2026-12-24','2026-12-25']);
 const data = selectIssues(baseline,start,'2026-12-26');

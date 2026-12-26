@@ -38,7 +38,8 @@ export function savedArticles(raw) {
     if (!row || !isDate(row.date) || typeof row.url !== "string" || !isPublicLink(row.url) ||
       ![row.title,row.source].every(v => typeof v === "string" && v.trim())) continue;
     const {date, url, title, source} = row;
-    articles.set(url, {date, url, title, source});
+    // Older bookmarks have no read flag. Keep them in the same position and unread.
+    articles.set(url, {date, url, title, source, ...(row.read === true ? {read:true} : {})});
   }
   return articles;
 }
@@ -60,6 +61,19 @@ export function selectIssues(raw, month, now) {
   return result;
 }
 const normalized = s => s.normalize("NFC").toLowerCase().replace(/\s+/g, "");
+export const pageSize = 10;
+export function savedPage(articles, {query="", year="", month="", unread=false, order="newest", limit=pageSize}={}) {
+  const term = normalized(query);
+  // Map insertion order is save order, even when a reader saves an old issue today.
+  const matches = Array.from(articles.values()).filter(row =>
+    (!year || row.date.slice(0,4) === year) && (!month || row.date.slice(5,7) === month) &&
+    (!term || [row.title,row.source].some(text => normalized(text).includes(term))));
+  const pending = matches.filter(row => !row.read);
+  const rows = unread ? pending : matches;
+  if (order === "newest") rows.reverse();
+  return {total:matches.length, unread:pending.length, rows:rows.slice(0,limit),
+    remaining:Math.max(0,rows.length-limit)};
+}
 export function searchIssues(dates, term) {
   const query = normalized(term);
   return new Map([...dates].map(([date, articles]) => [date, articles.filter(row =>

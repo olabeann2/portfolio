@@ -1,4 +1,4 @@
-import { today, start, pad, offset, monthInfo, isDate, dayLabel, savedArticles, selectIssues, searchIssues } from "./archive.js?v=5add2c26";
+import { today, start, pad, offset, monthInfo, isDate, dayLabel, savedArticles, savedPage, pageSize, selectIssues, searchIssues } from "./archive.js?v=ee117a7f";
 
 const $ = id => document.getElementById(id);
 const search = $("search");
@@ -29,7 +29,9 @@ function link(label, url) {
 
 const storeKey = "dabin.scrap.bookmarks.v1";
 function readSaved() {
-  return savedArticles(JSON.parse(localStorage.getItem(storeKey) || "[]"));
+  const raw = JSON.parse(localStorage.getItem(storeKey) || "[]");
+  if (!Array.isArray(raw)) throw Error("Invalid bookmarks");
+  return savedArticles(raw);
 }
 let saved = new Map();
 function paintSave(button) {
@@ -38,37 +40,123 @@ function paintSave(button) {
   button.querySelector("span").textContent = selected ? "저장됨" : "나중에 읽기";
   button.title = selected ? "저장 취소" : "이 브라우저에 저장";
 }
+const shelf = $("shelf");
+const results = $("shelf-results");
+const bookmarks = $("bookmarks");
+const queryInput = $("shelf-query");
+const yearSelect = $("shelf-year");
+const monthSelect = $("shelf-month");
+const orderSelect = $("shelf-order");
+let unreadOnly = false;
+let limit = pageSize;
+
+function dateOptions(select, values, label, suffix) {
+  const previous = select.value;
+  const options = [new Option(label, "")];
+  for (const value of [...new Set(values)].sort().reverse()) {
+    options.push(new Option(Number(value) + suffix, value));
+  }
+  select.replaceChildren(...options);
+  select.value = values.includes(previous) ? previous : "";
+}
+function refreshDates() {
+  const dates = [...saved.values()].map(row => row.date);
+  dateOptions(yearSelect, dates.map(d => d.slice(0,4)), "연도 전체", "년");
+  dateOptions(monthSelect, dates.filter(d => d.startsWith(yearSelect.value)).map(d => d.slice(5,7)), "월 전체", "월");
+}
+
+function bookmarkRow(row,index) {
+  const item = $("bookmark").content.firstElementChild.cloneNode(true);
+  item.querySelector("small").textContent = row.date.replaceAll("-",".") + " 스크랩 · " + row.source;
+  const title = originalLink(row.title, row.url, $("shelf-error"));
+  item.querySelector(".bookmark-copy").append(title);
+  const toggle = item.querySelector(".read-toggle");
+  const remove = item.querySelector(".unsave");
+  toggle.querySelector("span").textContent = row.read ? "읽음" : "안 읽음";
+  toggle.title = row.read ? "안 읽음으로 변경" : "읽음으로 변경";
+  toggle.setAttribute("aria-label", row.title + " 읽음");
+  toggle.setAttribute("aria-pressed", String(!!row.read));
+  remove.setAttribute("aria-label", row.title + " 저장 취소");
+  toggle.onclick = () => {
+    if (setRead(row.url, !row.read, $("shelf-error"))) focusRow(index,".read-toggle");
+  };
+  remove.onclick = () => {
+    if (setSaved(row, false, $("shelf-error"))) focusRow(index,".unsave");
+  };
+  return item;
+}
+function focusRow(index,selector) {
+  const items = bookmarks.children;
+  const target = items[index] || items[index-1];
+  const fallback = saved.size ? $("shelf-all") : shelf.querySelector("form button");
+  (target ? target.querySelector(selector) : fallback).focus({preventScroll:true});
+}
+
+function renderShelf() {
+  const page = savedPage(saved, {query:queryInput.value, year:yearSelect.value, month:monthSelect.value,
+    order:orderSelect.value, unread:unreadOnly, limit});
+  shelf.dataset.long = String(saved.size > 3);
+  $("shelf-filters").hidden = !saved.size;
+  $("shelf-all").setAttribute("aria-pressed", String(!unreadOnly));
+  $("shelf-unread").setAttribute("aria-pressed", String(unreadOnly));
+  $("all-count").textContent = page.total;
+  $("unread-count").textContent = page.unread;
+  $("shelf-reset").disabled = !(queryInput.value || yearSelect.value || monthSelect.value ||
+    unreadOnly || orderSelect.value === "oldest");
+  const status = $("shelf-message");
+  status.textContent = !saved.size ? "기사 아래 ‘나중에 읽기’를 누르면 여기에 모여요."
+    : !page.total ? "조건에 맞는 기사가 없어요. 검색어나 날짜를 바꿔 보세요."
+    : !page.rows.length ? "안 읽은 기사가 없어요. 전체에서 다시 볼 수 있어요." : "";
+  const scroll = results.scrollTop;
+  bookmarks.replaceChildren(...page.rows.map(bookmarkRow));
+  $("shelf-more").hidden = !page.remaining;
+  $("shelf-more").textContent = Math.min(pageSize,page.remaining) + "건 더보기";
+  results.scrollTop = scroll;
+}
+function firstPage() {
+  limit = pageSize;
+  results.scrollTop = 0;
+  shelf.scrollTop = 0;
+  renderShelf();
+}
+function clearFilters() {
+  queryInput.value = yearSelect.value = monthSelect.value = "";
+  orderSelect.value = "newest";
+  unreadOnly = false;
+}
+queryInput.oninput = firstPage;
+yearSelect.onchange = () => { refreshDates(); firstPage(); };
+monthSelect.onchange = orderSelect.onchange = firstPage;
+$("shelf-all").onclick = () => { unreadOnly = false; firstPage(); };
+$("shelf-unread").onclick = () => { unreadOnly = true; firstPage(); };
+$("shelf-reset").onclick = () => {
+  clearFilters();
+  refreshDates();
+  firstPage();
+  $("shelf-all").focus();
+};
+$("shelf-more").onclick = () => {
+  const start = bookmarks.children.length;
+  limit += pageSize;
+  renderShelf();
+  const next = bookmarks.children[start];
+  next?.querySelector("a").focus({preventScroll:true});
+  next?.scrollIntoView({block:"nearest"});
+};
+
 function updateShelf() {
   $("total").textContent = saved.size;
   list.querySelectorAll(".feedback").forEach(p => { p.textContent = ""; });
   list.querySelectorAll(".save").forEach(paintSave);
-  if (!$("shelf").open) return;
-  const message = $("shelf-message");
-  message.textContent = saved.size ? "" : "기사 아래 ‘나중에 읽기’를 누르면 여기에 모여요.";
-  const bookmarks = $("bookmarks");
-  bookmarks.replaceChildren();
-  [...saved.values()].reverse().forEach((row,index) => {
-    const item = document.createElement("li");
-    const meta = document.createElement("small");
-    meta.textContent = row.date.replaceAll("-",".") + " 스크랩 · " + row.source;
-    const title = link(row.title, row.url);
-    const remove = document.createElement("button");
-    remove.textContent = "저장 취소";
-    remove.setAttribute("aria-label", row.title + " 저장 취소");
-    remove.onclick = () => {
-      if (!setSaved(row, false, message)) return;
-      const remaining = bookmarks.querySelectorAll("button");
-      (remaining[index] || remaining[index-1] || $("shelf").querySelector("form button")).focus();
-    };
-    item.append(meta,title,remove);
-    bookmarks.append(item);
-  });
+  if (shelf.open) {
+    refreshDates();
+    renderShelf();
+  }
 }
-function setSaved({date, url, title, source}, selected, feedback) {
+function changeSaved(edit, feedback) {
   try {
     const next = readSaved();
-    if (selected) next.set(url, {date, url, title, source});
-    else next.delete(url);
+    edit(next);
     if (next.size) localStorage.setItem(storeKey, JSON.stringify([...next.values()]));
     else localStorage.removeItem(storeKey);
     saved = next;
@@ -76,18 +164,53 @@ function setSaved({date, url, title, source}, selected, feedback) {
     feedback.textContent = "저장 목록을 변경하지 못했어요. 브라우저의 저장 공간과 설정을 확인해 주세요.";
     return false;
   }
+  feedback.textContent = "";
   updateShelf();
-  if (feedback !== $("shelf-message")) feedback.textContent = selected ? "이 브라우저의 ‘저장한 기사’에서 다시 볼 수 있어요." : "";
   return true;
 }
+function setSaved({date, url, title, source}, selected, feedback) {
+  const changed = changeSaved(next => {
+    if (!selected) next.delete(url);
+    else if (!next.has(url)) next.set(url, {date, url, title, source});
+  }, feedback);
+  if (changed && selected) feedback.textContent = "이 브라우저의 ‘저장한 기사’에서 다시 볼 수 있어요.";
+  return changed;
+}
+function setRead(url, value, feedback) {
+  return changeSaved(next => {
+    const row = next.get(url);
+    if (!row) return;
+    if (value) row.read = true;
+    else delete row.read;
+  }, feedback);
+}
+function originalLink(label, url, feedback) {
+  const a = link(label, url);
+  const mark = event => {
+    if (event.defaultPrevented || !saved.has(url) || saved.get(url).read) return;
+    // Let the browser open the source before replacing a row in the unread list.
+    setTimeout(() => setRead(url, true, feedback), 0);
+  };
+  a.onclick = mark;
+  a.onauxclick = event => { if (event.button === 1) mark(event); };
+  return a;
+}
 function syncSaved() {
-  try { saved = readSaved(); }
-  catch { saved = new Map(); }
+  try {
+    saved = readSaved();
+    $("shelf-error").textContent = "";
+  } catch {
+    $("shelf-error").textContent = "저장한 기사를 불러오지 못했어요. 브라우저의 저장 설정을 확인해 주세요.";
+  }
   updateShelf();
 }
 $("saved").onclick = () => {
-  $("shelf").showModal();
+  clearFilters();
+  limit = pageSize;
+  shelf.showModal();
   syncSaved();
+  results.scrollTop = 0;
+  shelf.scrollTop = 0;
 };
 window.addEventListener("storage", event => {
   if (event.key === storeKey || event.key === null) {
@@ -109,7 +232,7 @@ function story(row, index, open, date) {
   get(".summary").textContent = row.summary;
   get(".memo").textContent = row.note;
   const sources = get(".sources");
-  sources.append(link("원문 보기", row.url));
+  sources.append(originalLink("원문 보기", row.url, get(".feedback")));
   if (row.official) sources.append(link("공식 발표", row.official));
   const save = get(".save");
   save.dataset.url = row.url;
