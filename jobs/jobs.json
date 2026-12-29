@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "timezone": "Asia/Seoul",
   "jobs": [
     {
@@ -625,6 +625,38 @@
       "scope": "텀블벅의 제품 목표를 정하고 기대 효과와 투입 인력을 비교해 기능별 개발 순서와 로드맵을 수립합니다.",
       "note": "상시채용 · 이력서와 자기소개서 각각 PDF 필수 · 국민연금 가입자 146명(인크루트, 2026.06) · 원티드 기업 인원 140명",
       "salary": "직무 연봉 미공개(처우 협의) · 기업 평균 추정 6,474만 원(인크루트, 2026년 국민연금 기반)"
+    },
+    {
+      "id": "selectstar-OAfU3h9K",
+      "company": "셀렉트스타",
+      "title": "Product Owner (Middle) · Datumo Platform",
+      "category": "AI·플랫폼",
+      "location": "서울 강남구",
+      "experience": "플랫폼·SaaS 기획 또는 PO·PM 3~12년",
+      "employment": "수습 3개월 후 정규직 전환 여부 결정",
+      "deadline": null,
+      "time": null,
+      "state": "rolling",
+      "url": "https://selectstar.ninehire.site/job_posting/OAfU3h9K",
+      "scope": "생성형 AI 평가 기능의 우선순위를 정하고 개발·QA부터 출시 후 이용 지표 분석까지 담당합니다.",
+      "note": "상시 모집 · PDF 이력서 필수, 1차 면접 전 과제 · AI 기능 기획 경험 필요 · 직원 169명(원티드)",
+      "salary": "미공개(개별 협의) · 기업 평균 추정 4,873만 원(원티드, 기준연도 미표기)"
+    },
+    {
+      "id": "unitblack-zy3LLuJa8T",
+      "company": "유닛블랙",
+      "title": "[기획운영팀] 환급 서비스 기획자(신규 프로덕트)",
+      "category": "금융·플랫폼",
+      "location": "서울 강남구",
+      "experience": "서비스 기획·PM 3~10년",
+      "employment": "정규직(수습 3개월)",
+      "deadline": null,
+      "time": null,
+      "state": "rolling",
+      "url": "https://recruit.unitblack.co.kr/c/zy3LLuJa8T",
+      "scope": "인증부터 환급 신청까지 이탈 구간을 개선하고, 검수 담당자가 쓰는 관리자 화면과 처리 상태별 정책을 설계합니다.",
+      "note": "공식 상시 채용 · 이력서 필수, 포트폴리오는 양식상 선택이나 공고 본문상 필수 · 공식 공고에 학위 제한 미기재, 사람인·리멤버는 학사 이상 표기 · 직원 160명(인크루트)",
+      "salary": "미공개(사람인 기준 면접 후 결정) · 기업 평균 추정 6,213만 원(인크루트, 산정연도 미표기)"
     }
   ]
 }
