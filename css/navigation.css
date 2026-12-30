@@ -331,9 +331,6 @@ footer a,
   --icon-ink: #234dba;
   --icon-surface: #ebf2ff;
 }
-.featured:last-of-type {
-  border-bottom: 1px solid #b3c5de;
-}
 @media (max-width: 990px) {
   .mast .wide-label {
     display: none;
