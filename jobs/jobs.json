@@ -189,9 +189,9 @@
       "deadline": null,
       "time": null,
       "state": "rolling",
-      "url": "https://toss.im/career/job-detail?job_id=6355421003",
+      "url": "https://toss.im/career/job-detail?company=%ED%86%A0%EC%8A%A4&job_id=6355421003&sub_position_id=6355421003",
       "scope": "공통 플랫폼 제품 기획",
-      "note": "마감일 미공개",
+      "note": "공식 지원 가능 · 마감일 미공개 · 일반 Product Owner도 함께 검토하므로 중복 지원할 필요 없음",
       "salary": "미공개/미확인"
     },
     {
@@ -271,7 +271,7 @@
       "state": "check",
       "url": "https://www.coupang.jobs/kr/jobs/8471900/product-manager-eats-merchant/",
       "scope": "상점주 주문·메뉴·운영 도구",
-      "note": "마감일 미공개; 접수 재확인",
+      "note": "쿠팡 본사 소속 · PM 경력 3년 이상 · 한국어·영어 능통 우대(필수 아님) · 실제 접수 재확인 · 국민연금 가입자 11,084명(2026.11)",
       "salary": "미공개/미확인"
     },
     {
@@ -671,8 +671,56 @@
       "state": "open",
       "url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005807&lang=ko",
       "scope": "고객 요구를 바탕으로 클라우드 보안 상품의 기능과 관리 화면을 설계하고 개발 우선순위, 출시 일정과 출시 후 성과를 관리합니다.",
-      "note": "PC 온라인 지원서(이력서·자기소개서) · 보안과 클라우드·AI 인프라 기본 이해 필요 · 중복 지원 불가, 조기 마감 가능 · 국민연금 가입자 1,906명(헤이집, 2026.11)",
+      "note": "PC 온라인 지원서(이력서·자기소개서) · 보안과 클라우드·AI 인프라 기본 이해 필요 · 조기 마감 가능 · 국민연금 가입자 1,906명(2026.11). 네이버 다른 법인 공고와 병행 가능 여부는 각 공고 요건 확인",
       "salary": "미공개(처우 협의) · 기업 평균 추정 7,486만 원 이상(G2BUP, 2026년 8개월 국민연금 자료 기반 연환산)"
+    },
+    {
+      "id": "naver-30005794",
+      "company": "네이버",
+      "title": "헬스케어 서비스 기획 (트랙 1)",
+      "category": "헬스케어·AI",
+      "location": "경기 성남시 분당구 정자동",
+      "experience": "경력직 · 최소 연차 미기재",
+      "employment": "정규직",
+      "deadline": "2027-01-31",
+      "time": "10:00",
+      "state": "open",
+      "url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005794&lang=ko",
+      "scope": "AI 건강관리 서비스의 문제 정의, 정책·화면 설계, 출시 및 데이터 기반 개선.",
+      "note": "공식 마감 1/31 오전 10시, 조기 마감 가능 · 해당 집중 영입 내 1개 직무만 지원 · 성공 지표 설정과 출시 후 개선 경험 필요 · 직원 5,267명(2026.06.30 반기보고서)",
+      "salary": "직무 연봉 미공개(처우 협의)"
+    },
+    {
+      "id": "kp-S4794",
+      "company": "카카오페이",
+      "title": "프로덕트 매니저 - 자산 서비스",
+      "category": "금융·플랫폼",
+      "location": "경기 성남시 분당구 판교",
+      "experience": "서비스 기획 3~7년",
+      "employment": "정규직",
+      "deadline": null,
+      "time": null,
+      "state": "check",
+      "url": "https://careers.kakao.com/jobs/S-4794",
+      "scope": "마이데이터 기반 자산 서비스의 제품 기획, 성공 지표 설정, 출시 및 실험·개선.",
+      "note": "잡코리아 50557422 상시채용 · 공식 페이지 접수 버튼 재확인 필요 · 금융 경험 우대 · 직원 1,315명(2026.06.30 반기보고서)",
+      "salary": "회사 내규 · 직무 연봉 미확인"
+    },
+    {
+      "id": "toss-4071413003",
+      "company": "토스",
+      "title": "Product Owner",
+      "category": "플랫폼·금융",
+      "location": "서울 강남구",
+      "experience": "경력 수치 미공개",
+      "employment": "정규직",
+      "deadline": null,
+      "time": null,
+      "state": "rolling",
+      "url": "https://toss.im/career/job-detail?company=%ED%86%A0%EC%8A%A4&job_id=4071413003&sub_position_id=4071413003",
+      "scope": "제품 전략·비즈니스 모델·핵심 지표 설정, 고객 문제 정의 및 데이터 기반 실험.",
+      "note": "공식 지원 가능 · 마감일 미공개 · Platform PO와 상호 검토하므로 토스 내 두 공고 중 하나로 지원",
+      "salary": "직무 연봉 미공개(처우 협의)"
     }
   ]
 }
