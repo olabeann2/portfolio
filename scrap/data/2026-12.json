@@ -334,5 +334,54 @@
       "summary": "소니는 9월 29일부터 적용한 플레이스테이션 개인정보 처리방침에 AI 모델 개발과 학습을 개인정보 이용 목적에 포함했다. 더버지는 12월 26일부터 변경 안내를 받은 이용자가 있다고 보도했다.",
       "note": "안내 메일을 받은 날보다 약 석 달 앞서 바뀐 방침이 적용됐지만 어떤 정보가 실제 학습에 쓰였는지는 확인되지 않았다."
     }
+  ],
+  "2026-12-31": [
+    {
+      "topic": "공공 서비스",
+      "title": "새해부터 궁궐·조선왕릉에 모바일 입장권으로 바로 입장",
+      "source": "국가유산청",
+      "published": "2026-12-28",
+      "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156795484&pWiseMinistry=ministryNews&repCode=B00025&repCodeType=%EC%A0%95%EB%B6%80%EB%B6%80%EC%B2%98",
+      "summary": "국가유산청은 2027년 1월 1일부터 온라인으로 관람권을 예매한 방문객이 매표소를 거치지 않고 휴대폰의 QR 코드로 입장할 수 있도록 할 예정이다. 무인발권기에는 점자와 음성 안내, 고대비 화면을 도입한다.",
+      "note": "현장에서 표를 살 때도 네이버페이와 카카오페이로 관람료를 낼 수 있게 된다."
+    },
+    {
+      "topic": "앱 결제",
+      "title": "구글플레이, 한국 앱 이용자에게 외부 웹 결제 허용",
+      "source": "이포커스",
+      "published": "2026-12-30",
+      "url": "https://www.e-focus.co.kr/news/articleView.html?idxno=3003429",
+      "official": "https://support.google.com/googleplay/android-developer/answer/11222040?hl=ko",
+      "summary": "12월 31일부터 구글플레이 결제 선택 프로그램에 참여하는 개발자는 한국 이용자에게 외부 웹사이트로 연결되는 결제 링크를 제공할 수 있다. 외부 결제에도 구글의 서비스 수수료가 적용된다.",
+      "note": "같은 앱에서 결제해도 개발자 결제 화면에서는 구글플레이 기프트 카드나 플레이 포인트를 쓰지 못할 수 있다."
+    },
+    {
+      "topic": "AI 비서",
+      "title": "채널톡, 개인 AI 비서 ‘모모’와 기업 상담 AI 연결 추진",
+      "source": "머니투데이",
+      "published": "2026-12-30",
+      "url": "https://www.mt.co.kr/future/2026/12/30/2026123009343733010",
+      "summary": "채널코퍼레이션은 카페24·여신티켓 등 9개사와 협력해 모모가 이용자 대신 문의하면 기업용 AI ‘알프’가 처리하는 방식을 추진한다. 현재 사전 신청자와 초대권 보유자에게만 모모를 제공하며 2027년 1월 정식 출시를 목표로 한다.",
+      "note": "전화 상담까지 연동되면 이용자가 직접 고객센터에 전화를 걸어 용건을 설명하는 일도 모모에게 맡길 수 있다."
+    },
+    {
+      "topic": "모바일 금융",
+      "title": "신한 슈퍼SOL, 금융 서비스 통합 6개월 만에 월 이용자 1,300만 명",
+      "source": "파이낸셜뉴스",
+      "published": "2026-12-29",
+      "url": "https://www.fnnews.com/news/202612291012475267",
+      "summary": "은행·증권·카드·보험 서비스를 한 앱에 모은 신한 슈퍼SOL의 월간 활성 이용자가 12월 28일 기준 1,300만 명으로 집계됐다. 7월에 출시한 은행·증권 연계 계좌 ‘SOL LINK’도 가입 건수가 100만 개를 넘었다.",
+      "note": "SOL LINK를 쓰면 증권 계좌로 돈을 따로 옮기지 않고 은행 입출금 계좌 잔액으로 주식을 살 수 있다."
+    },
+    {
+      "topic": "개인정보",
+      "title": "앤트로픽, 클로드 데스크톱의 기기 정보 수집 실험 종료",
+      "source": "The Verge",
+      "published": "2026-12-29",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "official": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "summary": "앤트로픽은 12월 15일부터 27일까지 클로드 데스크톱 개인 요금제 계정 중 10% 미만을 대상으로 부정 이용을 탐지하기 위해 기기 정보를 수집했다. 회사는 대화와 문서, 키보드 입력 내용은 읽지 않았으며 수집한 데이터를 삭제 중이라고 밝혔다.",
+      "note": "실험은 이미 끝났지만 컴퓨터에 남은 실험 코드까지 지우려면 클로드 데스크톱이 최신 버전으로 업데이트돼 있어야 한다."
+    }
   ]
 }
