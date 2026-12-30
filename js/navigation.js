@@ -154,7 +154,7 @@ export function initNavigation() {
       : names[page.id];
     $("[data-top]").href = "#" + (award?.id || page.id);
     $("[data-skip]").href = "#" + (award?.id || page.id);
-    if (page.matches(".detail")) preview(page.id);
+    if (page.matches(".detail") && $(`[data-choice="${page.id}"]`)) preview(page.id);
     refreshNav(page);
     const previous = restore && focusables[state.mark];
     const valid = previous && previous.getClientRects().length;

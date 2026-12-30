@@ -42,11 +42,17 @@ for (const path of modules) {
     assert(existsSync(join(root, image)), "Missing demo image " + image);
   }
 }
-const projects = [...html.matchAll(/data-choice="([\w-]+)"/g)].map((match) => match[1]);
+const featured = [...html.matchAll(/data-choice="([\w-]+)"/g)].map((match) => match[1]);
+const others = html.match(/<section[^>]+id="others"[^>]*>([\s\S]*?)<\/section>/)[1];
+const otherLinks = [...others.matchAll(/<a href="#([\w-]+)"/g)].map((match) => match[1]);
+assert.deepEqual(otherLinks, ["more-illy", "baseball", "namane"]);
+assert.equal(featured.length, 9);
+assert.ok(otherLinks.every((slug) => !featured.includes(slug)), "Repeated project in both lists");
+const projects = [...featured, ...otherLinks.filter((slug) => slug !== "more-illy")];
 const shortcuts = [...html.matchAll(/class="demo-shortcut" href="#([\w-]+)-demo"/g)];
 assert.deepEqual(
   shortcuts.map((match) => match[1]),
-  projects.slice(0, 4),
+  featured.slice(0, 4),
 );
 const pdfPath = "assets/docs/dabin-lim-portfolio.pdf";
 const pdfBytes = readFileSync(join(root, pdfPath));
@@ -113,7 +119,7 @@ assert.match(letter, /함께 일할수록 더 좋은 동료가 되어가는 사�
 assert.doesNotMatch(intro.replace(letter, ""), /GPT says|다빈님은/);
 assert.deepEqual(
   [...intro.matchAll(/<li>\s*<a href="#([a-z]+)">/g)].map((match) => match[1]),
-  projects.slice(0, 6),
+  featured.slice(0, 6),
 );
 assert.match(html, /프로필 검색과 채팅을 통한[\s\S]*?동행 모집 방식 개편/);
 assert.doesNotMatch(html.slice(0, html.indexOf('id="jamfit-evidence"')), /3\.24%|0\.96%/);
@@ -121,7 +127,7 @@ assert.match(intro, /동행 목록 조회[\s\S]*?78\.37%[\s\S]*?2,090건 중 1,6
 assert.match(html, /<details class="prior-awards">[\s\S]*?2017[\s\S]*?2013/);
 assert.doesNotMatch(html, /refund-example|2026\s*\/\s*2026/);
 assert.match(html, /메인 진입 직후 78.37%/);
-assert.deepEqual([...html.matchAll(/data-scene="([a-z]+)"/g)].map((match) => match[1]), projects);
+assert.deepEqual([...html.matchAll(/data-scene="([a-z]+)"/g)].map((match) => match[1]), featured);
 assert.doesNotMatch(html, /<h[1-4][^>]*>[^<]*[?]/);
 assert.doesNotMatch(html, /31쪽|6\.3 MB|예약 시안을 직접 만들어 제안했어요/);
 assert.doesNotMatch(intro, /data-spacing|previewLiked|id="comparison"|target="_blank"/);
@@ -157,10 +163,10 @@ assert.ok(ids.includes("yonilog-sources"));
 assert.ok(ids.includes("more-youniverse"));
 assert.ok(html.includes("escape-home.jpg") && html.includes("escape-result.jpg"));
 assert.equal(new Set(projects).size, projects.length);
-assert.ok(html.includes("프로젝트 " + projects.length + "건"));
+assert.ok(intro.includes("전체 " + featured.length + "개 보기"));
+assert.ok(html.includes("<p>프로젝트 " + featured.length + "건"));
 for (const slug of projects) {
   assert.ok(html.includes('href="#' + slug + '-demo"'), "Missing shortcut for " + slug);
-  assert.ok(html.includes('data-scene="' + slug + '"'), "Missing desktop preview for " + slug);
 }
 // A reader can jump directly from the demo to the reasoning or the underlying QA case.
 for (const [project, anchor] of [
