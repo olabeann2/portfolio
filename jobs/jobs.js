@@ -50,6 +50,7 @@ function closesAt(j){
 }
 function state(j){return j.state==="closed"||closesAt(j)<=Date.now()?"closed":j.state}
 function personal(j){return local[j.id]||{status:"none"}}
+function isApplied(j){return applied.has(personal(j).status)}
 function archived(j){return personal(j).status==="withdrawn"||state(j)==="closed"}
 function hasDeadline(j){return state(j)==="open"&&validDate(j.deadline)}
 function changed(j,status){
@@ -57,9 +58,7 @@ function changed(j,status){
   const v={...personal(j),status};
   if(status==="none"&&!v.target)delete local[j.id];else local[j.id]=v;
   save();
-  renderStats();
-  renderCalendar();
-  if($("progressFilter").value||!matchesState(j))renderList();
+  render();
 }
 function fmt(date){return date?date.replaceAll("-","."):"일자 미공개"}
 function dateBadge(j){
@@ -75,7 +74,7 @@ function renderStats(){
   $("total").textContent=current.length;
   $("soon").textContent=current.filter(j=>hasDeadline(j)&&gap(j.deadline)<=7).length;
   $("rolling").textContent=current.filter(j=>!j.deadline).length;
-  $("submitted").textContent=all.filter(j=>applied.has(personal(j).status)).length;
+  $("submitted").textContent=all.filter(isApplied).length;
 }
 function matchesBase(j){
   const q=$("search").value.trim().toLocaleLowerCase("ko");
@@ -87,10 +86,10 @@ function matchesBase(j){
   if(p&&p!=="tracked"&&p!=="done"&&s!==p)return false;
   return true;
 }
-function eventMap(){
+function eventMap(applications){
  const map=new Map();
- for(const j of all){
-  if(archived(j)||!hasDeadline(j)||!matchesBase(j))continue;
+ for(const j of applications){
+  if(!validDate(j.deadline))continue;
   if(!map.has(j.deadline))map.set(j.deadline,[]);
   map.get(j.deadline).push(j);
  }
@@ -98,24 +97,44 @@ function eventMap(){
 }
 function renderCalendar(){
  const label=month.getUTCFullYear()+"년 "+(month.getUTCMonth()+1)+"월";$("monthLabel").textContent=label;
- const map=eventMap(), start=new Date(month.getTime()-month.getUTCDay()*dayMS);
+ // List filters and closed postings must never hide application history.
+ const applications=all.filter(isApplied);
+ const map=eventMap(applications);
+ if(selected&&!map.has(selected))selected=null;
+ const start=new Date(month.getTime()-month.getUTCDay()*dayMS);
  const last=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,0)).getUTCDate();
  const cells=Math.ceil((month.getUTCDay()+last)/7)*7;
  const frag=document.createDocumentFragment();
  for(let i=0;i<cells;i++){
   const dt=new Date(start.getTime()+i*dayMS), date=iso(dt), events=map.get(date)||[];
-  const b=el("button",{type:"button",class:"day"+(dt.getUTCMonth()!==month.getUTCMonth()?" outside":"")+(date===today()?" today":""),"aria-label":date+" 공고 종료 "+events.length+"건","aria-pressed":String(date===selected),"data-date":date});
+  const b=el("button",{type:"button",class:"day"+(dt.getUTCMonth()!==month.getUTCMonth()?" outside":"")+(date===today()?" today":""),"aria-label":date+" 지원 완료 "+events.length+"건",disabled:!events.length,"aria-pressed":String(date===selected),"data-date":date});
   b.append(el("span",{class:"day-top"},el("span",{class:"day-num",text:dt.getUTCDate()}),events.length?el("span",{class:"day-count",text:events.length}):null));
   for(const j of events.slice(0,2))b.append(el("span",{class:"event",text:j.company,title:j.company+" "+j.title}));
   if(events.length>2)b.append(el("span",{class:"event-more",text:"+"+(events.length-2)+"건"}));
   b.addEventListener("click",()=>{
-   selected=selected===date?null:date;tab="all";updateTabs();renderCalendar();renderList();
-   if(matchMedia("(max-width: 950px)").matches&&selected)$("listTitle").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+   selected=selected===date?null:date;renderCalendar();
+   if(selected)$("applications").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
    else document.querySelector('[data-date="'+date+'"]')?.focus({preventScroll:true});
   });
   frag.append(b);
  }
  $("days").replaceChildren(frag);
+ renderApplications(selected?map.get(selected):applications);
+}
+function renderApplications(jobs){
+ $("clearDate").hidden=!selected;
+ $("applicationsTitle").textContent=(selected?fmt(selected)+" 마감":"지원 완료 전체")+" · "+jobs.length+"건";
+ const frag=document.createDocumentFragment();
+ if(!jobs.length)frag.append(el("p",{class:"calendar-note",text:"할 일에서 지원 완료로 변경하면 여기에 표시돼요."}));
+ jobs.sort((a,b)=>(b.deadline||"").localeCompare(a.deadline||""));
+ for(const j of jobs){
+  if(selected){frag.append(card(j));continue}
+  const link=el("a",{href:j.url,target:"_blank",rel:"noopener noreferrer",class:"application-link"},
+   el("strong",{text:j.company+" ↗"}),el("span",{text:j.title}));
+  frag.append(el("div",{class:"application"},
+   el("span",{class:"application-date",text:validDate(j.deadline)?fmt(j.deadline):"마감일 미정"}),link,statusSelect(j)));
+ }
+ $("applications").replaceChildren(frag);
 }
 function updateTabs(){document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===tab)))}
 function sorted(a,b){
@@ -123,34 +142,42 @@ function sorted(a,b){
  const rank=j=>state(j)==="closed"?3:j.deadline&&state(j)==="open"?0:state(j)==="check"?2:1;
  return rank(a)-rank(b)||(a.deadline||"9999").localeCompare(b.deadline||"9999")||a.company.localeCompare(b.company,"ko");
 }
+function taskMode(){
+ return view==="calendar"&&tab!=="archive"&&!["submitted","interview","done"].includes($("progressFilter").value);
+}
 function matchesState(j){
  if(tab==="archive")return archived(j);
- if(archived(j))return false;
+ if(taskMode()&&isApplied(j))return false;
+ if(archived(j))return tab==="all"&&isApplied(j)&&["submitted","interview","done"].includes($("progressFilter").value);
  const s=state(j);
  if(tab==="all")return true;
  if(tab==="rolling")return !j.deadline&&s!=="closed";
  return s===tab;
 }
+function statusSelect(j){
+ const select=el("select",{class:"status-select","aria-label":j.company+" "+j.title+" 내 지원 상태"});
+ Object.entries(labels).forEach(([v,label])=>select.append(el("option",{value:v,text:label,selected:v===personal(j).status})));
+ select.addEventListener("change",()=>changed(j,select.value));
+ return select;
+}
 function card(j){
- const [badge,bclass]=dateBadge(j),p=personal(j);
+ const [badge,bclass]=dateBadge(j);
  const title=el("div",{},el("div",{class:"company",text:j.company}),el("h3",{text:j.title}));
  const c=el("article",{class:"card","data-job":j.id},el("div",{class:"card-top"},title,el("span",{class:"pill "+bclass,text:badge})));
  const date=j.deadline?fmt(j.deadline)+(j.time?" "+j.time:" · 시간 미공개"):"마감일 미공개";
  c.append(el("div",{class:"meta"},...([date,j.location,j.experience,j.employment].filter(Boolean).map(x=>el("span",{text:x})))),el("p",{class:"scope",text:j.scope}),el("p",{class:"note",text:j.note+" · 연봉 "+j.salary}));
- const select=el("select",{class:"status-select","aria-label":j.company+" "+j.title+" 내 지원 상태"});
- Object.entries(labels).forEach(([v,label])=>select.append(el("option",{value:v,text:label,selected:v===p.status})));
- select.addEventListener("change",()=>changed(j,select.value));
+ const select=statusSelect(j);
  const source=el("a",{class:"source",href:j.url,target:"_blank",rel:"noopener noreferrer",text:"공고 원문 ↗","aria-label":j.company+" 공고 원문 (새 탭)"});
  c.append(el("div",{class:"card-actions"},select,source));
  return c;
 }
 function renderList(){
- $("listTitle").textContent=selected?fmt(selected)+" 종료":tab==="archive"?"숨김·종료":"현재 공고";
- $("clearDate").hidden=!selected;
- const jobs=all.filter(matchesBase).filter(matchesState).filter(j=>!selected||(hasDeadline(j)&&j.deadline===selected)).sort(sorted);
- $("resultCount").textContent=jobs.length+"건"+(tab==="archive"?" · 지원 안 함 또는 종료된 공고":selected?"":" · 마감 임박순");
+ $("listKicker").textContent=taskMode()?"TO DO":"JOB LIST";
+ $("listTitle").textContent=taskMode()?"할 일":tab==="archive"?"숨김·종료":"공고 목록";
+ const jobs=all.filter(matchesBase).filter(matchesState).sort(sorted);
+ $("resultCount").textContent=jobs.length+"건"+(tab==="archive"?" · 지원 안 함 또는 종료된 공고":" · 마감 임박순");
  const frag=document.createDocumentFragment();for(const j of jobs)frag.append(card(j));
- $("jobs").replaceChildren(jobs.length?frag:el("p",{class:"empty",text:"해당 조건에 맞는 공고가 없어요. 날짜 또는 검색 조건을 바꿔보세요."}));
+ $("jobs").replaceChildren(jobs.length?frag:el("p",{class:"empty",text:"해당 조건에 맞는 공고가 없어요. 필터나 검색 조건을 바꿔보세요."}));
 }
 function render(){renderStats();renderCalendar();renderList()}
 // Re-evaluate on Korean midnight, a timed deadline or return to a suspended tab.
@@ -167,13 +194,13 @@ function scheduleRefresh(){
 }
 function refreshDeadlines(){render();scheduleRefresh()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&all.length)refreshDeadlines()});
-function move(n){month=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+n,1));selected=null;renderCalendar();renderList()}
+function move(n){month=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+n,1));selected=null;renderCalendar()}
 $("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
-$("todayBtn").onclick=()=>{month=new Date(today().slice(0,7)+"-01T00:00:00Z");selected=null;renderCalendar();renderList()};
-$("clearDate").onclick=()=>{selected=null;renderCalendar();renderList()};
-document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.filter;if(selected&&tab!=="all"&&tab!=="open"){selected=null;renderCalendar()}updateTabs();renderList()}));
-["search","category","progressFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",()=>{renderCalendar();renderList()}));
-function switchView(v){view=v;$("calendar").hidden=v==="list";document.querySelector(".board").classList.toggle("list-only",v==="list");$("calendarView").setAttribute("aria-pressed",String(v==="calendar"));$("listView").setAttribute("aria-pressed",String(v==="list"));if(v==="list"){selected=null;renderList()}}
+$("todayBtn").onclick=()=>{month=new Date(today().slice(0,7)+"-01T00:00:00Z");selected=null;renderCalendar()};
+$("clearDate").onclick=()=>{selected=null;renderCalendar()};
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.filter;updateTabs();renderList()}));
+["search","category","progressFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderList));
+function switchView(v){view=v;$("calendar").hidden=v==="list";document.querySelector(".board").classList.toggle("list-only",v==="list");$("calendarView").setAttribute("aria-pressed",String(v==="calendar"));$("listView").setAttribute("aria-pressed",String(v==="list"));renderList()}
 $("calendarView").onclick=()=>switchView("calendar");$("listView").onclick=()=>switchView("list");
 $("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,records:local},null,2)],{type:"application/json"}));const a=el("a",{href:url,download:"PM-채용-내지원현황-"+today()+".json"});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);tell("지원 상태를 파일로 내보냈습니다.")};
 $("import").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>1e6)throw Error();const payload=JSON.parse(await file.text());if(payload.version!==1||!payload.records||typeof payload.records!=="object"||Array.isArray(payload.records))throw Error();const incoming=normalize(payload.records);local={...local,...incoming};save();render();if(!storageWarning)tell("백업 파일을 가져왔습니다. 서로 다른 공고는 유지되며 동일 공고는 가져온 값으로 갱신됩니다.")}catch{tell("유효한 지원 현황 JSON 백업 파일을 선택해주세요.")}finally{e.target.value=""}};
