@@ -5,8 +5,8 @@
 <meta name="referrer" content="no-referrer"><meta name="description" content="PM·PO·서비스기획 공개 채용 공고를 날짜별로 확인하고 개인 지원 현황을 관리하는 캘린더.">
 <meta name="robots" content="noindex">
 <title>PM 채용 캘린더 | 임다빈</title>
-<link rel="icon" href="../assets/icons/favicon.ico"><link rel="stylesheet" href="jobs.css?v=3">
-<script type="module" src="jobs.js?v=3"></script>
+<link rel="icon" href="../assets/icons/favicon.ico"><link rel="stylesheet" href="jobs.css?v=4">
+<script type="module" src="jobs.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#calendar">캘린더로 건너뛰기</a>
@@ -28,10 +28,10 @@
 </section>
 <div class="board">
 <section id="calendar" class="panel calendar" aria-label="월간 채용 캘린더">
-<div class="panel-head"><div><div class="kicker">지원 완료 · 마감일 기준</div><h2 id="monthLabel" aria-live="polite"></h2></div><div class="month-nav"><button id="prev" type="button" aria-label="이전 달">‹</button><button id="todayBtn" type="button">오늘</button><button id="next" type="button" aria-label="다음 달">›</button></div></div>
+<div class="panel-head"><div><div class="kicker">지원 완료 · 실제 지원일 기준</div><h2 id="monthLabel" aria-live="polite"></h2></div><div class="month-nav"><button id="prev" type="button" aria-label="이전 달">‹</button><button id="todayBtn" type="button">오늘</button><button id="next" type="button" aria-label="다음 달">›</button></div></div>
 <div class="week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
 <div id="days" class="days"></div>
-<p class="calendar-note">지원한 공고는 마감 후에도 남아요. 날짜를 누르면 아래에서 상세 내용을 볼 수 있어요.</p>
+<p class="calendar-note">지원 완료를 선택하면 오늘 날짜가 저장돼요. 실제 지원일이 다르면 아래에서 날짜를 눌러 수정하세요.</p>
 <div class="applications-head"><h3 id="applicationsTitle" aria-live="polite">지원 완료</h3><button class="subtle" id="clearDate" type="button" hidden>전체 보기</button></div>
 <div id="applications"></div>
 </section>
@@ -41,7 +41,7 @@
 <div id="resultCount" class="count" aria-live="polite"></div><div id="jobs" class="jobs" aria-live="polite"><p class="empty">공고를 불러오는 중…</p></div>
 </section>
 </div>
-<section class="privacy"><div><h2>개인 지원 현황은 비공개</h2><p>지원 상태는 서버 전송 없이 이 기기의 브라우저에 저장됩니다. 다른 방문자에게 보이지 않으며, 다른 기기에서는 백업 파일로 옮길 수 있어요.</p></div><div class="backup"><button type="button" id="export">데이터 내보내기</button><label class="import">가져오기<input type="file" id="import" accept="application/json,.json"></label></div><p class="feedback" id="feedback" role="status"></p></section>
+<section class="privacy"><div><h2>개인 지원 현황은 비공개</h2><p>지원 상태와 지원일은 서버 전송 없이 이 기기의 브라우저에 저장됩니다. 다른 방문자에게 보이지 않으며, 다른 기기에서는 백업 파일로 옮길 수 있어요.</p></div><div class="backup"><button type="button" id="export">데이터 내보내기</button><label class="import">가져오기<input type="file" id="import" accept="application/json,.json"></label></div><p class="feedback" id="feedback" role="status"></p></section>
 </main>
 <footer class="shell"><span>© 임다빈 · PM Resource</span><span>공고는 변경·조기종료될 수 있습니다. 지원 전 원문을 확인하세요.</span><a href="../#methods">포트폴리오로 돌아가기 ↗</a></footer>
 <noscript><p class="shell">캘린더를 사용하려면 JavaScript를 켜주세요.</p></noscript>
