@@ -33,7 +33,7 @@
 | [렛츠런플레이](https://dabin-lim.com/#pony) · 예약 | 예약·결제 프로토타입 제작 및 고객사 제안 | 온라인 예약 시스템 수주 · 굿즈 스토어 후속 수주 |
 | [잼핏](https://dabin-lim.com/#jamfit) · 커뮤니티와 게임 | 동행 프로필 검색 개편, 웹 문제풀이를 스토리형 게임으로 확장 | 개편 후 메인 직후 동행 목록 조회 78.37% · [방구석 방탈출](https://dabin-lim.com/#jamfit-game) 5개 에피소드, 50문제 출시 |
 | [모두의 식물](https://dabin-lim.com/#plants) · AI | 50·60대 초보자를 위한 AI 사진 진단과 식물별 관리 기록 | 앱 내 사진 진단 이용 빈도 1위 · 누적 가입자 1,342명(2026.09) |
-| [AWAY FÚTBOL](https://dabin-lim.com/#away) · 외부 프로젝트 | 수업 원본 하나로 시간표와 과정별 문의를 연결 | 생성형 AI를 활용한 [홈페이지](https://awayfutbol.com/) 및 관리자 시스템 구현·배포 |
+| [AWAY FÚTBOL](https://dabin-lim.com/#away) · 외부 프로젝트 | 지역 검색과 인스타그램 콘텐츠에서 수업 상담까지 연결 | 생성형 AI를 활용한 [홈페이지](https://awayfutbol.com/) 및 관리자 시스템 구현·배포 |
 | [노하우집](https://dabin-lim.com/#knowhow) · 콘텐츠 | 초기 수강생 확보를 위한 크리에이터 제휴 및 강의 판매 구조 설계 | 크리에이터 8명 계약 · 강사 누적 정산액 600만 원 초과 |
 | [요니로그](https://dabin-lim.com/#yonilog) · 영상 소개팅 | 셋로그 이용 추이에서 직접 제안한 일상 영상 소개팅, 상호 호감 후 프로필 공개 | 2026.12.24 기획 완료 · 출시 예정 |
 | [NAMANE Pay](https://dabin-lim.com/#namane) · 결제 | 앱 설치·가입·잔액 상태별 결제 예외 흐름 설계 | 화면설계서 및 관리자 정책에 결제 순서 반영 |
@@ -50,9 +50,9 @@
 
 ### 체험 바로가기
 
-[렛츠런플레이](https://dabin-lim.com/#pony-demo) · [잼핏 동행 찾기](https://dabin-lim.com/#jamfit-demo) · [잼핏 방구석 방탈출](https://web.zamfit.kr/zamfit-escape) · [모두의 식물](https://dabin-lim.com/#plants-demo) · [AWAY FÚTBOL 시간표 관리](https://dabin-lim.com/#away-demo) · [요니로그](https://dabin-lim.com/#yonilog-demo) · [노하우집](https://dabin-lim.com/#knowhow-demo) · [Egrit](https://dabin-lim.com/#egrit-demo) · [NAMANE Pay](https://dabin-lim.com/#namane-demo) · [말마프렌즈](https://dabin-lim.com/#store-demo) · [릴트립](https://dabin-lim.com/#reeltrip-demo) · [승승야구](https://dabin-lim.com/#baseball-demo)
+[렛츠런플레이](https://dabin-lim.com/#pony-demo) · [잼핏 동행 찾기](https://dabin-lim.com/#jamfit-demo) · [잼핏 방구석 방탈출](https://web.zamfit.kr/zamfit-escape) · [모두의 식물](https://dabin-lim.com/#plants-demo) · [AWAY FÚTBOL 수업 문의·홈페이지 편집·시간표 관리](https://dabin-lim.com/#away-demo) · [요니로그](https://dabin-lim.com/#yonilog-demo) · [노하우집](https://dabin-lim.com/#knowhow-demo) · [Egrit](https://dabin-lim.com/#egrit-demo) · [NAMANE Pay](https://dabin-lim.com/#namane-demo) · [말마프렌즈](https://dabin-lim.com/#store-demo) · [릴트립](https://dabin-lim.com/#reeltrip-demo) · [승승야구](https://dabin-lim.com/#baseball-demo)
 
-체험은 브라우저 안에서 예시 데이터로 동작합니다. AWAY FÚTBOL은 외부 프로젝트로 회사의 신규 출시 5개와 구분합니다. 관리자 체험은 운영 계정이나 데이터베이스에 연결하지 않으며 다음 달로 전환한 모습을 미리 볼 수 있습니다. 실제 결제, 예약, 채팅 전송이나 외부 영상 분석은 발생하지 않습니다. 승승야구의 경기 결과와 AI 요약도 예시이며, 입력한 경기 기록은 새로고침하면 사라집니다.
+체험은 브라우저 안에서 예시 데이터로 동작합니다. AWAY FÚTBOL은 외부 프로젝트로 회사의 신규 출시 5개와 구분합니다. 성인 수업 문의 버튼은 선택한 과정과 시간이 담긴 예시 문구를 클립보드에 복사합니다. 배너와 소식 노출을 바꾸거나 다음 달 시간표를 미리 볼 수 있으며 운영 계정이나 데이터베이스에는 연결하지 않습니다. 실제 결제, 예약, 채팅 전송이나 외부 영상 분석은 발생하지 않습니다. 승승야구의 경기 결과와 AI 요약도 예시이며, 입력한 경기 기록은 새로고침하면 사라집니다.
 
 ## 웹 포트폴리오 설계
 

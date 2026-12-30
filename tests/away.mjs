@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import render, { createSchedule, transition, inquiry } from "../js/demos/away.js";
+import render, { createSchedule, transition, inquiry, createTour, choices, makeRequest } from "../js/demos/away.js";
 
 const s = createSchedule(new Date("2026-12-31T14:59:59Z"));
 assert.deepEqual(s.months, ["2026년 12월", "2027년 1월"]);
@@ -67,5 +67,48 @@ go("copy");
 go("confirm-copy");
 assert.equal(s.saved[1][0].visible,true);
 assert.equal(s.scheduled[0].visible,false);
-assert.doesNotMatch(readFileSync(new URL("../js/demos/away.js",import.meta.url),"utf8"),
-  /fetch\(|XMLHttpRequest|https?:|localStorage|sessionStorage|clipboard|sendBeacon|supabase|\.submit\(/i);
+// An explicit copy button can write the sample message. No clipboard reads,
+// server calls, persistent drafts, chat links or submission from this demo.
+const source = readFileSync(new URL("../js/demos/away.js",import.meta.url),"utf8");
+const write = "navigator.clipboard.writeText(request.text)";
+assert.ok(source.includes(write));
+assert.doesNotMatch(source.replace(write, ""),
+  /fetch\(|XMLHttpRequest|https?:|localStorage|sessionStorage|clipboard|sendBeacon|supabase|\.submit\(|window\.open\(/i);
+const tour = createTour(), demo = createSchedule();
+assert.match(render(demo,tour), /data-af-pane="0" >.*?수업 시간을 선택해 주세요/s);
+assert.match(render(demo,tour), /data-af-pane="1" hidden/);
+assert.match(render(demo,tour), /data-af-pane="2" hidden/);
+assert.equal(choices(demo,tour).length,2);
+assert.equal(makeRequest(demo,tour).slot, "");
+tour.selection = 0;
+assert.equal(makeRequest(demo,tour).text, "여성 풋살 월요일 20:30 수업 체험 문의드립니다.");
+tour.selection = 1;
+assert.match(makeRequest(demo,tour).text,/목요일 20:00 수업 대기 문의/);
+tour.team = 2;
+assert.equal(makeRequest(demo,tour).blocked, true);
+tour.selection = 0;
+assert.equal(makeRequest(demo,tour).intent, "보호자 신청");
+tour.team = 1;
+assert.match(makeRequest(demo,tour).text, /남성 풋살 목요일 19:00/);
+tour.team = 0;
+Object.assign(demo.edits[0][0],{day:2,time:"18:30",closed:true});
+assert.match(makeRequest(demo,tour).text, /월요일 20:30/);
+transition(demo,"save");
+assert.match(makeRequest(demo,tour).text, /수요일 18:30 수업 대기 문의/);
+demo.edits[0][0].visible = false;
+transition(demo,"save");
+assert.equal(choices(demo,tour).length,0);
+assert.equal(makeRequest(demo,tour).intent, "희망 시간대 문의");
+tour.work.title = "나의 첫 풋살 <새 소식>";
+tour.work.news = false;
+tour.work.image = 1;
+tour.page = 1;
+const cms = render(demo,tour);
+assert.match(cms,/나의 첫 풋살 &lt;새 소식&gt;/);
+assert.doesNotMatch(cms,/<새 소식>/);
+assert.match(cms,/class="af-feed"[^>]+hidden/);
+const client = html=>html.split('data-af-pane="1"')[0];
+assert.doesNotMatch(client(cms),/나의 첫 풋살/);
+tour.published = {...tour.work};
+assert.match(client(render(demo,tour)),/away-indoor.webp.*나의 첫 풋살/s);
+assert.doesNotMatch(client(render(createSchedule(),createTour())),/나의 첫 풋살/);

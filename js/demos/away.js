@@ -169,7 +169,7 @@ export function inquiry(s) {
     <small>실제 서비스에서는 문구를 복사한 뒤 선택한 과정의 카카오톡 채팅방으로 이동합니다.</small>
     ${btn("close","확인")}`;
 }
-export default function away(state = {}) {
+function timetable(state) {
   const s = state.months ? state : createSchedule();
   return `<div class="af-grid">
     <div class="af-column">
@@ -181,6 +181,126 @@ export default function away(state = {}) {
       <div data-af-preview>${visitor(s)}</div>
     </div>
   </div>`;
+}
+
+// Local-only customer and CMS examples share the same published course and banner data.
+const scenes = ["수업 문의", "홈페이지 편집", "시간표 관리"];
+const courses = ["여성 풋살", "남성 풋살", "유소년 축구"];
+const banners = ["away-field.webp", "away-indoor.webp"];
+const cover = (i) => "assets/images/away/" + banners[i];
+const plain = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const defaultHome = () => ({ title: "더 높은 곳을 향한 출발점", sub: "A World Awaits Beyond", image: 0, news: true });
+export function createTour() {
+  return { page: 0, team: 0, selection: -1, sent: null, published: defaultHome(),
+    draft: defaultHome(), work: defaultHome(), notice: "" };
+}
+const extra = [
+  { day: 3, time: "20:00", length: 90, closed: true },
+  { day: 6, time: "17:00", length: 90, closed: false },
+  { day: 6, time: "11:00", length: 60, closed: true },
+];
+// Hide the extra example too if the administrator hides the only demo class.
+export function choices(s,t) {
+  const row = s.saved[0][t.team], more = extra[t.team];
+  if (!row.visible) return [];
+  return row.day === more.day && row.time === more.time ? [row] : [row,more];
+}
+export function makeRequest(s,t) {
+  const row = choices(s,t)[t.selection];
+  const course = courses[t.team];
+  const slot = row ? weekdays[row.day] + " " + row.time : "";
+  const intent = !row ? "희망 시간대 문의" : row.closed ? "대기 문의" : "체험 문의";
+  if (t.team === 2) return { course, slot, blocked: !!row?.closed, intent: row?.closed ? "모집 마감" : "보호자 신청" };
+  const text = row ? `${course} ${slot} 수업 ${intent}드립니다.` :
+    `${course} 수업을 알아보고 있습니다. 참여 가능한 요일과 시간을 안내받을 수 있을까요?`;
+  return { course, slot, intent, text };
+}
+function mast(info, bubble = false) {
+  return `<div class="af-mast">
+    <img loading="lazy" alt="" src="${cover(info.image)}" width="1921" height="819" />
+    <div><b>${plain(info.title)}</b><span>${plain(info.sub)}</span>
+      ${bubble && info.news ? btn("news","AWAY NEWS",'class="af-newstap" aria-haspopup="dialog"') : ""}</div>
+    ${bubble ? btn("float",'<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12 2a10 9 0 0 0-8 14.5L2.5 22l6-2.5A10 9 0 1 0 12 2Z"/></svg>문의','class="af-float" aria-label="수업 문의 메뉴 열기" aria-haspopup="dialog"') : ""}
+  </div>`;
+}
+function customer(s,t) {
+  const rows = choices(s,t);
+  const ask = makeRequest(s,t);
+  const picked = !!rows[t.selection];
+  const youth = t.team === 2;
+  const label = ask.blocked ? "모집 마감" : !picked && rows.length ? "수업 시간을 선택해 주세요" :
+    (ask.slot ? ask.slot + " " : "") + ask.intent + (youth ? "" : " · 문구 복사");
+  return `<div class="af-grid af-customer">
+    <div class="af-column">
+      ${mast(t.published,true)}
+      <div class="af-tabs" role="group" aria-label="수업 과정">
+        ${courses.map((c,i)=>toggle("course",c,i,t.team)).join("")}
+      </div>
+      <div class="af-options" role="group" aria-label="수업 시간">
+        ${rows.map((row,i)=>toggle("slot",`<span>${weekdays[row.day]}</span><b>${dayTime(row).slice(4)}</b><em>${row.closed?"마감":"모집 중"}</em><i aria-hidden="true">✓</i>`,i,t.selection)).join("") ||
+          '<div class="af-empty">이번 달 공개 수업이 없습니다.<span>희망 시간대를 알려 주세요.</span></div>'}
+      </div>
+      ${btn("ask",label,'class="af-primary"'+(ask.blocked||(!picked&&rows.length)?" disabled":""))}
+      <div class="af-micro">${ask.blocked ? "마감된 유소년 수업은 신청이 어렵습니다." : youth ? "보호자가 학년과 훈련 목적을 선택합니다." : "버튼을 누르면 예시 문구가 복사됩니다. 실제 전송은 없습니다."}</div>
+    </div>
+    <div class="af-column af-answer" tabindex="-1">
+      <div class="af-kicker">${youth ? "보호자 신청서" : "상담 담당자 화면"} <span>예시</span></div>
+      <div class="af-chat" aria-live="polite">
+        <div class="af-chat-top"><span>AWAY</span><b>${ask.course}</b></div>
+        ${t.sent ? `<div class="af-received"><small>${youth?"신청 내용":"고객의 첫 메시지"}</small><p>${plain(t.sent.body)}</p></div>
+          <div class="af-meta"><b>과정</b><span>${ask.course}</span><b>희망 수업</b><span>${ask.slot || "시간 상담 필요"}</span><b>상담 유형</b><span>${ask.intent}</span></div>` :
+          `<div class="af-wait"><small>${ask.slot || ask.course}</small><strong>${ask.blocked ? "모집이 끝난 수업입니다." : youth ? "아이에게 맞는 수업 찾기" : "어떤 수업을 원하시나요?"}</strong>
+          <p>${ask.blocked ? "다른 시간을 선택해 보세요." : youth ? "보호자 신청서에서 학년과 훈련 목적을 선택하면 여기에 표시됩니다." :
+            !picked && rows.length ? "수업을 선택하고 문의하면 담당자가 받게 될 첫 메시지를 확인할 수 있어요." : "문의 버튼을 누르면 선택한 정보가 담긴 메시지를 확인할 수 있어요."}</p></div>`}
+      </div>
+      <div class="af-copy-note" role="status">${t.sent ? plain(t.sent.status) : "실제 서비스에서는 "+(youth?"보호자 신청서를 통해 상담합니다.":"과정별 카카오톡 채팅방으로 연결됩니다.")}</div>
+      ${t.sent && !youth ? btn("recopy","문구 다시 복사",'class="af-inline"') : ""}
+      ${t.sent ? btn("restart","다른 수업 선택",'class="af-inline"') : ""}
+    </div>
+  </div>`;
+}
+function bannerPanel(t) {
+  const w = t.work;
+  return `<div class="af-grid af-edit-grid">
+    <div class="af-column">
+      <div class="af-kicker">홈페이지 편집 <span>관리자</span></div>
+      <div class="af-photos" role="group" aria-label="배너 사진">
+        ${["야외 구장","실내 구장"].map((v,i)=>toggle("photo",`<img src="${cover(i)}" loading="lazy" alt="" />${v}`,i,w.image)).join("")}
+      </div>
+      <label>배너 제목<input name="title" maxlength="34" value="${plain(w.title)}" /></label>
+      <label>소개 문구<input name="sub" maxlength="48" value="${plain(w.sub)}" /></label>
+      <label class="af-check"><input type="checkbox" name="news" ${w.news ? "checked" : ""} />AWAY NEWS 표시</label>
+      <div class="af-actions">${btn("draft","임시 저장")}${btn("publish","체험에 공개",'class="af-save"')}</div>
+      <div class="af-tools">${btn("restore","임시본 불러오기",'class="af-inline"')}${btn("revert","공개본 불러오기",'class="af-inline"')}</div>
+    </div>
+    <div class="af-column af-homeview" tabindex="-1">
+      <div class="af-kicker">홈페이지 미리보기 <span data-af-version></span></div>
+      <div class="af-device">
+        <div class="af-brand">AWAY FÚTBOL <small>홈</small></div>
+        ${mast(w)}
+        <div class="af-homecourses"><b>CLASSES</b><div>유소년 축구　 남성 풋살　 여성 풋살</div></div>
+        <img loading="lazy" src="assets/images/away/news.jpg" class="af-feed" alt="AWAY NEWS 게시물" width="1316" height="634" ${w.news?"":"hidden"} />
+      </div>
+      <div class="af-copy-note" role="status"></div>
+      ${btn("see-home","공개한 배너로 수업 문의 체험하기 →",'class="af-inline"')}
+    </div>
+  </div>`;
+}
+const prompts = [
+  "과정과 시간을 골라 문의해 보세요. 시간을 고르기 전에는 배너의 ‘문의’로 상담을 시작할 수 있습니다.",
+  "사진과 문구를 바꾸고 ‘체험에 공개’를 누르면 수업 문의 화면에도 새 배너가 표시됩니다.",
+  "모집 상태를 ‘마감’으로 바꾸고 저장해 보세요. 성인은 대기 문의로, 유소년은 마감 안내로 바뀝니다.",
+];
+export default function away(state = {}, t = createTour()) {
+  const s = state.months ? state : createSchedule();
+  return `<div class="af-modes" role="group" aria-label="미니 체험 선택">
+    ${scenes.map((name,i)=>toggle("mode",`<span aria-hidden="true">0${i+1}</span>${name}`,i,t.page)).join("")}
+    </div>
+    <p class="af-caption" aria-live="polite">${prompts[t.page]}</p>
+    <div data-af-pane="0" ${t.page===0?"":"hidden"}>${customer(s,t)}</div>
+    <div data-af-pane="1" ${t.page===1?"":"hidden"}>${bannerPanel(t)}</div>
+    <div data-af-pane="2" ${t.page===2?"":"hidden"}>${timetable(s)}</div>`;
 }
 
 // Keep the editor's native controls stable while the user is changing a value.
@@ -199,15 +319,155 @@ away.mount = function mount(stage, host) {
       target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }
   };
+  let tour, reviewCustomer = false;
+  const pane = (i) => scope('[data-af-pane="' + i + '"]');
+  const target = (op, key) => scope('[data-af="' + op + '"]' + (key == null ? "" : '[data-key="' + key + '"]'));
+  const focus = (el) => el?.focus({preventScroll:true});
+  function redrawCustomer() {
+    pane(0).innerHTML = customer(state,tour);
+  }
+  function updateHome() {
+    const p = pane(1);
+    const w = tour.work;
+    const draft = same(w,tour.draft);
+    const published = same(w,tour.published);
+    const image = p.querySelector(".af-mast img");
+    if (image.getAttribute("src") !== cover(w.image)) image.src = cover(w.image);
+    p.querySelector(".af-mast b").textContent = w.title;
+    p.querySelector(".af-mast span").textContent = w.sub;
+    p.querySelector(".af-feed").hidden = !w.news;
+    p.querySelector("[data-af-version]").textContent = published ? "체험 공개본" : draft ? "임시본" : "편집 중";
+    const invalid = !w.title.trim();
+    target("publish").disabled = invalid;
+    target("draft").disabled = invalid;
+    p.querySelector(".af-copy-note").textContent = invalid ? "배너 제목을 입력하세요." :
+      tour.notice || (published ? "수업 문의 화면에 표시 중인 배너입니다." : "아직 고객에게는 기존 배너가 보입니다.");
+  }
+  function switchPage(index) {
+    tour.page = index;
+    for (let i=0;i<scenes.length;i++) {
+      pane(i).hidden = i !== index;
+      target("mode",i).setAttribute("aria-pressed",String(i === index));
+    }
+    scope(".af-caption").textContent = prompts[index];
+    if (index === 0) redrawCustomer();
+    if (index === 1) updateHome();
+    focus(target("mode",index));
+    const modes = scope(".af-modes");
+    const rect = modes.getBoundingClientRect();
+    if (rect.top < document.querySelector("header").offsetHeight || rect.top > innerHeight * .4)
+      modes.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  function showPop(content) {
+    dialog.innerHTML = `<div class="af-pop"><div class="af-top"><small>체험용 · 실제 전송 없음</small>
+      ${btn("close","닫기")}</div>${content}</div>`;
+    if (!dialog.open) dialog.showModal();
+  }
+  function deliver(body,status) {
+    const request = { body, status };
+    tour.sent = request;
+    redrawCustomer();
+    const answer = scope(".af-answer");
+    answer.querySelector(".af-chat").classList.add("af-changed");
+    if (matchMedia("(max-width:760px)").matches) reveal(answer);
+    else focus(answer);
+    return request;
+  }
+  async function copyRequest() {
+    const request = makeRequest(state,tour);
+    if (!request.text) return;
+    const current = deliver(request.text,"문의 문구를 복사하는 중입니다.");
+    try {
+      await navigator.clipboard.writeText(request.text);
+      current.status = "문의 문구를 복사했습니다. 실제 채팅은 전송되지 않았습니다.";
+    } catch {
+      current.status = "자동 복사가 제한됐습니다. 위 문장을 선택해 복사해 주세요.";
+    }
+    if (tour.sent === current) scope(".af-answer .af-copy-note").textContent = current.status;
+  }
+  function askCustomer() {
+    const request = makeRequest(state,tour);
+    if (request.blocked) return;
+    if (request.text) return copyRequest();
+    reviewCustomer = true;
+    const form = inquiry({ ...state, team:2, preview:"current",
+      saved:[state.saved[0].map((row,i)=>i===2 && tour.selection<0 ? {...row,visible:false} : row)] });
+    showPop(form);
+  }
+  function selectCourse(i) {
+    tour.team = i;
+    tour.selection = -1;
+    tour.sent = null;
+    redrawCustomer();
+    focus(target("course",i));
+  }
+  function handleTour(op,key) {
+    if (op === "mode") return switchPage(+key);
+    if (op === "course") return selectCourse(+key);
+    if (op === "slot") {
+      tour.selection = +key;
+      tour.sent = null;
+      redrawCustomer();
+      focus(target("slot",key));
+    }
+    if (op === "news") {
+      showPop('<h3 id="af-dialog-title">센터 소식</h3><img src="assets/images/away/news.jpg" width="1316" height="634" alt="AWAY NEWS 훈련과 클래스 소식" class="af-popup-news" /><small>홈페이지에 연결한 인스타그램 게시물 예시입니다.</small>' + btn("close","수업 둘러보기"));
+    }
+    if (op === "float") {
+      showPop('<h3 id="af-dialog-title">어떤 수업을 찾으세요?</h3><small>시간을 고르기 전에도 문의할 수 있습니다. 성인 과정을 누르면 상담 문구가 복사됩니다.</small>' +
+        courses.map((c,i)=>btn("quick",c + (i===2?" · 보호자 신청서":" · 문의 문구 복사"),'data-key="'+i+'"')).join(""));
+    }
+    if (op === "ask" || op === "recopy") return askCustomer();
+    if (op === "restart") {
+      selectCourse(tour.team);
+      reveal(target("course",tour.team));
+    }
+    if (op === "photo") {
+      tour.work.image = +key;
+      tour.notice = "";
+      for (const option of pane(1).querySelectorAll("[data-af=photo]"))
+        option.setAttribute("aria-pressed",String(option.dataset.key === key));
+      updateHome();
+    }
+    if (op === "draft" || op === "publish") {
+      const isPublic = op === "publish";
+      const message = isPublic ? "체험에 공개했습니다. 수업 문의 탭에서 확인해 보세요." : "임시 저장했습니다. 공개 중인 홈페이지는 유지됩니다.";
+      if (isPublic) tour.published = {...tour.work};
+      else tour.draft = {...tour.work};
+      tour.notice = message;
+      updateHome();
+      const view = scope(".af-homeview");
+      if (matchMedia("(max-width:760px)").matches) reveal(view);
+    }
+    if (op === "restore" || op === "revert") {
+      tour.work = {...(op === "restore" ? tour.draft : tour.published)};
+      tour.notice = op === "restore" ? "임시 저장한 내용을 불러왔습니다." : "현재 공개한 내용을 불러왔습니다.";
+      pane(1).innerHTML = bannerPanel(tour);
+      updateHome();
+      focus(target(op));
+    }
+    if (op === "see-home") switchPage(0);
+  }
+  stage.addEventListener("input",(event)=>{
+    const field = event.target;
+    if (!field.matches(".af-edit-grid input")) return;
+    tour.work[field.name] = field.type === "checkbox" ? field.checked : field.value;
+    tour.notice = "";
+    updateHome();
+  });
+
   function reset() {
+    if (dialog.open) dialog.close();
+    reviewCustomer = false;
+    tour = createTour();
     state = createSchedule();
-    stage.innerHTML = away(state);
+    stage.innerHTML = away(state,tour);
+    updateHome();
   }
   reset();
   host.querySelector("[data-role=reset]").addEventListener("click", () => {
     reset();
-    scope(".af-feedback b").textContent = "초기화 완료";
-    scope(".af-progress").textContent = "예시 시간표를 처음 상태로 되돌렸습니다.";
+    scope(".af-caption").textContent = "세 가지 체험을 초기화했습니다. " + prompts[0];
   });
   function edit(field, value) {
     working(state)[field] = value;
@@ -227,6 +487,7 @@ away.mount = function mount(stage, host) {
     const button = event.target.closest("[data-af]");
     if (!button || button.disabled) return;
     const { af: op, key } = button.dataset;
+    if (op === "mode" || tour.page !== 2) return handleTour(op,key);
     const admin = scope("[data-af-editor]");
     const preview = scope("[data-af-preview]");
     const area = admin.contains(button) ? admin : preview;
@@ -247,10 +508,14 @@ away.mount = function mount(stage, host) {
     if (op === "inquire") {
       const content = inquiry(state);
       if (!content) return;
-      dialog.innerHTML = `<div class="af-pop"><div class="af-top"><small>체험용 · 실제 전송 없음</small>
-        ${btn("close","닫기")}</div>${content}</div>`;
-      dialog.showModal();
+      reviewCustomer = false;
+      showPop(content);
       return;
+    }
+    if (op === "save" && state.month === 0) {
+      tour.team = state.team;
+      tour.selection = working(state).visible ? 0 : -1;
+      tour.sent = null;
     }
     transition(state, op, op === "preview" ? key : Number(key));
     if (op !== "preview") admin.innerHTML = editor(state);
@@ -269,9 +534,20 @@ away.mount = function mount(stage, host) {
   dialog.addEventListener("click", (event) => {
     const action = event.target.closest("[data-af]")?.dataset.af;
     if (action === "close" || event.target === dialog) dialog.close();
+    if (action === "quick") {
+      const i = Number(event.target.closest("button").dataset.key);
+      dialog.close();
+      selectCourse(i);
+      return askCustomer();
+    }
     if (action === "review") {
       const values = Array.from(dialog.querySelectorAll("select"), (input) => input.value);
       const time = dialog.querySelector("p").textContent;
+      if (reviewCustomer) {
+        dialog.close();
+        reviewCustomer = false;
+        return deliver([time, ...values].join(" · "),"신청 예시를 확인했습니다. 실제 접수는 되지 않습니다.");
+      }
       dialog.querySelector(".af-pop").innerHTML =
         '<small>보호자 신청 예시</small><h3 id="af-dialog-title">신청 내용 확인</h3><p></p>' +
         '<small>실제 서비스에서는 접수 후 코치가 보호자와 일정을 조율합니다. 체험에서는 접수되지 않습니다.</small>' + btn("close","체험 마치기");
