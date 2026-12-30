@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "timezone": "Asia/Seoul",
   "jobs": [
     {
@@ -428,7 +428,7 @@
       "employment": "정규직",
       "deadline": "2026-12-31",
       "time": null,
-      "state": "open",
+      "state": "closed",
       "url": "https://www.wanted.co.kr/wd/402275",
       "scope": "산업 자동화 소프트웨어의 사용자 조사, 요구사항 정의와 화면 설계",
       "note": "직원 183명 · 학사 이상 · 포트폴리오 필수",
@@ -442,9 +442,9 @@
       "location": "서울 서초구",
       "experience": "3년 이상",
       "employment": "정규직",
-      "deadline": "2026-12-31",
-      "time": "23:59",
-      "state": "open",
+      "deadline": "2026-12-28",
+      "time": "15:57",
+      "state": "closed",
       "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55679328",
       "scope": "교육 플랫폼 웹·앱 기획, 출시 전 테스트와 운영 안정화",
       "note": "직원 489명 · 4년제 대졸 이상",
