@@ -54,6 +54,23 @@
 .away .spread h2, .away .spread h3 { text-wrap: balance; }
 .away .spread + .spread { margin-top: clamp(42px,6vw,92px); padding-top: clamp(42px,6vw,92px); border-top: 1px solid var(--line); }
 .af-step { margin: 0 0 10px; font-size: .92rem; line-height: 1.45; color: var(--blue); font-weight: 730; }
+/* Keep each solution with its arrow when the case heading wraps. */
+.away .spread h3.af-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px .5em;
+  font-size: clamp(1.14rem, 1.66vw, 1.6rem);
+  line-height: 1.4;
+}
+.af-pair > span:first-child { color: var(--quiet); font-weight: 600; }
+.af-pair > span:last-child { display: flex; align-items: baseline; gap: .4em; }
+.af-pair .af-arrow { color: var(--blue); font-weight: 600; flex-shrink: 0; }
+@media (max-width: 760px) {
+  .af-pair > span { flex-basis: 100%; }
+  .af-pair > span:first-child { font-size: .92em; }
+  .away .spread h3.af-pair { font-size: clamp(1rem, 4.65vw, 1.25rem); }
+}
 .af-summary + .af-summary { margin-top: 14px; }
 .af-summary strong { color: var(--ink); }
 .away .spread article > .af-insight { margin-top: 22px; padding-left: 19px; border-left: 3px solid #aea1d4; }
