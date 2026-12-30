@@ -6,7 +6,7 @@
     <title>임다빈 | PM · 서비스 기획 포트폴리오</title>
     <meta
       name="description"
-      content="PM·서비스 기획자 임다빈의 프로젝트 11건. 한국마사회 예약·굿즈몰 2건 수주, 신규 서비스 5개 출시, 생성형 AI로 AWAY FÚTBOL 홈페이지와 관리자 시스템을 기획하고 구현·배포한 과정과 운영 정책을 확인하세요."
+      content="PM·서비스 기획자 임다빈의 프로젝트 11건. 한국마사회 예약·굿즈몰 2건 수주, 신규 서비스 5개 출시, AWAY FÚTBOL의 수업 탐색과 월별 운영 정책을 설계하고 생성형 AI로 홈페이지와 관리자 시스템을 구현·배포한 과정을 확인하세요."
     />
     <meta name="author" content="임다빈" />
     <meta name="referrer" content="no-referrer" />
@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="css/profile.css?v=6099fca0" />
     <link rel="stylesheet" href="css/awards.css?v=2aab192e" />
     <link rel="stylesheet" href="css/scrap-link.css" />
-    <link rel="stylesheet" href="css/away.css?v=6e851cbb" />
+    <link rel="stylesheet" href="css/away.css?v=cc2e1d6c" />
     <noscript><link rel="stylesheet" href="css/noscript.css?v=df8967a6" /></noscript>
     <script type="module" src="js/main.js?v=e14bab58"></script>
   </head>
@@ -329,10 +329,10 @@
                 </svg>
                 <span class="project-main">
                   <strong>AWAY FÚTBOL</strong>
-                  <span>생성형 AI로 홈페이지와 관리자 시스템 구축</span>
+                  <span>수업 탐색·문의와 관리자 시스템 설계</span>
                 </span>
                 <span class="outcome">
-                  <span class="result-label">기획부터 운영까지</span>
+                  <span class="result-label">생성형 AI 활용</span>
                   <span class="result-value">직접 구현·배포</span>
                 </span>
                 <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
@@ -715,8 +715,8 @@
                 </span>
                 <div>
                   <b>AWAY FÚTBOL</b>
-                  <span class="domain">생성형 AI · 웹 구축</span>
-                  <small>홈페이지·관리자 시스템 구현 및 배포</small>
+                  <span class="domain">서비스 기획 · 생성형 AI</span>
+                  <small>월별 시간표와 과정별 문의 연동</small>
                 </div>
                 <svg class="ui-icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24">
                   <use href="assets/icons/ui.svg#next" />
@@ -938,7 +938,7 @@
           <a href="#away-demo" class="hero-art away" data-scene="away" hidden>
             <div class="art-title">
               <span>AWAY FÚTBOL</span>
-              <h2>생성형 AI로 구현한<br />홈페이지와 관리자 시스템</h2>
+              <h2>수업을 바꾸면 함께 바뀌는<br />시간표와 문의 문구</h2>
             </div>
             <div class="art-products" aria-hidden="true">
               <img src="assets/images/away/phone.jpg" alt="" loading="lazy" decoding="async" />
@@ -3613,11 +3613,11 @@
                 </svg></span>
             AWAY FÚTBOL <small>어웨이 풋볼</small>
           </div>
-          <h1>생성형 AI로 기획부터 배포까지,<br />실제로 운영할 수 있는<br />서비스를 만들었습니다.</h1>
-          <p>서울 영등포의 축구·풋살 트레이닝 센터에서 신규 회원 상담과 일정 관리를 돕기 위해 <strong>수업을 찾는 홈페이지와 매달 일정을 바꾸는 관리자 시스템</strong>을 함께 설계하고 구현했습니다.</p>
+          <h1>사용자가 수업을 찾는 과정부터<br />운영자가 서비스를 관리하는<br />방식까지 설계했습니다.</h1>
+          <p>서울 영등포의 축구·풋살 트레이닝 센터를 위해 <strong>운영자가 수업을 한 번 수정하면 시간표와 문의 문구가 함께 바뀌도록</strong> 설계했습니다. 생성형 AI를 활용해 홈페이지와 관리자 시스템을 직접 구현하고 QA와 배포까지 주도했습니다.</p>
           <dl>
             <dt>기간</dt><dd>2026.12 ~ 현재 · 외부 프로젝트</dd>
-            <dt>역할</dt><dd>기획 총괄, 브랜드·UX/UI 설계, 프론트엔드·백엔드 구현, QA 및 배포</dd>
+            <dt>역할</dt><dd>기획 총괄, 브랜드·UX/UI 설계, 데이터 구조 및 운영 정책 설계</dd>
             <dt>결과</dt><dd><b>반응형 웹 공개 · 3개 과정의 시간표와 문의 연동</b></dd>
           </dl>
           <div class="jumps">
@@ -3638,66 +3638,95 @@
       <section class="section" id="away-process" data-role="process">
         <div class="wrap spread">
           <div>
-            <h2>수업을 찾는 사람과<br />일정을 바꾸는 사람<span>.</span></h2>
+            <div class="af-step">01　문제 정의</div>
+            <h2>수업을 찾는 회원과<br />일정을 바꾸는 운영자<span>.</span></h2>
             <p class="af-note">기획 단계에서 세운 가설</p>
-            <p class="af-summary">SNS 게시물만으로는 이번 달에 참여할 수 있는 수업을 비교하기 어렵고, 여러 곳에 일정을 올리는 운영자는 수정할 때 일부 공지를 놓칠 수 있다고 봤습니다.</p>
+            <p class="af-summary">회원은 여러 SNS 게시물에 흩어진 수업 시간을 비교하기 어렵고, 운영자는 매달 공지를 고칠 때 일부 일정을 빠뜨릴 수 있다고 봤습니다.</p>
+            <p class="af-summary">운영자가 한 곳만 수정해도 <strong>회원이 선택한 시간과 코치에게 전달되는 시간이 일치하도록</strong> 설계했습니다.</p>
           </div>
           <div>
             <article>
-              <h3>홈에서 고른 과정으로 바로 시간표를 열었습니다.</h3>
-              <p>초기 시안은 홈과 수업 찾기에 같은 설명이 반복됐습니다. 홈에서는 과정만 고르고, 수업 찾기에서 이번 달 공개 시간과 모집 상태를 함께 보도록 통합했습니다.</p>
-              <div class="af-flow">
-                <div><b>초기안</b><span>홈</span><i>→</i><span>수업 찾기</span><i>→</i><span>별도 시간표</span></div>
-                <div><b>배포안</b><span>홈에서 과정 선택</span><i>→</i><strong>시간 선택과 문의</strong></div>
-              </div>
-            </article>
-            <article>
-              <h3>성인은 선택한 시간으로, 보호자는 아이의 상황으로 상담을 시작합니다.</h3>
-              <p>선택한 수업을 채팅에서 다시 설명하는 부담을 줄이고, 유소년 코치는 상담 전에 학년과 훈련 목적을 확인할 수 있게 했습니다. 우측 하단 문의 버튼에서도 과정에 따라 같은 경로로 연결합니다.</p>
-              <div class="af-flow">
-                <div><b>여성·남성</b><span>수업 선택</span><i>→</i><span>문의 문구 복사</span><i>→</i><strong>과정별 카카오톡</strong></div>
-                <div><b>유소년</b><span>수업 선택</span><i>→</i><span>보호자 신청서</span><i>→</i><strong>신청 접수</strong></div>
-              </div>
-            </article>
-            <article>
-              <h3>운영자가 한 번 바꾸면 시간표와 문의가 함께 바뀝니다.</h3>
-              <p>매달 개발자에게 수정을 요청할 필요가 없도록 수업 등록·수정·삭제 기능을 만들었습니다. 운영자가 편집할 곳을 쉽게 찾도록 관리자 메뉴를 홈페이지 순서에 맞추고, 시간표와 문의 문구가 같은 수업 정보를 읽게 했습니다.</p>
+              <div class="af-step">02　관리자 시스템 설계</div>
+              <h3>홈페이지와 관리자 메뉴를 같은 순서로 배치했습니다.</h3>
+              <p>운영자가 개발자에게 매번 수정을 요청하지 않고, 익숙한 메뉴에서 편집할 곳을 찾게 했습니다. ‘수업 찾기’에서는 월별 일정을, ‘코치진’에서는 코치 이력을 바꿀 수 있습니다.</p>
+              <p>배너와 시설 사진, FAQ는 <strong>임시 저장 → 미리보기 → 공개</strong> 순서로 편집합니다. 수강료와 체험비는 로그인한 운영자만 볼 수 있게 분리하고, 반복 업무는 사용설명서에 정리했습니다.</p>
               <details class="af-more">
-                <summary>월 전환과 마감·비공개·복구 정책 보기</summary>
-                <dl class="af-rules">
-                  <dt>월 전환</dt><dd>다음 달 시간표를 복사해 수정하고 공개를 예약합니다. 월이 바뀌면 해당 월의 공개본만 표시합니다.</dd>
-                  <dt>일정 없음</dt><dd>지난달 일정을 다시 보여주지 않고 희망 시간대를 묻습니다.</dd>
-                  <dt>모집 중 → 마감</dt><dd>체험 문의를 성인은 대기 문의로 바꾸고, 유소년은 마감을 안내합니다.</dd>
-                  <dt>비공개</dt><dd>사용자 시간표와 검색 대상에서 제외합니다.</dd>
-                  <dt>삭제 → 복구</dt><dd>삭제함에서 비공개 상태로 복구한 뒤 운영자가 다시 공개합니다.</dd>
-                </dl>
+                <summary>관리자 홈페이지 편집 예시 보기</summary>
+                <div class="af-sample">
+                  <strong>홈페이지 편집 <small>시연용 예시</small></strong>
+                  <div class="af-edit">
+                    <div>홈　/　메인 배너<br /><b>더 높은 곳을 향한 출발점</b><br />PC 이미지 · 모바일 이미지<br />임시 저장 → 미리보기 → 공개</div>
+                    <img src="assets/images/away/wide.jpg" width="1425" height="669" loading="lazy" alt="홈 배너 미리보기" />
+                  </div>
+                </div>
               </details>
+            </article>
+            <article>
+              <div class="af-step">03　데이터 구조 설계</div>
+              <h3>수업 한 건을 수정하면 문의 문구까지 바뀝니다.</h3>
+              <p>운영자는 과정별로 요일, 시작 시간, 수업 길이와 모집 상태를 한 번만 입력합니다. 이 정보로 <strong>종료 시각을 계산하고 문의 유형을 정해</strong> 시간표와 상담 문구에 함께 반영합니다.</p>
+              <table class="af-change-table">
+                <caption>여성 과정 한 건을 수정한 예시</caption>
+                <colgroup><col /><col /><col /></colgroup>
+                <thead>
+                  <tr><th scope="col">항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">관리자 입력</th><td>월 20:30 · 90분<br />모집 중</td><td>수 19:45 · 75분<br />마감</td></tr>
+                  <tr><th scope="row">회원 시간표</th><td>월요일 <span>20:30 – 22:00</span></td><td>수요일 <span>19:45 – 21:00</span></td></tr>
+                  <tr><th scope="row">문의 버튼</th><td>체험 문의</td><td>대기 문의</td></tr>
+                  <tr><th scope="row">문의 문구</th><td>여성 과정 월요일<br /><span>20:30 – 22:00</span> 수업<br />체험 문의드립니다.</td><td>여성 과정 수요일<br /><span>19:45 – 21:00</span> 수업<br />대기 문의드립니다.</td></tr>
+                </tbody>
+              </table>
+            </article>
+            <article>
+              <div class="af-step">04　월별 공개와 모집 정책</div>
+              <h3>마감된 수업은 남기고, 지난달 일정은 숨겼습니다.</h3>
+              <p>마감된 성인 수업에도 대기 수요가 있을 수 있고, 지난달 수업을 그대로 두면 이번 달에도 열린다고 오해할 수 있습니다. <strong>일정 공개 여부와 모집 상태</strong>를 따로 관리한 이유입니다.</p>
+              <dl class="af-rules">
+                <dt>다음 달 준비</dt><dd>이번 달 시간표를 복사해 임시 저장합니다. 공개를 예약한 일정만 다음 달 1일에 자동으로 표시합니다.</dd>
+                <dt>공개 일정 없음</dt><dd>지난달 일정을 숨기고 원하는 요일과 시간을 묻습니다.</dd>
+                <dt>모집 중</dt><dd>성인은 체험 문의로, 유소년은 보호자 신청서로 연결합니다.</dd>
+                <dt>모집 마감</dt><dd>시간표는 유지하되 성인에게는 대기 문의를, 유소년 보호자에게는 신청 마감 안내를 보여줍니다.</dd>
+                <dt>비공개</dt><dd>회원 시간표와 검색 결과에서 제외합니다.</dd>
+                <dt>삭제 후 복구</dt><dd>삭제함에서 복구해도 비공개로 둡니다. 운영자가 확인하고 다시 공개해야 회원에게 보입니다.</dd>
+              </dl>
             </article>
           </div>
         </div>
       </section>
       <section id="away-demo" class="wrap af-lab" data-role="demo" aria-labelledby="af-question">
+        <div class="af-step">05　관리자 미니 체험</div>
         <div class="simhead">
           <h2 id="af-question">관리자가 변경한 정보는 <br />사용자에게 어떻게 보일까요?</h2>
           <button type="button" id="away-reset" data-role="reset" aria-label="체험 초기화">
             <svg class="ui-icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons/ui.svg#reset" /></svg>초기화
           </button>
         </div>
-        <p class="af-caption">모집 상태를 <strong>마감</strong>으로 바꾸고 저장해 보세요. 시간표와 문의 버튼이 함께 바뀝니다.</p>
+        <p class="af-caption">여성 수업을 <strong>마감</strong>으로 바꾸고 저장해 보세요. 회원 화면에서 <strong>대기 문의</strong>를 누르면 바뀐 문구를 볼 수 있습니다.</p>
         <div id="away-stage" data-type="away" data-role="stage"></div>
         <p class="af-disclaimer">예시 데이터로 재구성한 체험입니다. 운영 사이트에 저장되거나 실제 문의·신청이 전송되지 않습니다.</p>
       </section>
       <section class="section" id="away-evidence" data-role="evidence">
         <div class="wrap spread">
           <div>
-            <h2>기획자가 직접 구현하고 검증하는 방식으로 서비스를 완성했습니다<span>.</span></h2>
-            <p class="af-note">ChatGPT · Codex</p>
-            <p class="af-summary">수업을 찾는 순서와 운영 규칙을 먼저 정하고, 스포츠 브랜드의 디자인을 비교해 검정과 흰색을 기본으로 선택한 수업에 라벤더색을 적용했습니다.</p>
+            <h2>수업 선택에서<br />상담까지<span>.</span></h2>
+            <p class="af-note">탐색 경로를 줄인 이유</p>
+            <p class="af-summary">초기 시안은 홈과 수업 찾기에 과정 소개가 반복되고 시간표가 따로 있었습니다. 홈은 과정 선택에 집중하고, 수업 찾기에 시간표를 합쳐 시간과 모집 상태를 한눈에 비교할 수 있게 했습니다.</p>
+            <div class="af-flow af-path">
+              <div><b>초기안</b><span>홈 → 수업 찾기 → 시간표</span></div>
+              <div><b>배포안</b><strong>과정 선택 → 시간표와 문의</strong></div>
+            </div>
           </div>
           <div>
             <article>
-              <h3>구현한 화면을 직접 쓰면서 놓친 조건을 찾았습니다.</h3>
-              <p>ChatGPT와 Codex로 화면과 데이터 처리 로직을 구현했습니다. PC와 모바일에서 확인해 보니 첫 화면 아래에도 수업이 있다는 걸 알아보기 어려웠습니다. 가려진 일정이 있을 때만 ‘수업 더 보기’를 표시하고, 작은 화면에서도 문의 버튼이 수업을 가리지 않도록 여백을 조정했습니다.</p>
+              <div class="af-step">06　고객 유형별 상담 설계</div>
+              <h3>성인은 수업 시간을, 보호자는 자녀의 학년과 훈련 목적을 전달합니다.</h3>
+              <p>성인 회원이 채팅에서 수업을 다시 설명할 필요가 없도록 요일과 시간을 문의 문구에 넣었습니다. 유소년은 코치가 아이에게 맞는 수업을 제안할 수 있도록 보호자 신청서를 따로 만들었습니다. 화면 하단의 문의 버튼도 과정에 따라 같은 경로로 연결합니다.</p>
+              <div class="af-flow">
+                <div><b>여성·남성</b><span>수업 선택</span><i>→</i><span>문의 문구 복사</span><i>→</i><strong>과정별 카카오톡</strong></div>
+                <div><b>유소년</b><span>수업 선택</span><i>→</i><span>보호자 신청서</span><i>→</i><strong>신청 접수</strong></div>
+              </div>
               <div class="af-gallery">
                 <figure>
                   <button class="enlarge" aria-haspopup="dialog" aria-label="수업 선택 확대">
@@ -3727,26 +3756,14 @@
               <p class="af-source">운영 화면 캡처 · 눌러서 확대</p>
             </article>
             <article>
-              <h3>시간표 밖의 운영 업무도 관리자에서 처리하게 했습니다.</h3>
-              <p>아임웹과 카페24의 콘텐츠 관리 방식을 참고했습니다. 로그인한 운영자는 배너, 코치 이력, 시설 사진과 FAQ를 직접 편집하고 미리 본 뒤 공개할 수 있습니다. 수강료와 체험비는 내부에서 관리하도록 분리하고 사용설명서도 만들었습니다.</p>
-              <details class="af-more">
-                <summary>관리자 홈페이지 편집 예시 보기</summary>
-                <div class="af-sample">
-                  <strong>홈페이지 편집 <small>시연용 예시</small></strong>
-                  <div class="af-edit">
-                    <div>홈　/　메인 배너<br /><b>더 높은 곳을 향한 출발점</b><br />PC 이미지 · 모바일 이미지<br />임시 저장 → 미리보기 → 공개</div>
-                    <img src="assets/images/away/wide.jpg" width="1425" height="669" loading="lazy" alt="홈 배너 미리보기" />
-                  </div>
-                </div>
-              </details>
-            </article>
-            <article>
-              <h3>채팅방으로 이동한 횟수와 실제 상담 건수를 구분했습니다.</h3>
-              <p>기간별 방문자 수, 페이지별 방문자와 조회 수, 과정별 문의 클릭을 대시보드에 연결했습니다. 과정 선택과 채팅방 이동을 따로 기록하고 관리자와 미리보기 접속은 제외했습니다.</p>
+              <div class="af-step">07　출시 후 개선 지표</div>
+              <h3>문의 클릭과 채팅방 이동을 따로 집계했습니다.</h3>
+              <p>회원이 어느 단계에서 멈추는지 살펴볼 수 있도록 기간별 방문자 수, 페이지별 조회 수와 과정별 문의 행동을 대시보드에 담았습니다. 관리자와 미리보기 접속은 제외했습니다.</p>
               <div class="af-funnel">
                 <div><b>웹에서 측정</b>방문 → 수업 탐색 → 문의 클릭 → 채팅방 이동</div>
                 <div><b>센터에서 별도 확인</b>실제 상담 → 수강 등록</div>
               </div>
+              <p>과정 선택에 비해 채팅방 이동이 적다면 문구 복사와 이동 안내부터 점검할 계획입니다. <strong>실제 상담과 수강 등록은 센터 기록으로 따로 확인해야 합니다.</strong></p>
               <details class="af-more">
                 <summary>방문 통계 대시보드 예시 보기</summary>
                 <div class="af-sample">
@@ -3762,20 +3779,32 @@
                 </div>
               </details>
             </article>
+          </div>
+        </div>
+        <div class="wrap spread">
+          <div>
+            <h2>운영 규칙을<br />검수 기준으로<span>.</span></h2>
+            <p class="af-note">ChatGPT · Codex</p>
+            <p class="af-summary">운영자가 바꿀 수 있는 값과 그때 회원에게 보일 결과를 먼저 짝지었습니다. 이 기준에 따라 생성형 AI로 구현한 화면을 PC와 모바일에서 검수했습니다.</p>
+          </div>
+          <div>
             <article>
-              <h3>지역과 과정으로 검색할 수 있도록 9개 페이지를 정리했습니다.</h3>
-              <p>영등포·문래·당산과 여성·남성·유소년의 검색 의도를 조합해 제목, 설명과 대표 제목(H1)을 구분했습니다. 독립 도메인과 HTTPS를 연결하고 네이버 서치어드바이저와 Google Search Console에 등록했습니다.</p>
-              <p class="af-source">검색 공개 대상 9개 페이지 · Open Graph, 대표 URL, 구조화 데이터, sitemap.xml, robots.txt 적용</p>
+              <div class="af-step">08　생성형 AI 활용과 QA</div>
+              <h3>가려진 수업이 있을 때만 ‘수업 더 보기’를 표시했습니다.</h3>
+              <p>ChatGPT와 Codex를 활용해 프론트엔드와 백엔드를 직접 구현했습니다. 모바일에서 시간표를 확인하다 보니 화면 아래에도 수업이 있다는 걸 알아차리기 어려웠습니다.</p>
+              <p>수업 수가 같아도 화면 높이에 따라 보이는 범위가 달라집니다. 그래서 <strong>화면 아래에 가려진 일정이 있는지</strong>를 안내 표시 기준으로 삼았습니다. 하단 문의 버튼이 마지막 수업을 가리지 않도록 여백도 조정했습니다.</p>
+            </article>
+            <article>
+              <div class="af-step">09　배포 결과와 회고</div>
+              <h3>세 과정의 시간표와 상담을 연결한 서비스를 공개했습니다.</h3>
+              <p>독립 도메인에 HTTPS를 적용하고 홈페이지와 관리자 시스템을 배포했습니다. 영등포·문래·당산과 여성·남성·유소년 과정의 검색 의도에 맞춰 공개 페이지 9개의 제목과 설명을 구분하고 네이버 서치어드바이저와 Google Search Console에 등록했습니다.</p>
               <div class="af-links">
                 <a href="https://awayfutbol.com/classes" target="_blank" rel="noopener noreferrer">수업 찾기 ↗</a>
                 <a href="https://awayfutbol.com/coach" target="_blank" rel="noopener noreferrer">코치진 ↗</a>
                 <a href="https://awayfutbol.com/rental" target="_blank" rel="noopener noreferrer">풋살장 대관 ↗</a>
                 <a href="https://awayfutbol.com/faq" target="_blank" rel="noopener noreferrer">FAQ ↗</a>
               </div>
-            </article>
-            <article>
-              <h3>이번 달 시간표가 비어 있을 때까지 확인해야 했습니다.</h3>
-              <p>생성형 AI로 첫 화면은 빠르게 만들 수 있었습니다. 하지만 다음 달에 공개할 수업이 하나도 없다면, 지난달 수업을 숨기고 어떤 안내를 남길지는 제가 정해야 했습니다. 운영자가 바꿀 수 있는 값과 그때 회원에게 보일 결과를 한 쌍으로 정의하니, 구현한 기능을 어디까지 검증해야 하는지도 분명해졌습니다.</p>
+              <p class="af-insight"><strong>시간표가 비어 있는 날도 검수 대상입니다.</strong> ‘저장한 일정이 보이는가’만 확인하면 이전 수업이 잘못 노출되는 경우를 놓칩니다. 이 프로젝트를 통해 운영자가 아무것도 등록하지 않았을 때 회원이 무엇을 할 수 있는지도 검수 기준에 넣게 됐습니다.</p>
             </article>
           </div>
         </div>

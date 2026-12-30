@@ -50,9 +50,51 @@
 .af-flow i { font-style: normal; color: #60758f; }
 .af-flow strong, .af-funnel b { color: #3057b5; }
 .af-funnel div + div b { color: #505765; }
+/* Keep the operating rules visible alongside the example from the exercise. */
+.away .spread h2, .away .spread h3 { text-wrap: balance; }
+.away .spread + .spread { margin-top: clamp(42px,6vw,92px); padding-top: clamp(42px,6vw,92px); border-top: 1px solid var(--line); }
+.af-step { margin: 0 0 10px; font-size: .92rem; line-height: 1.45; color: var(--blue); font-weight: 730; }
+.af-summary + .af-summary { margin-top: 14px; }
+.af-summary strong { color: var(--ink); }
+.af-path div { flex-direction: column; }
+.af-change-table {
+  width: 100%;
+  margin-top: 22px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  color: var(--ink);
+  font-size: clamp(.91rem,1.14vw,1.06rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+.af-change-table caption { text-align: left; padding-bottom: 10px; color: var(--quiet); font-size: .9rem; }
+.af-change-table col:first-child { width: 23%; }
+.af-change-table :is(th,td) { padding: 13px 14px; border-bottom: 1px solid var(--line); }
+.af-change-table thead { background: #263958; color: white; }
+.af-change-table thead th:first-child { border-top-left-radius: 10px; }
+.af-change-table thead th:last-child { border-top-right-radius: 10px; background: var(--accent); }
+.af-change-table tbody { background: white; }
+.af-change-table td { color: var(--quiet); }
+.af-change-table td:last-child { background: #efebfa; color: #3d3064; font-weight: 650; }
+.af-change-table td span { white-space: nowrap; }
+.away .spread article > .af-insight { margin-top: 22px; padding-left: 19px; border-left: 3px solid #aea1d4; }
+.af-insight strong { display: block; margin-bottom: 6px; }
+@media (max-width: 850px) {
+  .away .spread { gap: 32px; }
+  .af-path div { flex-direction: row; }
+}
+@media (max-width: 540px) {
+  .af-change-table { font-size: clamp(.77rem,3.45vw,.94rem); }
+  .af-change-table :is(th,td) { padding: 11px 5px; }
+  .af-change-table col:first-child { width: 24%; }
+  .af-change-table tbody tr:nth-child(2) td span { display: block; }
+  .af-step { font-size: .87rem; }
+}
+
 .af-more { margin-top: 16px; }
 .af-more summary { color: var(--blue); padding: 12px 0; font-weight: 670; cursor: pointer; }
-.af-rules { display: grid; grid-template-columns: max-content 1fr; gap: 14px 24px; line-height: 1.65; padding-block: 12px; }
+.af-rules { display: grid; grid-template-columns: max-content 1fr; gap: 14px 24px; line-height: 1.65; margin-top: 20px; padding: 22px; background: white; border-radius: 12px; }
 .af-rules dt { font-weight: 680; }
 .af-rules dd { color: var(--quiet); }
 .af-gallery { margin: 25px 0 6px; display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
@@ -188,7 +230,7 @@
   .af-flow div, .af-funnel div { gap: 5px 7px; font-size: .9rem; }
   .af-flow b, .af-funnel b { width: 100%; }
   .af-edit { grid-template-columns: 1fr; }
-  .af-rules { grid-template-columns: 1fr; gap: 4px; }
+  .af-rules { grid-template-columns: 1fr; gap: 4px; padding: 10px 16px 16px; }
   .af-rules dt { margin-top: 8px; }
   .af-views button { min-height: 46px; }
 }
