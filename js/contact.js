@@ -270,7 +270,7 @@ function initCoffeeChat(url) {
     if (!page || window.scrollY < Math.min(640, height * 0.85)) return false;
     const end = page.querySelector(".pitch-end") || get("footer");
     if (end.getBoundingClientRect().top <= height) return false;
-    const demo = page.querySelector(".sim");
+    const demo = page.querySelector(".sim, #away-demo");
     if (demo && demo.getBoundingClientRect().bottom > 0) return false;
     return true;
   }

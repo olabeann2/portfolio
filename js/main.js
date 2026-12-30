@@ -1,6 +1,6 @@
-import { bindPreviews } from "./projects.js?v=f71ca9c5";
-import { initDemos } from "./demos/index.js?v=11ec8b63";
-import { initNavigation } from "./navigation.js?v=ae267ed2";
+import { bindPreviews } from "./projects.js?v=7eb94628";
+import { initDemos } from "./demos/index.js?v=0246bb69";
+import { initNavigation } from "./navigation.js?v=fb79ea63";
 import { bindFolderReplay } from "./cover.js?v=a444e275";
 import { initProfile, initProfileLikes } from "./profile.js?v=d310377c";
 

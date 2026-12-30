@@ -2,7 +2,7 @@
 
 > **사용자 불편을 사업 기회로 바꿉니다.**
 
-교육, 결제, 예약, 커머스, 커뮤니티 서비스를 기획해 온 PM·서비스 기획자 임다빈입니다. 사용자 조사와 문제 정의에서 시작해 MVP 설계, 화면·운영 정책, 개발 협업, QA, 출시 및 성과 검증까지 제품의 전 과정을 경험했습니다. 프로토타입을 직접 제작해 이해관계자의 합의를 이끌고, 사업 기회와 제품 요구사항을 구체화합니다.
+교육, 결제, 예약, 커머스, 커뮤니티 서비스를 기획해 온 PM·서비스 기획자 임다빈입니다. 사용자 조사와 문제 정의에서 시작해 MVP 설계, 화면·운영 정책, 개발 협업, QA, 출시 및 성과 검증까지 제품의 전 과정을 경험했습니다. 직접 만든 프로토타입으로 이해관계자의 합의를 이끌고, 생성형 AI를 활용해 서비스 기획부터 구현, 배포 및 운영까지 직접 수행합니다.
 
 **[웹 포트폴리오](https://dabin-lim.com/) · [임다빈 소개](https://dabin-lim.com/#profile) · [포트폴리오 PDF (12쪽)](assets/docs/dabin-lim-portfolio.pdf) · [채용 제안](https://dabin-lim.com/#contact)**
 
@@ -19,9 +19,9 @@
 
 **사용자 조사, 기획 판단, 출시 및 검증 결과**를 프로젝트별로 정리했습니다.
 
-- **[임다빈 소개](https://dabin-lim.com/#profile)** — 대표 프로젝트 5건과 역량별 기획 사례, 프로필 사진 아래 좋아요
-- **[전체 프로젝트 10건](https://dabin-lim.com/#work)** — 문제 정의, 기획 의사결정, 담당 역할, 결과 및 기획 자료
-- **10개 인터랙티브 시연 + 1개 실제 앱 영상** — 프로젝트별 화면과 사용자 흐름 체험
+- **[임다빈 소개](https://dabin-lim.com/#profile)** — 대표 프로젝트 6건과 역량별 기획 사례, 프로필 사진 아래 좋아요
+- **[전체 프로젝트 11건](https://dabin-lim.com/#work)** — 문제 정의, 기획 의사결정, 담당 역할, 결과 및 기획 자료
+- **11개 인터랙티브 시연 + 1개 실제 앱 영상** — 프로젝트별 화면과 사용자 흐름 체험
 - **[기획 산출물 12건](https://dabin-lim.com/#methods)** — 화면 설계, 운영 정책, QA 및 검증·분석 자료를 유형별로 탐색
 - **[경력과 학력](https://dabin-lim.com/#about)** — 회사별 역할과 기간, 전공 및 재학 정보, [수상 내역](https://dabin-lim.com/#awards)
 - **[채용 제안](https://dabin-lim.com/#contact) 및 커피챗** — 프로젝트 상세에서 관련 프로젝트를 포함해 문의할 수 있는 양식과 카카오톡 연결
@@ -33,6 +33,7 @@
 | [렛츠런플레이](https://dabin-lim.com/#pony) · 예약 | 예약·결제 프로토타입 제작 및 고객사 제안 | 온라인 예약 시스템 수주 · 굿즈 스토어 후속 수주 |
 | [잼핏](https://dabin-lim.com/#jamfit) · 커뮤니티와 게임 | 동행 프로필 검색 개편, 웹 문제풀이를 스토리형 게임으로 확장 | 개편 후 메인 직후 동행 목록 조회 78.37% · [방구석 방탈출](https://dabin-lim.com/#jamfit-game) 5개 에피소드, 50문제 출시 |
 | [모두의 식물](https://dabin-lim.com/#plants) · AI | 50·60대 초보자를 위한 AI 사진 진단과 식물별 관리 기록 | 앱 내 사진 진단 이용 빈도 1위 · 누적 가입자 1,342명(2026.09) |
+| [AWAY FÚTBOL](https://dabin-lim.com/#away) · 외부 프로젝트 | 수업 원본 하나로 시간표와 과정별 문의를 연결 | 생성형 AI를 활용한 [홈페이지](https://awayfutbol.com/) 및 관리자 시스템 구현·배포 |
 | [노하우집](https://dabin-lim.com/#knowhow) · 콘텐츠 | 초기 수강생 확보를 위한 크리에이터 제휴 및 강의 판매 구조 설계 | 크리에이터 8명 계약 · 강사 누적 정산액 600만 원 초과 |
 | [요니로그](https://dabin-lim.com/#yonilog) · 영상 소개팅 | 셋로그 이용 추이에서 직접 제안한 일상 영상 소개팅, 상호 호감 후 프로필 공개 | 2026.12.24 기획 완료 · 출시 예정 |
 | [NAMANE Pay](https://dabin-lim.com/#namane) · 결제 | 앱 설치·가입·잔액 상태별 결제 예외 흐름 설계 | 화면설계서 및 관리자 정책에 결제 순서 반영 |
@@ -49,9 +50,9 @@
 
 ### 체험 바로가기
 
-[렛츠런플레이](https://dabin-lim.com/#pony-demo) · [잼핏 동행 찾기](https://dabin-lim.com/#jamfit-demo) · [잼핏 방구석 방탈출](https://web.zamfit.kr/zamfit-escape) · [모두의 식물](https://dabin-lim.com/#plants-demo) · [요니로그](https://dabin-lim.com/#yonilog-demo) · [노하우집](https://dabin-lim.com/#knowhow-demo) · [Egrit](https://dabin-lim.com/#egrit-demo) · [NAMANE Pay](https://dabin-lim.com/#namane-demo) · [말마프렌즈](https://dabin-lim.com/#store-demo) · [릴트립](https://dabin-lim.com/#reeltrip-demo) · [승승야구](https://dabin-lim.com/#baseball-demo)
+[렛츠런플레이](https://dabin-lim.com/#pony-demo) · [잼핏 동행 찾기](https://dabin-lim.com/#jamfit-demo) · [잼핏 방구석 방탈출](https://web.zamfit.kr/zamfit-escape) · [모두의 식물](https://dabin-lim.com/#plants-demo) · [AWAY FÚTBOL 시간표 관리](https://dabin-lim.com/#away-demo) · [요니로그](https://dabin-lim.com/#yonilog-demo) · [노하우집](https://dabin-lim.com/#knowhow-demo) · [Egrit](https://dabin-lim.com/#egrit-demo) · [NAMANE Pay](https://dabin-lim.com/#namane-demo) · [말마프렌즈](https://dabin-lim.com/#store-demo) · [릴트립](https://dabin-lim.com/#reeltrip-demo) · [승승야구](https://dabin-lim.com/#baseball-demo)
 
-체험은 브라우저 안에서 예시 데이터로 동작합니다. 실제 결제, 예약, 채팅 전송이나 외부 영상 분석은 발생하지 않습니다. 승승야구의 경기 결과와 AI 요약도 예시이며, 입력한 경기 기록은 새로고침하면 사라집니다.
+체험은 브라우저 안에서 예시 데이터로 동작합니다. AWAY FÚTBOL은 외부 프로젝트로 회사의 신규 출시 5개와 구분합니다. 관리자 체험은 운영 계정이나 데이터베이스에 연결하지 않으며 다음 달로 전환한 모습을 미리 볼 수 있습니다. 실제 결제, 예약, 채팅 전송이나 외부 영상 분석은 발생하지 않습니다. 승승야구의 경기 결과와 AI 요약도 예시이며, 입력한 경기 기록은 새로고침하면 사라집니다.
 
 ## 웹 포트폴리오 설계
 
@@ -59,7 +60,7 @@
 
 | 설계 목적 | 적용한 방식 |
 | --- | --- |
-| 빠른 탐색 | 소개 화면에서 대표 사례 5건 탐색, PDF 저장, 프로젝트 목록에서 시연 바로가기, 전체 기획 자료 유형별 필터 |
+| 빠른 탐색 | 소개 화면에서 대표 사례 6건 탐색, PDF 저장, 프로젝트 목록에서 시연 바로가기, 전체 기획 자료 유형별 필터 |
 | 정책을 직접 이해 | 회차 선택과 검표, 동행 탐색과 채팅, 식물 검색과 등록, 강의 재생과 전자책 열람 등 서비스별 주요 흐름 재현 |
 | 탐색 맥락 유지 | 브라우저 뒤로 가기, 목록 복귀 시 스크롤·필터·키보드 초점 복원 |
 | 자료 가독성 | 화면설계서 이미지 확대·축소, 이전·다음 자료 전환 |

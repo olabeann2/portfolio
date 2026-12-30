@@ -1,8 +1,8 @@
 import { initAwards } from "./awards.js?v=35d63b41";
 import { $, $$, flash } from "./dom.js";
-import { names, shortName, preview } from "./projects.js?v=f71ca9c5";
-import { createViewer } from "./viewer.js?v=abd86c62";
-import { initContact } from "./contact.js?v=9b68f647";
+import { names, shortName, preview } from "./projects.js?v=7eb94628";
+import { createViewer } from "./viewer.js?v=3e518ad7";
+import { initContact } from "./contact.js?v=bb9508be";
 
 export function initNavigation() {
   const selectProject = initContact();
@@ -106,7 +106,15 @@ export function initNavigation() {
         [byID(page.id + "-process"), sectionNav[2]],
         [byID(page.id + "-evidence"), sectionNav[3]],
       ];
-      const together = matchMedia("(min-width:851px)").matches;
+      // AWAY pairs a full-width editor with its preview after the planning section.
+      const separate = page.id === "away";
+      if (separate) {
+        [currentSections[1], currentSections[2]] = [currentSections[2], currentSections[1]];
+        if (sectionNav[2].nextElementSibling !== sectionNav[1]) sectionNav[2].after(sectionNav[1]);
+      } else if (sectionNav[1].nextElementSibling !== sectionNav[2]) {
+        sectionNav[2].before(sectionNav[1]);
+      }
+      const together = !separate && matchMedia("(min-width:851px)").matches;
       if (isJamfit) currentSections.push([byID("jamfit-game"), gameLink]);
       if (together || isJamfit) currentSections.splice(1, 1);
       sectionNav[1].hidden = together || isJamfit;

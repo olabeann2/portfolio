@@ -1,5 +1,5 @@
 import { $, $$ } from "./dom.js";
-import { shortName } from "./projects.js?v=f71ca9c5";
+import { shortName } from "./projects.js?v=7eb94628";
 export function createViewer(remember) {
   const dlg = $("dialog"),
     canvas = $(".zoom");

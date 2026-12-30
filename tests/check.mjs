@@ -46,7 +46,7 @@ const projects = [...html.matchAll(/data-choice="([\w-]+)"/g)].map((match) => ma
 const shortcuts = [...html.matchAll(/class="demo-shortcut" href="#([\w-]+)-demo"/g)];
 assert.deepEqual(
   shortcuts.map((match) => match[1]),
-  projects.slice(0, 3),
+  projects.slice(0, 4),
 );
 const pdfPath = "assets/docs/dabin-lim-portfolio.pdf";
 const pdfBytes = readFileSync(join(root, pdfPath));
@@ -64,6 +64,13 @@ for (const name of projects) {
   assert(html.includes('id="' + name + '-stage" data-type="' + name + '"'), "Missing demo " + name);
   const { default: render } = await import("../js/demos/" + name + ".js");
   const initial = render({});
+  if (name === "away") {
+    assert.match(initial, /data-af-editor/);
+    assert.match(initial, /data-af-preview/);
+    assert.doesNotMatch(initial, /undefined|NaN/);
+    await import("./away.mjs");
+    continue;
+  }
   assert.match(initial, /class="m-app/);
   assert.match(initial, name === "baseball" ? /data-daily-baseball/ : /data-set=/);
   assert.doesNotMatch(initial, /undefined|NaN/);
@@ -94,8 +101,8 @@ assert.equal(html.match(/class="profile-like"/g)?.length, 1);
 assert.match(intro, /class="like-count">…<\/span>/);
 assert.match(intro, /class="like-info"/);
 assert.match(intro, /href="#selected-work"[\s\S]+id="selected-work"[\s\S]+href="#work"/);
-assert.equal(intro.match(/class="result-value"/g)?.length, 5);
-assert.equal(intro.match(/<details class="profile-story">/g)?.length, 5);
+assert.equal(intro.match(/class="result-value"/g)?.length, 6);
+assert.equal(intro.match(/<details class="profile-story">/g)?.length, 6);
 assert.match(intro, /aria-controls="stories"[\s\S]+id="stories"/);
 const letter = intro.match(/<section id="gpt-says" class="reflection"[\s\S]*?<\/section>/)?.[0];
 assert.ok(letter, "Missing GPT says");
@@ -104,7 +111,7 @@ assert.match(letter, /함께 일할수록 더 좋은 동료가 되어가는 사�
 assert.doesNotMatch(intro.replace(letter, ""), /GPT says|다빈님은/);
 assert.deepEqual(
   [...intro.matchAll(/<li>\s*<a href="#([a-z]+)">/g)].map((match) => match[1]),
-  projects.slice(0, 5),
+  projects.slice(0, 6),
 );
 assert.match(html, /프로필 검색과 채팅을 통한[\s\S]*?동행 모집 방식 개편/);
 assert.doesNotMatch(html.slice(0, html.indexOf('id="jamfit-evidence"')), /3\.24%|0\.96%/);
@@ -135,8 +142,8 @@ assert.equal(new Set(destinations.map((id) => names[id])).size, destinations.len
 assert.match(read("js/profile.js"), /rpc\("portfolio_profile_like"/);
 
 // Every project can be entered directly by hash on mobile.
-assert.equal(projects.length, 10);
-assert.deepEqual(projects.slice(0, 5), ["pony", "jamfit", "plants", "knowhow", "yonilog"]);
+assert.equal(projects.length, 11);
+assert.deepEqual(projects.slice(0, 6), ["pony", "jamfit", "plants", "away", "knowhow", "yonilog"]);
 const { default: yonilog } = await import("../js/demos/yonilog.js");
 for (const [view, file] of ["complete", "feed", "matched", "result", "today"].entries()) {
   assert(yonilog({ view }).includes("yonilog/" + file + ".jpg"));
