@@ -112,3 +112,32 @@ assert.doesNotMatch(client(cms),/나의 첫 풋살/);
 tour.published = {...tour.work};
 assert.match(client(render(demo,tour)),/away-indoor.webp.*나의 첫 풋살/s);
 assert.doesNotMatch(client(render(createSchedule(),createTour())),/나의 첫 풋살/);
+
+// The staff workflow uses a fresh in-memory sample, separate from the public site.
+const {reviewExamples, reviewStatus, visibleExamples, pointOnPhoto, saveOpinion} =
+  await import("../js/demos/away-review.js");
+const examples = reviewExamples();
+const item = examples[0];
+const before = visibleExamples(examples, false).length;
+assert.equal(reviewStatus(item), "");
+assert.equal(visibleExamples(examples, true).length, before + 1);
+const position = pointOnPhoto({left:10,top:20,width:300,height:400},85,320);
+assert.deepEqual(position, {x:.25, y:.75});
+assert.deepEqual(pointOnPhoto({left:5,top:10,width:150,height:200},42.5,160), position);
+assert.deepEqual(pointOnPhoto({left:5,top:10,width:150,height:200},1,240), {x:0,y:1});
+assert.equal(saveOpinion(item,null,"사진"), false);
+assert.equal(saveOpinion(item,position,"  "), false);
+assert.ok(saveOpinion(item,position,"  시간을 강조해 주세요.  "));
+assert.equal(reviewStatus(item), "수정 요청");
+assert.deepEqual(item.notes[0], {...position,text:"시간을 강조해 주세요."});
+assert.deepEqual(item.titles, reviewExamples()[0].titles);
+assert.equal(reviewStatus(reviewExamples()[0]), "");
+item.posted = true;
+assert.equal(reviewStatus(item), "게시 완료");
+assert.equal(visibleExamples(examples,false).length, before-1);
+assert.equal(visibleExamples(examples,true)[0], item);
+assert.equal(saveOpinion(item,position,"변경"), false);
+item.posted = false;
+assert.equal(reviewStatus(item), "수정 요청");
+const reviewCode = readFileSync(new URL("../js/demos/away-review.js",import.meta.url),"utf8");
+assert.doesNotMatch(reviewCode,/innerHTML|fetch\(|XMLHttpRequest|https?:|localStorage|sessionStorage|clipboard|sendBeacon|supabase|\.submit\(|window\.open\(/i);

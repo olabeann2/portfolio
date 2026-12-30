@@ -46,8 +46,10 @@
     <link rel="stylesheet" href="css/awards.css?v=2aab192e" />
     <link rel="stylesheet" href="css/scrap-link.css" />
     <link rel="stylesheet" href="css/away.css?v=efdb273b" />
+    <link rel="stylesheet" href="css/away-review.css?v=d908f7ca" />
     <noscript><link rel="stylesheet" href="css/noscript.css?v=df8967a6" /></noscript>
     <script type="module" src="js/main.js?v=a277e6e9"></script>
+    <script type="module" src="js/demos/away-review.js?v=bf7a9ba3"></script>
   </head>
   <body class="portfolio">
     <a class="skip" href="#profile" data-skip>본문으로 이동</a>
@@ -3616,11 +3618,12 @@
           <p>서울 영등포의 축구·풋살 트레이닝 센터를 위해 지역 검색과 인스타그램 콘텐츠를 홈페이지에 연결했습니다. <strong>고객이 고른 수업 정보가 상담까지 이어지고, 운영자가 직접 홈페이지를 바꿀 수 있도록</strong> 설계했습니다.</p>
           <dl>
             <dt>기간</dt><dd>2026.12 ~ 현재 · 외부 프로젝트</dd>
-            <dt>역할</dt><dd>서비스 기획 총괄, UX/UI·운영 정책 설계, 생성형 AI를 활용한 구현과 QA, 배포</dd>
-            <dt>결과</dt><dd><b>홈페이지·관리자 시스템 배포 · 3개 과정 상담 연동</b></dd>
+            <dt>역할</dt><dd>고객 요구사항 분석, 문제 정의, 서비스 기획 총괄, UX/UI·운영 정책 설계, AI 활용 개발, QA 및 배포</dd>
+            <dt>결과</dt><dd><b>홈페이지·관리자 시스템·콘텐츠 검수실 배포 · 3개 과정 상담 연동</b></dd>
           </dl>
           <div class="jumps">
             <a class="try-link" href="#away-demo">수업 문의·운영 체험하기 <span aria-hidden="true">↓</span></a>
+            <a href="#away-review">콘텐츠 검수 체험 <span aria-hidden="true">↓</span></a>
             <a href="https://awayfutbol.com/" target="_blank" rel="noopener noreferrer">실제 서비스 보기 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -3743,6 +3746,101 @@
         <p class="af-disclaimer">예시 데이터로 만든 체험입니다. 실제 문의나 신청은 전송되지 않으며 운영 홈페이지는 변경되지 않습니다.</p>
       </section>
       <section class="section" id="away-evidence" data-role="evidence">
+        <div class="wrap spread" id="away-review">
+          <div>
+            <div class="af-step">05　콘텐츠 검수실 구축</div>
+            <h2>고객이 방문하는 홈페이지부터 직원이 사용하는 업무 시스템까지 설계했습니다.</h2>
+            <p class="af-note">홈페이지 구축 중에 받은 추가 요청</p>
+            <p class="af-summary">대표와 제작 담당자는 카카오톡으로 이미지와 캡션을 주고받았습니다. 대화에 묻힌 원본과 최종본을 찾기 어려워지자 대표가 전용 저장소를 요청했습니다.</p>
+            <p class="af-summary">파일만 저장하면 수정 이유를 찾으러 다시 대화방을 열어야 합니다. 그래서 <strong>게시물 하나에 이미지, 캡션, 참고 영상과 수정 이력</strong>을 묶었습니다.</p>
+            <div class="rv-screens">
+              <figure>
+                <button class="enlarge" aria-haspopup="dialog" aria-label="콘텐츠 목록 확대">
+                  <img src="assets/images/away/review-list.svg" width="390" height="718" loading="lazy" alt="검수실 게시물 표지와 수정 요청, 게시 완료 표시" />
+                </button>
+                <figcaption>콘텐츠 목록</figcaption>
+              </figure>
+              <figure>
+                <button class="enlarge" aria-haspopup="dialog" aria-label="사진 핀 의견 확대">
+                  <img src="assets/images/away/review-pin.svg" width="390" height="718" loading="lazy" alt="원데이 클래스 안내 이미지의 수업 시간에 핀으로 남긴 의견" />
+                </button>
+                <figcaption>핀 피드백</figcaption>
+              </figure>
+              <figure>
+                <button class="enlarge" aria-haspopup="dialog" aria-label="이전 버전 비교 확대">
+                  <img src="assets/images/away/review-compare.svg" width="390" height="718" loading="lazy" alt="이전 버전과 여성 풋살 문구를 추가한 수정본 비교, 게시용 캡션 복사" />
+                </button>
+                <figcaption>수정본 비교</figcaption>
+              </figure>
+            </div>
+            <p class="rv-legend">검수실 화면 · 예시 데이터 · 눌러서 확대</p>
+          </div>
+          <div>
+            <article>
+              <h3 class="af-pair"><span>말로 설명하던 수정 위치</span> <span><span class="af-arrow">→</span> 이미지 위에 핀으로 표시</span></h3>
+              <p>모바일에서 사진을 보면서 의견을 쓸 수 있도록 입력창을 사진 바로 아래에 뒀습니다. 별도 승인 단계와 버튼을 덜어내고, <strong>대표가 의견을 남기면 ‘수정 요청’이 자동으로 표시</strong>되도록 했습니다.</p>
+              <section id="away-review-demo" aria-label="콘텐츠 검수실 미니 체험">
+                <div class="af-modes" role="group" aria-label="콘텐츠 검수 화면 선택">
+                  <button type="button" data-review-view="list" aria-pressed="false">콘텐츠 목록</button>
+                  <button type="button" data-review-view="pin" aria-pressed="true">이미지 피드백</button>
+                  <button type="button" data-review-view="pair" aria-pressed="false">수정본 비교</button>
+                </div>
+                <div class="rv-shell">
+                  <div class="rv-top">
+                    <strong>콘텐츠 검수실</strong>
+                    <button type="button" data-rv-reset aria-label="검수 체험 초기화">
+                      <svg class="ui-icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons/ui.svg#reset" /></svg>초기화
+                    </button>
+                  </div>
+                  <div data-review-panel="list" hidden>
+                    <div class="rv-filters">
+                      <label><input type="checkbox" data-rv-include />게시 완료 포함</label>
+                      <span>표지를 눌러 검수해 보세요.</span>
+                    </div>
+                    <div class="rv-grid"></div>
+                  </div>
+                  <div data-review-panel="pin">
+                    <div class="rv-stage">
+                      <div class="rv-picture">
+                        <button type="button" class="rv-target" aria-label="이미지에 핀 찍기" aria-describedby="rv-help"></button>
+                        <div class="rv-pins"></div>
+                        <span class="rv-draft" hidden></span>
+                      </div>
+                    </div>
+                    <div class="rv-input">
+                      <div class="rv-row"><strong data-rv-title></strong><span class="rv-tag" data-rv-status hidden></span></div>
+                      <p class="rv-help" id="rv-help">이미지에서 수정할 곳을 누르고 의견을 남겨 보세요.</p>
+                      <div class="rv-thread"></div>
+                      <div class="rv-compose">
+                        <textarea maxlength="240" rows="2" aria-label="이미지 수정 의견" autocomplete="off" spellcheck="false" placeholder="수정 의견을 입력해 주세요."></textarea>
+                        <button type="button" class="rv-send" disabled>등록</button>
+                      </div>
+                      <div class="rv-actions">
+                        <button type="button" data-rv-sample>예시 의견 넣기</button>
+                        <button type="button" data-rv-clear hidden>위치 해제</button>
+                      </div>
+                      <button type="button" data-rv-compare>이전 버전 비교 <span aria-hidden="true">→</span></button>
+                    </div>
+                  </div>
+                  <div data-review-panel="pair" hidden>
+                    <div class="rv-pair"></div>
+                    <div class="rv-pair-text">
+                      <strong>이전 버전의 수정 요청</strong>
+                      <p data-rv-change></p>
+                      <div class="rv-row">
+                        <button type="button" data-rv-return>최신본에 의견 남기기</button>
+                        <button type="button" data-rv-post>게시 완료로 변경</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="rv-notice" role="status"></div>
+                <p class="af-disclaimer">예시 게시물로 진행하는 체험입니다. 입력한 의견은 외부로 전송되지 않습니다.</p>
+              </section>
+              <p class="af-insight"><strong>최종본 확인부터 게시 준비까지 한곳에서</strong>이전 버전과 수정본을 나란히 비교한 뒤 같은 화면에서 원본을 저장하고 캡션을 복사하도록 설계했습니다. 게시를 마친 글은 기본 목록에서 숨기고, 필터를 켜면 다시 볼 수 있게 했습니다.</p>
+            </article>
+          </div>
+        </div>
         <div class="wrap spread">
           <div>
             <h2>고객 행동 분석과<br />사용성 검증</h2>
@@ -3751,7 +3849,7 @@
           </div>
           <div>
             <article>
-              <div class="af-step">05　고객 행동 측정</div>
+              <div class="af-step">06　고객 행동 측정</div>
               <h3 class="af-pair"><span>클릭 수만으로 알 수 없는 이탈 지점</span> <span><span class="af-arrow">→</span> 문의 클릭·채팅방 이동 분리 집계</span></h3>
               <p>기간별 방문자 수와 페이지별 조회 수, 과정별 문의 행동을 대시보드에 담았습니다. 운영자가 홈페이지를 편집하거나 미리 본 기록은 집계에서 제외했습니다.</p>
               <div class="af-funnel">
@@ -3775,7 +3873,7 @@
               </details>
             </article>
             <article>
-              <div class="af-step">06　생성형 AI 활용과 검증</div>
+              <div class="af-step">07　생성형 AI 활용과 검증</div>
               <h3 class="af-pair"><span>화면 아래 가려진 수업</span> <span><span class="af-arrow">→</span> 화면 높이에 따라 ‘수업 더 보기’ 표시</span></h3>
               <p>ChatGPT와 Codex를 활용해 홈페이지와 관리자 시스템의 프론트엔드와 백엔드를 직접 구현했습니다. PC와 모바일에서 검수해 보니 같은 수업도 화면 높이에 따라 보이는 범위가 달랐습니다.</p>
               <p>그래서 아래에 숨은 일정이 있을 때만 ‘수업 더 보기’를 표시하고, 고정 문의 버튼이 마지막 수업을 가리지 않게 여백을 조정했습니다. 독립 도메인과 HTTPS를 연결해 배포하고 운영자가 반복해서 쓸 작업은 사용설명서에 정리했습니다.</p>
