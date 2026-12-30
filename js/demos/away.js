@@ -153,18 +153,19 @@ export function inquiry(s) {
   const row = (s.preview === "draft" ? s.saved[1] : s.preview === "next" ? s.scheduled : s.saved[0])?.[s.team];
   const shown = row?.visible;
   const when = shown ? dayTime(row) : "희망 시간대";
-  const request = !shown ? "상담" : row.closed ? "대기 문의" : "체험 문의";
+  const request = !shown ? "희망 시간대 상담" : row.closed ? "대기 문의" : "체험 문의";
   if (s.team === 2) {
     if (shown && row.closed) return "";
     return `<h3 id="af-dialog-title">유소년 보호자 신청 예시</h3>
-      <p>${shown ? when : "가능한 수업 시간을 문의합니다."}</p>
+      <p>${shown ? when : "희망 시간대 상담"}</p>
       ${select("grade","학년",["미취학","초등 2학년","초등 5학년","중등"].map(x=>[x,x]),"초등 2학년")}
       ${select("goal","희망 훈련",["기본기","드리블","실전 경기"].map(x=>[x,x]),"드리블")}
       ${!shown ? select("wish","희망 시간",["평일 오후","주말 오전"].map(x=>[x,x]),"주말 오전") : ""}
       ${btn("review","신청 내용 확인")}`;
   }
   return `<h3 id="af-dialog-title">${teams[s.team]} 수업 · ${request}</h3>
-    <p>${teams[s.team]} 과정 ${when} ${shown ? "수업 " : ""}${request}드립니다.</p>
+    <p>${teams[s.team]} 과정 ${shown ? when + " 수업 " + request + "드립니다." :
+      "평일 저녁이나 주말에 참여할 수 있는 수업이 있을까요?"}</p>
     <small>실제 서비스에서는 문구를 복사한 뒤 선택한 과정의 카카오톡 채팅방으로 이동합니다.</small>
     ${btn("close","확인")}`;
 }

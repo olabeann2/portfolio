@@ -150,7 +150,7 @@
 .af-feedback { font-size: .9rem; color: #37344d; margin-top: 16px; }
 .af-feedback span { display: block; font-size: .84rem; line-height: 1.6; }
 .af-back { display: none; }
-.af-dialog { width: min(92vw,398px); height: auto; max-height: 88dvh; overflow-y: auto; color: #14141b; }
+.af-dialog { width: min(92vw,398px); height: fit-content; max-height: 88dvh; border-radius: 18px; overflow-y: auto; color: #14141b; }
 .af-pop { padding: 12px 23px 24px; }
 .af-pop small { display: block; color: #555865; line-height: 1.6; }
 .af-pop h3 { font-size: 1.35rem; margin: 13px 0 18px; }
@@ -203,7 +203,7 @@
   .af-lab .simhead h2 { font-size: clamp(1.06rem,4.73vw,1.41rem); }
   .af-lab .simhead { gap: 4px; }
   .af-column { padding: 16px 14px; }
-  .af-actions { padding-right: 48px; }
+  .af-actions { padding-right: 20px; }
   .af-top h3 { font-size: 1.05rem; }
   .af-screen { padding-inline: 10px; }
   .af-sample { padding: 15px; font-size: .88rem; }
@@ -236,9 +236,21 @@
   .af-column { padding-block: 16px; }
   .af-lab .simhead h2 { font-size: 1.55rem; }
   .af-lab .simhead h2 br { display: none; }
-  .af-lab .simhead h2 { white-space: normal; }
+
   .af-caption { margin: 7px 0 14px; }
   .af-fields, .af-flags { margin-top: 13px; }
   [data-af-editor] .af-top, .af-views { margin: 4px 0; }
   .af-feedback { margin-top: 8px; }
+}
+@media (min-width: 761px) and (max-height: 690px) {
+  #away-demo { scroll-margin-top: -4.7vw; padding-top: 5vw; }
+  .af-grid .af-column { padding-block: 11px; }
+  .af-grid .af-tabs { margin-top: 4px; }
+  .af-grid .af-progress { margin-top: 10px; }
+  .af-lab .simhead h2 { font-size: 1.37rem; }
+  .af-caption { margin: 0 0 10px; }
+}
+@media (max-width: 760px) {
+  .af-flow span, .af-flow strong { white-space: nowrap; }
+  .af-flow div { gap: 3px 5px; }
 }
