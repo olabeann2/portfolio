@@ -54,9 +54,11 @@ const pdfVersion = createHash("sha256").update(pdfBytes).digest("hex").slice(0, 
 const pdfHref = pdfPath + "?v=" + pdfVersion;
 assert.equal(refs.filter((ref) => ref === pdfHref).length, 3, "All PDF links should serve the current file");
 assert.ok(html.includes(`class="cover-pdf" href="${pdfHref}" download=`));
+assert.equal(html.match(/download="임다빈_PM_포트폴리오_v64\.pdf"/g)?.length, 3, "Stale PDF filename");
 const pdfSize = (pdfBytes.length / 1e6).toFixed(1);
+assert.ok(html.includes(`전체 포트폴리오 PDF 저장, 14쪽, ${pdfSize} 메가바이트`));
 for (const source of [html, read("js/navigation.js")]) {
-  assert.ok(source.includes(`12쪽 · ${pdfSize} MB`), "Stale portfolio download description");
+  assert.ok(source.includes(`14쪽 · ${pdfSize} MB`), "Stale portfolio download description");
 }
 for (const name of projects) {
   for (const suffix of ["", "-demo", "-process", "-evidence"])
