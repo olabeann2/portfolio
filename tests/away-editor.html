@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWAY 편집 체험 회귀 테스트</title>
+<base href="../">
+<style>
+  body { margin: 0; font: 16px system-ui, sans-serif; }
+  #checks { display:flex; flex-wrap:wrap; gap:16px; padding:12px; }
+  iframe { border:1px solid #ddd; display:block; margin-top:8px; }
+</style>
+<body>
+<div id="checks"></div>
+<template id="case">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/demos.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/away.css">
+  <link rel="stylesheet" href="css/away-review.css">
+  <header hidden></header>
+  <main class="away detail">
+    <a href="#away-edit" hidden></a>
+    <section id="away-demo" class="wrap af-lab" data-role="demo">
+      <div class="simhead" id="away-edit"><h2>수업 문의부터 홈페이지 운영까지</h2>
+      <button id="away-reset" data-role="reset">초기화</button></div>
+      <div id="away-stage" data-type="away" data-role="stage"></div>
+    </section>
+  </main>
+</template>
+<script type="module">
+  // Render only the local demo. No site analytics, likes, forms or editor credentials.
+  const checks = document.querySelector("#checks");
+  if (window === parent) {
+    for (const width of [320,390,768,1440]) {
+      const row = document.createElement("div");
+      const label = document.createElement("b");
+      const view = document.createElement("iframe");
+      label.textContent = width+"px …";
+      view.title = "편집 체험 "+width;
+      view.width = width;
+      view.height = width < 760 ? 844 : 920;
+      view.src = location.pathname + "?width=" + width + "#away-edit";
+      view.onload = () => {
+        const body = view.contentDocument?.body;
+        const sync = () => { label.textContent = width+"px · "+(body?.dataset.result || "진행 중"); };
+        sync();
+        if (body) new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:["data-result"]});
+      };
+      row.append(label,view);
+      checks.append(row);
+    }
+  } else if (location.hash === "#away-edit") {
+    const {default:away} = await import(new URL("js/demos/away.js",document.baseURI));
+    checks.replaceWith(document.querySelector("#case").content.cloneNode(true));
+    await Promise.all([...document.querySelectorAll('link[rel=stylesheet]')].map(el=>el.sheet ? null : new Promise(resolve=>{
+      el.onload=el.onerror=resolve;
+    })));
+    const assertions=[];
+    try {
+     const q = s=>document.querySelector(s);
+     const host = q("#away-demo"), stage = q("#away-stage");
+     away.mount(stage,host);
+     const check=(v,label)=>{ if(!v)throw Error(label);assertions.push(label); };
+     const op=(name,key)=>stage.querySelector('[data-af="'+name+'"]'+(key==null?'':'[data-key="'+key+'"]'));
+     const action=(name,key)=>{ const el=op(name,key); if(!el||!el.getClientRects().length||el.disabled)throw Error(name+" "+key+" not available"); el.click(); };
+     const field=name=>q(".af-settings [name='"+name+"']");
+     const fill=(name,value)=>{
+       const f=field(name);
+       f.value=value;
+       f.dispatchEvent(new Event("input",{bubbles:true}));
+     };
+     const bounds=label=>{
+       const items=[document.documentElement,...stage.querySelectorAll(".af-pick, .af-canvas, .af-settings, .af-edit-grid, .af-hero-edit, .af-setting-body, .af-classes, .af-feed-button, .af-tools")].filter(e=>e.clientWidth&&e.scrollWidth-e.clientWidth>1);
+       check(!items.length,label+" overflow "+items.map(e=>e.className+" "+e.scrollWidth+" > "+e.clientWidth));
+     };
+     check(op("mode",1).getAttribute("aria-pressed")==="true","direct route");
+     bounds("initial");
+     action("pick","title");
+     check(document.activeElement===field("title"),"title focus");
+     fill("title",'긴에이비씨abcdefghijklmn012345678912345');
+     bounds("long title");
+     fill("title"," ");
+     check(op("publish").disabled&&op("draft").disabled&&op('inspect').disabled,"empty disabled");
+     fill("title",'이번 주 첫 수업 <em>"');
+     check(!q(".af-heading em")&&q(".af-heading b").textContent==='이번 주 첫 수업 <em>"',"escaped");
+     action("pick","sub");check(document.activeElement===field("sub"),"sub focus");
+     fill("sub","같이 뛰어요");
+     action("pick","image"); check(document.activeElement===op("photo",0),"photo focus");
+     action("photo",1);check(q(".af-bg img").src.includes("away-indoor"),"image");
+     action("draft"); action("mode",0);
+     check(!q(".af-customer").textContent.includes("이번 주 첫 수업"),"unpublished");
+     action("mode",1);action("revert");check(!field("title").value.includes("이번 주"),"revert");
+     action("restore");check(field("title").value.includes("이번 주"),"restore");
+     for(const i of [0,1,2]) {
+       const k="course"+i;
+       action("pick",k);check(document.activeElement===field(k),k+" focus");
+       fill(k,"2027년 새 클래스 "+i);
+       check(q('[data-home="'+k+'"]').textContent.includes("새 클래스"),k+" preview");
+     }
+     action("pick","news");field("news").click();check(q(".af-feed").hidden,"hide news");
+     action("inspect");check(q(".af-settings").hidden&&q(".af-canvas").inert,"clean");bounds("preview");
+     action("inspect");action("publish");action("see-home");
+     check(q(".af-customer").textContent.includes('이번 주 첫 수업 <em>"')&&!op("news")&&q(".af-customer img").src.includes("away-indoor"),"publish");
+     for(const i of [0,1,2]) { action("course",i);check(q(".af-course-line").textContent.endsWith("클래스 "+i),"published intro "+i); }
+     action("mode",2);action("closed",1);action("save");
+     action("mode",0);check(op("ask").textContent.includes("대기 문의"),"schedule link");
+     action("mode",1);
+     q("#away-reset").click();check(field("title").value==="더 높은 곳을 향한 출발점","reset");
+     bounds("after reset");
+     document.body.dataset.result="OK "+assertions.length+" w"+innerWidth;
+    } catch (ex) {document.body.dataset.result="FAIL "+ ex.message;}
+    window.scrollTo(0,0);
+  }
+</script>
+</body>
+</html>

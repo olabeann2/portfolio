@@ -190,10 +190,11 @@ const banners = ["away-field.webp", "away-indoor.webp"];
 const cover = (i) => "assets/images/away/" + banners[i];
 const plain = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const defaultHome = () => ({ title: "더 높은 곳을 향한 출발점", sub: "A World Awaits Beyond", image: 0, news: true });
+const defaultHome = () => ({ title: "더 높은 곳을 향한 출발점", sub: "A World Awaits You.", image: 0, news: true,
+  ...Object.fromEntries(blurbs.map((line,i)=>["course"+i,line])) });
 export function createTour() {
   return { page: 0, team: 0, selection: -1, sent: null, published: defaultHome(),
-    draft: defaultHome(), work: defaultHome(), notice: "" };
+    draft: defaultHome(), work: defaultHome(), field: "title", notice: "" };
 }
 const extra = [
   { day: 3, time: "20:00", length: 90, closed: true },
@@ -237,6 +238,7 @@ function customer(s,t) {
       <div class="af-tabs" role="group" aria-label="수업 과정">
         ${courses.map((c,i)=>toggle("course",c,i,t.team)).join("")}
       </div>
+      <p class="af-course-line">${plain(t.published["course"+t.team])}</p>
       <div class="af-options" role="group" aria-label="수업 시간">
         ${rows.map((row,i)=>toggle("slot",`<span>${weekdays[row.day]}</span><b>${dayTime(row).slice(4)}</b><em>${row.closed?"마감":"모집 중"}</em><i aria-hidden="true">✓</i>`,i,t.selection)).join("") ||
           '<div class="af-empty">이번 달 공개 수업이 없습니다.<span>희망 시간대를 알려 주세요.</span></div>'}
@@ -260,36 +262,74 @@ function customer(s,t) {
     </div>
   </div>`;
 }
-function bannerPanel(t) {
+// The mock site and its controls share one in-memory working copy.
+const pencil = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4"/></svg>';
+const blurbs = ["기본기를 다지는 첫걸음", "경기를 읽는 팀 훈련", "스스로 판단하는 플레이"];
+const homeSections = {
+  title: "배너 제목", sub: "소개 문구", image: "배너 사진", news: "AWAY NEWS",
+  ...Object.fromEntries(courses.map((name,i) => ["course"+i, name + " 소개"])),
+};
+const photoNames = ["야외 구장", "실내 구장"];
+function pick(t, field, html, cls) {
+  return btn("pick",html,`class="af-pick ${cls}" data-key="${field}" aria-label="${homeSections[field]} 편집" aria-controls="af-settings" aria-pressed="${t.field===field}"`);
+}
+function homeCanvas(t) {
   const w = t.work;
-  return `<div class="af-grid af-edit-grid">
-    <div class="af-column">
-      <div class="af-kicker">홈페이지 편집 <span>관리자</span></div>
-      <div class="af-photos" role="group" aria-label="배너 사진">
-        ${["야외 구장","실내 구장"].map((v,i)=>toggle("photo",`<img src="${cover(i)}" loading="lazy" alt="" />${v}`,i,w.image)).join("")}
-      </div>
-      <label>배너 제목<input name="title" maxlength="34" value="${plain(w.title)}" /></label>
-      <label>소개 문구<input name="sub" maxlength="48" value="${plain(w.sub)}" /></label>
-      <label class="af-check"><input type="checkbox" name="news" ${w.news ? "checked" : ""} />AWAY NEWS 표시</label>
-      <div class="af-actions">${btn("draft","임시 저장")}${btn("publish","체험에 공개",'class="af-save"')}</div>
-      <div class="af-tools">${btn("restore","임시본 불러오기",'class="af-inline"')}${btn("revert","공개본 불러오기",'class="af-inline"')}</div>
+  return `<div class="af-homeview" tabindex="-1" role="group" aria-label="홈페이지 미리보기">
+    <div class="af-editbar">
+      <b data-af-guide>편집할 곳을 누르세요</b>
+      ${btn("inspect","미리보기",'class="af-inspect"')}
     </div>
-    <div class="af-column af-homeview" tabindex="-1">
-      <div class="af-kicker">홈페이지 미리보기 <span data-af-version></span></div>
-      <div class="af-device">
-        <div class="af-brand">AWAY FÚTBOL <small>홈</small></div>
-        ${mast(w)}
-        <div class="af-homecourses"><b>CLASSES</b><div>유소년 축구　 남성 풋살　 여성 풋살</div></div>
-        <img loading="lazy" src="assets/images/away/news.jpg" class="af-feed" alt="AWAY NEWS 게시물" width="1316" height="634" ${w.news?"":"hidden"} />
+    <div class="af-canvas">
+      <div class="af-brand">AWAY FÚTBOL <small>홈</small></div>
+      <div class="af-hero-edit">
+        ${pick(t,"image",`<img loading="lazy" alt="" src="${cover(w.image)}" width="1921" height="819" /><span>${pencil} 사진 변경</span>`,"af-bg")}
+        ${pick(t,"title",`<b data-home="title">${plain(w.title)}</b>${pencil}`,"af-heading")}
+        ${pick(t,"sub",`<span data-home="sub">${plain(w.sub)}</span>${pencil}`,"af-sub")}
       </div>
-      <div class="af-copy-note" role="status"></div>
-      ${btn("see-home","공개한 배너로 수업 문의 체험하기 →",'class="af-inline"')}
+      <div class="af-classes">
+        ${[2,0,1].map(i=>pick(t,"course"+i,`<b>${courses[i]} ${pencil}</b><span data-home="course${i}">${plain(w["course"+i])}</span>`,"af-class")).join("")}
+      </div>
+      ${pick(t,"news",`<img loading="lazy" src="assets/images/away/news.jpg" class="af-feed" alt="AWAY NEWS 게시물" width="1316" height="634" ${w.news?"":"hidden"} />
+        <span class="af-feed-label" ${w.news?"hidden":""}>AWAY NEWS · 숨김</span>${pencil}`,"af-feed-button")}
     </div>
   </div>`;
 }
+function homeFields(t) {
+  const w = t.work, key = t.field;
+  const textInput = (name,limit) => `<label>${homeSections[name]}<input name="${name}" maxlength="${limit}" autocomplete="off" value="${plain(w[name])}" /></label>`;
+  if (key === "news") return `<h3>센터 소식</h3>
+    <label class="af-check"><input type="checkbox" name="news" ${w.news?"checked":""} />AWAY NEWS 표시</label>
+    <p>소식을 숨기면 수업 문의 화면의 AWAY NEWS 버튼도 사라집니다.</p>`;
+  if (key.startsWith("course")) return `<h3>과정 소개</h3>${textInput(key,28)}
+    <p>해당 과정을 선택한 고객에게 보이는 한 줄 소개입니다.</p>`;
+  return `<h3>메인 배너</h3>
+    <div class="af-photos" role="group" aria-label="배너 사진">
+      ${photoNames.map((name,i)=>toggle("photo",`<img src="${cover(i)}" loading="lazy" alt="" />${name}`,i,w.image)).join("")}
+    </div>
+    ${textInput("title",34)}
+    ${textInput("sub",48)}`;
+}
+function bannerPanel(t) {
+  return `<div class="af-grid af-edit-grid">
+    ${homeCanvas(t)}
+    <div class="af-settings" id="af-settings" tabindex="-1" role="group" aria-label="선택한 항목 편집">
+      <div class="af-kicker">홈페이지 편집 <span data-af-version></span></div>
+      <div class="af-setting-body">${homeFields(t)}</div>
+      <div class="af-actions">
+        ${btn("draft","임시 저장")}${btn("publish","체험에 공개",'class="af-save"')}
+      </div>
+      <div class="af-copy-note" role="status"></div>
+      <div class="af-tools">${btn("restore","임시본 불러오기",'class="af-inline"')}${btn("revert","공개본 불러오기",'class="af-inline"')}</div>
+      ${btn("see-home","수업 문의 화면에서 확인 →",'class="af-inline"')}
+      ${btn("back-home","↑ 홈페이지로 돌아가기",'class="af-return"')}
+    </div>
+  </div>`;
+}
+
 const prompts = [
   "과정과 시간을 골라 문의해 보세요. 시간을 고르기 전에는 배너의 ‘문의’로 상담을 시작할 수 있습니다.",
-  "사진과 문구를 바꾸고 ‘체험에 공개’를 누르면 수업 문의 화면에도 새 배너가 표시됩니다.",
+  "홈페이지에서 사진, 문구, 과정 소개를 직접 눌러 보세요. ‘체험에 공개’를 누르면 수업 문의 화면에서도 확인할 수 있어요.",
   "모집 상태를 ‘마감’으로 바꾸고 저장해 보세요. 성인은 대기 문의로, 유소년은 마감 안내로 바뀝니다.",
 ];
 export default function away(state = {}, t = createTour()) {
@@ -327,23 +367,50 @@ away.mount = function mount(stage, host) {
     pane(0).innerHTML = customer(state,tour);
   }
   function updateHome() {
-    const p = pane(1);
-    const w = tour.work;
-    const draft = same(w,tour.draft);
-    const published = same(w,tour.published);
-    const image = p.querySelector(".af-mast img");
+    const p = pane(1), w = tour.work;
+    const draft = same(w,tour.draft), published = same(w,tour.published);
+    const image = p.querySelector(".af-bg img");
     if (image.getAttribute("src") !== cover(w.image)) image.src = cover(w.image);
-    p.querySelector(".af-mast b").textContent = w.title;
-    p.querySelector(".af-mast span").textContent = w.sub;
+    for (const el of p.querySelectorAll("[data-home]")) {
+      const key = el.dataset.home;
+      el.textContent = w[key].trim() || (key === "sub" ? "소개 문구 넣기" : homeSections[key] + " 입력");
+      el.closest("button").classList.toggle("af-empty-sub", key==="sub" && !w.sub.trim());
+    }
+    for (const el of p.querySelectorAll("[data-af=pick]"))
+      el.setAttribute("aria-pressed",String(el.dataset.key === tour.field));
     p.querySelector(".af-feed").hidden = !w.news;
+    p.querySelector(".af-feed-label").hidden = w.news;
+    p.querySelector(".af-feed-button").classList.toggle("af-no-feed",!w.news);
     p.querySelector("[data-af-version]").textContent = published ? "체험 공개본" : draft ? "임시본" : "편집 중";
-    const invalid = !w.title.trim();
-    target("publish").disabled = invalid;
-    target("draft").disabled = invalid;
-    p.querySelector(".af-copy-note").textContent = invalid ? "배너 제목을 입력하세요." :
-      tour.notice || (published ? "수업 문의 화면에 표시 중인 배너입니다." : "아직 고객에게는 기존 배너가 보입니다.");
+    const missing = ["title","course0","course1","course2"].find(k=>!w[k].trim());
+    target("publish").disabled = target("draft").disabled = target("inspect").disabled = !!missing;
+    p.querySelector(".af-copy-note").textContent = missing ? homeSections[missing] + " 항목을 입력해 주세요." :
+      tour.notice || (published ? "수업 문의 화면에 공개된 내용입니다." : "미리보기에만 반영됐어요. 공개하면 수업 문의 화면에도 표시됩니다.");
   }
-  function switchPage(index) {
+  function inspect(on) {
+    const p = pane(1);
+    p.querySelector(".af-edit-grid").classList.toggle("af-inspecting",on);
+    p.querySelector(".af-settings").hidden = on;
+    p.querySelector(".af-canvas").inert = on;
+    p.querySelector("[data-af-guide]").textContent = on ? "고객 화면 미리보기" : "편집할 곳을 누르세요";
+    target("inspect").textContent = on ? "이 페이지 편집" : "미리보기";
+    focus(target("inspect"));
+  }
+  function pickField(key) {
+    tour.field = key;
+    const p = pane(1), fields = p.querySelector(".af-setting-body");
+    fields.innerHTML = homeFields(tour);
+    updateHome();
+    const field = key === "image" ? target("photo",tour.work.image) : fields.querySelector('[name="'+key+'"]');
+    const block = p.querySelector(".af-settings");
+    focus(field);
+    if (field.type === "text") field.select();
+    const rect = block.getBoundingClientRect();
+    if (matchMedia("(max-width:760px)").matches || rect.top < document.querySelector("header").offsetHeight || rect.top > innerHeight*.5)
+      block.scrollIntoView({block:"start",behavior:"instant"});
+  }
+
+  function switchPage(index, navigate = true) {
     tour.page = index;
     for (let i=0;i<scenes.length;i++) {
       pane(i).hidden = i !== index;
@@ -352,6 +419,7 @@ away.mount = function mount(stage, host) {
     scope(".af-caption").textContent = prompts[index];
     if (index === 0) redrawCustomer();
     if (index === 1) updateHome();
+    if (!navigate) return;
     focus(target("mode",index));
     const modes = scope(".af-modes");
     const rect = modes.getBoundingClientRect();
@@ -422,7 +490,11 @@ away.mount = function mount(stage, host) {
       selectCourse(tour.team);
       reveal(target("course",tour.team));
     }
+    if (op === "pick") return pickField(key);
+    if (op === "inspect") return inspect(!scope(".af-settings").hidden);
+    if (op === "back-home") return reveal(scope(".af-homeview"));
     if (op === "photo") {
+      tour.field = "image";
       tour.work.image = +key;
       tour.notice = "";
       for (const option of pane(1).querySelectorAll("[data-af=photo]"))
@@ -436,8 +508,7 @@ away.mount = function mount(stage, host) {
       else tour.draft = {...tour.work};
       tour.notice = message;
       updateHome();
-      const view = scope(".af-homeview");
-      if (matchMedia("(max-width:760px)").matches) reveal(view);
+      if (isPublic) redrawCustomer();
     }
     if (op === "restore" || op === "revert") {
       tour.work = {...(op === "restore" ? tour.draft : tour.published)};
@@ -451,6 +522,7 @@ away.mount = function mount(stage, host) {
   stage.addEventListener("input",(event)=>{
     const field = event.target;
     if (!field.matches(".af-edit-grid input")) return;
+    tour.field = field.name;
     tour.work[field.name] = field.type === "checkbox" ? field.checked : field.value;
     tour.notice = "";
     updateHome();
@@ -459,15 +531,26 @@ away.mount = function mount(stage, host) {
   function reset() {
     if (dialog.open) dialog.close();
     reviewCustomer = false;
+    const editing = tour ? tour.page === 1 : location.hash === "#away-edit";
     tour = createTour();
+    if (editing) tour.page = 1;
     state = createSchedule();
     stage.innerHTML = away(state,tour);
     updateHome();
   }
   reset();
+  // Keep the original inquiry link and add a direct route from the planning example.
+  function openEditor() {
+    if (tour.page !== 1) switchPage(1,false);
+    if (scope(".af-settings").hidden) inspect(false);
+  }
+  host.closest("main").querySelector('a[href="#away-edit"]').addEventListener("click",e=>{
+    if (!e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) openEditor();
+  });
+  window.addEventListener("hashchange",()=>{ if (location.hash==="#away-edit") openEditor(); });
   host.querySelector("[data-role=reset]").addEventListener("click", () => {
     reset();
-    scope(".af-caption").textContent = "세 가지 체험을 초기화했습니다. " + prompts[0];
+    scope(".af-caption").textContent = "세 가지 체험을 초기화했습니다. " + prompts[tour.page];
   });
   function edit(field, value) {
     working(state)[field] = value;

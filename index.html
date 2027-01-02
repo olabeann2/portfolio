@@ -45,10 +45,10 @@
     <link rel="stylesheet" href="css/profile.css?v=6099fca0" />
     <link rel="stylesheet" href="css/awards.css?v=2aab192e" />
     <link rel="stylesheet" href="css/scrap-link.css" />
-    <link rel="stylesheet" href="css/away.css?v=efdb273b" />
+    <link rel="stylesheet" href="css/away.css?v=2d9eafa0" />
     <link rel="stylesheet" href="css/away-review.css?v=d908f7ca" />
     <noscript><link rel="stylesheet" href="css/noscript.css?v=df8967a6" /></noscript>
-    <script type="module" src="js/main.js?v=b0e3787e"></script>
+    <script type="module" src="js/main.js?v=b8c2c219"></script>
     <script type="module" src="js/demos/away-review.js?v=bf7a9ba3"></script>
   </head>
   <body class="portfolio">
@@ -575,7 +575,7 @@
               <span class="toggle" aria-hidden="true"></span>
             </summary>
             <div class="case-text">
-              <p>고객이 고른 수업을 상담할 때 다시 설명하지 않도록 과정과 시간이 담긴 문의 문구를 설계했습니다. ChatGPT와 Codex로 홈페이지와 관리자 시스템을 구현하고, 운영자가 바꾼 내용이 고객의 수업 선택과 문의에 반영되는지 검수했습니다.</p>
+              <p>ChatGPT와 Codex로 홈페이지와 관리자 시스템을 구현했습니다. 고객이 선택한 과정과 시간을 문의 문구에 담고, 운영자는 홈페이지 미리보기에서 바꾸고 싶은 사진이나 문구를 눌러 바로 편집할 수 있도록 설계했습니다.</p>
               <a class="text-link" href="#away-demo">수업 문의와 홈페이지 편집 체험
                 <svg class="line-icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24">
                   <use href="assets/icons/ui.svg#forward" />
@@ -3655,9 +3655,10 @@
             </article>
             <article>
               <div class="af-step">04　운영자 도구 설계</div>
-              <h3 class="af-pair"><span>홈페이지 수정 때마다 개발 요청</span> <span><span class="af-arrow">→</span> 운영자가 직접 편집·공개</span></h3>
-              <p>운영자가 수정할 곳을 빨리 찾도록 홈페이지와 관리자 메뉴를 같은 순서로 배치했습니다. 배너 이미지와 문구, 코치 이력, 시설 사진, FAQ는 <strong>임시 저장과 미리보기</strong>를 거쳐 공개할 수 있습니다.</p>
-              <p>운영자가 모집을 마감하면 성인은 대기 문의로 바뀌고 유소년은 신청이 중단됩니다. 이번 달 수업이 없을 때는 지난달 일정 대신 희망 시간을 묻습니다. 운영자가 바꾼 값에 따라 회원에게 어떤 선택지를 보여줄지 정했습니다.</p>
+              <h3 class="af-pair"><span>관리자 메뉴에서 수정할 항목 찾기</span> <span><span class="af-arrow">→</span> 홈페이지에서 수정할 곳을 눌러 바로 편집</span></h3>
+              <p>홈 화면의 사진 한 장을 바꾸려면 ‘메인 배너’와 ‘과정 소개’ 중 어느 메뉴를 열어야 할까요? 운영자는 메뉴 이름보다 <strong>바꾸려는 사진이 어디에 보이는지</strong> 더 잘 알 거라고 판단했습니다.</p>
+              <p>홈페이지 미리보기에서 <strong>사진이나 문구를 누르면 해당 항목의 편집창이 열리도록</strong> 설계했습니다. 수정한 내용은 임시 저장하고, 고객에게 어떻게 보일지 확인한 뒤 공개할 수 있습니다.</p>
+              <div class="af-links"><a href="#away-edit">홈페이지 직접 편집해 보기 ↓</a></div>
               <details class="af-more">
                 <summary>월별 일정과 모집 상태에 따른 운영 정책 보기</summary>
               <dl class="af-rules">
@@ -3674,7 +3675,7 @@
         </div>
       </section>
       <section id="away-demo" class="wrap af-lab" data-role="demo" aria-labelledby="af-question">
-        <div class="simhead">
+        <div class="simhead" id="away-edit">
           <h2 id="af-question">수업 문의부터 홈페이지 운영까지</h2>
           <button type="button" id="away-reset" data-role="reset" aria-label="체험 초기화">
             <svg class="ui-icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/icons/ui.svg#reset" /></svg>초기화
@@ -3691,7 +3692,7 @@
             <p class="af-note">홈페이지 구축 중에 받은 추가 요청</p>
             <p class="af-summary">대표와 제작 담당자는 카카오톡으로 이미지와 캡션을 주고받았습니다. 대화에 묻힌 원본과 최종본을 찾기 어려워지자 대표가 전용 저장소를 요청했습니다.</p>
             <p class="af-summary">파일만 저장하면 수정 이유를 찾으러 다시 대화방을 열어야 합니다. 그래서 <strong>게시물 하나에 이미지, 캡션, 참고 영상과 수정 이력</strong>을 묶었습니다.</p>
-            <p class="af-summary">수업 일정과 게시물을 한 계정으로 관리할 수 있도록 별도 검수실을 관리자 페이지의 <strong>‘콘텐츠 관리’ 메뉴</strong>에 통합했습니다. 기존 게시물과 이전 버전도 함께 옮겼습니다.</p>
+            <p class="af-summary">홈페이지 편집과 게시물 검수를 한 계정으로 할 수 있도록 별도 검수실을 관리자 페이지의 <strong>‘콘텐츠 관리’ 메뉴</strong>에 통합했습니다. 기존 게시물과 이전 버전도 함께 옮겼습니다.</p>
             <div class="rv-screens">
               <figure>
                 <button class="enlarge" aria-haspopup="dialog" aria-label="콘텐츠 목록 확대">

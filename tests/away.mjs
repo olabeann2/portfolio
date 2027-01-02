@@ -141,3 +141,28 @@ item.posted = false;
 assert.equal(reviewStatus(item), "수정 요청");
 const reviewCode = readFileSync(new URL("../js/demos/away-review.js",import.meta.url),"utf8");
 assert.doesNotMatch(reviewCode,/innerHTML|fetch\(|XMLHttpRequest|https?:|localStorage|sessionStorage|clipboard|sendBeacon|supabase|\.submit\(|window\.open\(/i);
+
+// Editing an area changes just the working copy until the user publishes it.
+const home = createTour();
+home.page = 1;
+const controls = () => render(createSchedule(), home).split('data-af-pane="1"')[1].split('data-af-pane="2"')[0];
+for (const key of ["title","sub","image","course0","course1","course2","news"]) {
+  home.field = key;
+  const panel = controls();
+  assert.ok(panel.includes('data-af="pick" class="af-pick '));
+  assert.match(panel,new RegExp('data-key="'+key+'" aria-label="[^"]+ 편집" aria-controls="af-settings" aria-pressed="true"'));
+  if (key !== "image") assert.ok(panel.includes('name="'+key+'"'));
+}
+assert.match(controls(),/data-af="inspect"/);
+assert.match(controls(),/data-af="restore"/);
+home.field = "course2";
+home.work.course2 = '볼과 함께 <시작> "테스트"';
+const beforePublish = render(demo,home);
+assert.ok(!beforePublish.includes("<시작>"));
+assert.match(controls(),/볼과 함께 &lt;시작&gt; &quot;테스트&quot;/);
+home.team = 2;
+assert.doesNotMatch(client(render(demo, home)),/볼과 함께/);
+home.published = {...home.work};
+assert.match(client(render(demo, home)),/볼과 함께 &lt;시작&gt;/);
+home.team = 0;
+assert.doesNotMatch(client(render(demo, home)),/볼과 함께/);
