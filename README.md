@@ -22,7 +22,7 @@
 - **[임다빈 소개](https://dabin-lim.com/#profile)** — 대표 프로젝트 6건과 역량별 기획 사례, 프로필 사진 아래 좋아요
 - **[전체 프로젝트 11건](https://dabin-lim.com/#work)** — 문제 정의, 기획 의사결정, 담당 역할, 결과 및 기획 자료
 - **11개 인터랙티브 시연 + 1개 실제 앱 영상** — 프로젝트별 화면과 사용자 흐름 체험
-- **[기획 산출물 12건](https://dabin-lim.com/#methods)** — 화면 설계, 운영 정책, QA 및 검증·분석 자료를 유형별로 탐색
+- **[기획 산출물 19건](https://dabin-lim.com/#methods)** — 화면 설계, 운영 정책, QA 및 검증·분석 자료를 유형별로 탐색
 - **[경력과 학력](https://dabin-lim.com/#about)** — 회사별 역할과 기간, 전공 및 재학 정보, [수상 내역](https://dabin-lim.com/#awards)
 - **[채용 제안](https://dabin-lim.com/#contact) 및 커피챗** — 프로젝트 상세에서 관련 프로젝트를 포함해 문의할 수 있는 양식과 카카오톡 연결
 

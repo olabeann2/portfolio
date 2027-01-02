@@ -149,6 +149,27 @@ for (const id of destinations) {
 assert.equal(new Set(destinations.map((id) => names[id])).size, destinations.length);
 assert.match(read("js/profile.js"), /rpc\("portfolio_profile_like"/);
 
+// The catalog opens internal case studies, including the route to the external prototype.
+const methods = html.split('id="methods"')[1].split("</main>")[0];
+const materials = methods.split('id="method-list"')[1];
+const rows = [...materials.matchAll(/<a href="#([\w-]+)" data-kind="([123])">/g)];
+assert.equal(rows.length, 19);
+assert.equal(new Set(rows.map(([, id]) => id)).size, rows.length);
+assert.equal(materials.match(/<a\b/g).length, rows.length);
+assert.ok(methods.includes('role="status">전체 ' + rows.length + "건"));
+assert.deepEqual(["1", "2", "3"].map((k) => rows.filter(([, , kind]) => k === kind).length), [9, 3, 7]);
+for (const [kind, targets] of Object.entries({
+  1: ["away-edit", "away-review", "baseball-evidence", "yonilog-process"],
+  2: ["knowhow-evidence"],
+  3: ["away-analytics", "knowhow-qa", "namane-qa", "plants-calendar-feedback"],
+})) {
+  for (const id of targets) {
+    assert.ok(rows.some(([, slug, type]) => slug === id && type === kind), "Missing material " + id);
+  }
+}
+const yonilogResults = html.split('id="yonilog-evidence"')[1].split("</main>")[0];
+assert.match(yonilogResults, /class="yonilog-try" href="https:\/\//);
+
 // Every project can be entered directly by hash on mobile.
 assert.equal(projects.length, 11);
 assert.deepEqual(projects.slice(0, 6), ["pony", "jamfit", "plants", "away", "knowhow", "yonilog"]);

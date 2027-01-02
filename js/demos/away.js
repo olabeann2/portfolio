@@ -533,14 +533,16 @@ away.mount = function mount(stage, host) {
     updateHome();
   }
   reset();
-  // Keep the original inquiry link and add a direct route from the planning example.
+  // Both the materials list and the project can open the editor without a hashchange.
   function openEditor() {
     if (tour.page !== 1) switchPage(1,false);
     if (scope(".af-settings").hidden) inspect(false);
   }
-  host.closest("main").querySelector('a[href="#away-edit"]').addEventListener("click",e=>{
-    if (!e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) openEditor();
-  });
+  for (const link of document.querySelectorAll('a[href="#away-edit"]')) {
+    link.addEventListener("click",e=>{
+      if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) openEditor();
+    });
+  }
   window.addEventListener("hashchange",()=>{ if (location.hash==="#away-edit") openEditor(); });
   host.querySelector("[data-role=reset]").addEventListener("click", () => {
     reset();

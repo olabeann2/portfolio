@@ -43,7 +43,7 @@
       view.title = "편집 체험 "+width;
       view.width = width;
       view.height = width < 760 ? 844 : 920;
-      view.src = location.pathname + "?width=" + width + "&rev=3#away-edit";
+      view.src = location.pathname + "?width=" + width + "&rev=4#away-edit";
       view.onload = () => {
         const body = view.contentDocument?.body;
         const sync = () => { label.textContent = width+"px · "+(body?.dataset.result || "진행 중"); };
@@ -54,7 +54,7 @@
       checks.append(row);
     }
   } else if (location.hash === "#away-edit") {
-    const {default:away} = await import(new URL("js/demos/away.js?v=4f57949c",document.baseURI));
+    const {default:away} = await import(new URL("js/demos/away.js?v=0864821f",document.baseURI));
     checks.replaceWith(document.querySelector("#case").content.cloneNode(true));
     await Promise.all([...document.querySelectorAll('link[rel=stylesheet]')].map(el=>el.sheet ? null : new Promise(resolve=>{
       el.onload=el.onerror=resolve;

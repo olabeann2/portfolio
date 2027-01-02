@@ -10,7 +10,7 @@ import reeltrip from "./reeltrip.js?v=63bd1602";
 import egrit from "./egrit.js?v=2b17375a";
 import baseball from "./baseball.js?v=919771d1";
 
-import away from "./away.js?v=4f57949c";
+import away from "./away.js?v=0864821f";
 
 const renderers = {
   away,

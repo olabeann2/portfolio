@@ -30,7 +30,7 @@ export function initNavigation() {
       row.hidden = i !== 0 && Number(row.dataset.kind) !== i;
       if (!row.hidden) n++;
     }
-    $(".material-count").textContent = buttons[i].textContent + " " + n + "건";
+    $(".material-count").textContent = buttons[i].textContent.trim() + " " + n + "건";
   }
   $$("[data-filter]").forEach(
     (btn) =>
@@ -142,6 +142,9 @@ export function initNavigation() {
     observedHash = location.hash;
     origin = state.origin || null;
     setFilter(state.filter || 0);
+    if (origin?.area === "methods" && target.id === "knowhow-qa" && !restore) {
+      target.querySelector("details").open = true;
+    }
     for (const item of pages) {
       item.hidden = item !== page;
       if (item.hidden) for (const v of item.querySelectorAll("video")) v.pause();
