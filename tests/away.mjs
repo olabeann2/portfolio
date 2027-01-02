@@ -101,7 +101,6 @@ assert.equal(choices(demo,tour).length,0);
 assert.equal(makeRequest(demo,tour).intent, "희망 시간대 문의");
 tour.work.title = "나의 첫 풋살 <새 소식>";
 tour.work.news = false;
-tour.work.image = 1;
 tour.page = 1;
 const cms = render(demo,tour);
 assert.match(cms,/나의 첫 풋살 &lt;새 소식&gt;/);
@@ -110,7 +109,7 @@ assert.match(cms,/class="af-feed"[^>]+hidden/);
 const client = html=>html.split('data-af-pane="1"')[0];
 assert.doesNotMatch(client(cms),/나의 첫 풋살/);
 tour.published = {...tour.work};
-assert.match(client(render(demo,tour)),/away-indoor.webp.*나의 첫 풋살/s);
+assert.match(client(render(demo,tour)),/away-field\.webp.*나의 첫 풋살/s);
 assert.doesNotMatch(client(render(createSchedule(),createTour())),/나의 첫 풋살/);
 
 // The staff workflow uses a fresh in-memory sample, separate from the public site.
@@ -146,12 +145,14 @@ assert.doesNotMatch(reviewCode,/innerHTML|fetch\(|XMLHttpRequest|https?:|localSt
 const home = createTour();
 home.page = 1;
 const controls = () => render(createSchedule(), home).split('data-af-pane="1"')[1].split('data-af-pane="2"')[0];
-for (const key of ["title","sub","image","course0","course1","course2","news"]) {
+assert.doesNotMatch(controls(), /data-key="image"|data-af="photo"|af-photos|배너 사진 편집|사진 변경|away-indoor/);
+assert.match(controls(), /<div class="af-bg" aria-hidden="true"><img [^>]*away-field\.webp/);
+for (const key of ["title","sub","course0","course1","course2","news"]) {
   home.field = key;
   const panel = controls();
   assert.ok(panel.includes('data-af="pick" class="af-pick '));
   assert.match(panel,new RegExp('data-key="'+key+'" aria-label="[^"]+ 편집" aria-controls="af-settings" aria-pressed="true"'));
-  if (key !== "image") assert.ok(panel.includes('name="'+key+'"'));
+  assert.ok(panel.includes('name="'+key+'"'));
 }
 assert.match(controls(),/data-af="inspect"/);
 assert.match(controls(),/data-af="restore"/);

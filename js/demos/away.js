@@ -186,11 +186,10 @@ function timetable(state) {
 // Local-only customer and CMS examples share the same published course and banner data.
 const scenes = ["수업 문의", "홈페이지 편집", "시간표 관리"];
 const courses = ["여성 풋살", "남성 풋살", "유소년 축구"];
-const banners = ["away-field.webp", "away-indoor.webp"];
-const cover = (i) => "assets/images/away/" + banners[i];
+const cover = "assets/images/away/away-field.webp";
 const plain = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const defaultHome = () => ({ title: "더 높은 곳을 향한 출발점", sub: "A World Awaits You.", image: 0, news: true,
+const defaultHome = () => ({ title: "더 높은 곳을 향한 출발점", sub: "A World Awaits You.", news: true,
   ...Object.fromEntries(blurbs.map((line,i)=>["course"+i,line])) });
 export function createTour() {
   return { page: 0, team: 0, selection: -1, sent: null, published: defaultHome(),
@@ -219,7 +218,7 @@ export function makeRequest(s,t) {
 }
 function mast(info, bubble = false) {
   return `<div class="af-mast">
-    <img loading="lazy" alt="" src="${cover(info.image)}" width="1921" height="819" />
+    <img loading="lazy" alt="" src="${cover}" width="1921" height="819" />
     <div><b>${plain(info.title)}</b><span>${plain(info.sub)}</span>
       ${bubble && info.news ? btn("news","AWAY NEWS",'class="af-newstap" aria-haspopup="dialog"') : ""}</div>
     ${bubble ? btn("float",'<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12 2a10 9 0 0 0-8 14.5L2.5 22l6-2.5A10 9 0 1 0 12 2Z"/></svg>문의','class="af-float" aria-label="수업 문의 메뉴 열기" aria-haspopup="dialog"') : ""}
@@ -266,10 +265,9 @@ function customer(s,t) {
 const pencil = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4"/></svg>';
 const blurbs = ["기본기를 다지는 첫걸음", "경기를 읽는 팀 훈련", "스스로 판단하는 플레이"];
 const homeSections = {
-  title: "배너 제목", sub: "소개 문구", image: "배너 사진", news: "AWAY NEWS",
+  title: "배너 제목", sub: "소개 문구", news: "AWAY NEWS",
   ...Object.fromEntries(courses.map((name,i) => ["course"+i, name + " 소개"])),
 };
-const photoNames = ["야외 구장", "실내 구장"];
 function pick(t, field, html, cls) {
   return btn("pick",html,`class="af-pick ${cls}" data-key="${field}" aria-label="${homeSections[field]} 편집" aria-controls="af-settings" aria-pressed="${t.field===field}"`);
 }
@@ -284,7 +282,7 @@ function homeCanvas(t) {
     <div class="af-canvas">
       <div class="af-brand">AWAY FÚTBOL <small>홈</small></div>
       <div class="af-hero-edit">
-        ${pick(t,"image",`<img loading="lazy" alt="" src="${cover(w.image)}" width="1921" height="819" /><span>${pencil} 사진 변경</span>`,"af-bg")}
+        <div class="af-bg" aria-hidden="true"><img loading="lazy" alt="" src="${cover}" width="1921" height="819" /></div>
         ${pick(t,"title",`<b data-home="title">${plain(w.title)}</b>${pencil}`,"af-heading")}
         ${pick(t,"sub",`<span data-home="sub">${plain(w.sub)}</span>${pencil}`,"af-sub")}
       </div>
@@ -305,9 +303,6 @@ function homeFields(t) {
   if (key.startsWith("course")) return `<h3>과정 소개</h3>${textInput(key,28)}
     <p>해당 과정을 선택한 고객에게 보이는 한 줄 소개입니다.</p>`;
   return `<h3>메인 배너</h3>
-    <div class="af-photos" role="group" aria-label="배너 사진">
-      ${photoNames.map((name,i)=>toggle("photo",`<img src="${cover(i)}" loading="lazy" alt="" />${name}`,i,w.image)).join("")}
-    </div>
     ${textInput("title",34)}
     ${textInput("sub",48)}`;
 }
@@ -330,7 +325,7 @@ function bannerPanel(t) {
 
 const prompts = [
   "과정과 시간을 골라 문의해 보세요. 시간을 고르기 전에는 배너의 ‘문의’로 상담을 시작할 수 있습니다.",
-  "홈페이지에서 사진, 문구, 과정 소개를 직접 눌러 보세요. ‘체험에 공개’를 누르면 수업 문의 화면에서도 확인할 수 있어요.",
+  "배너 제목이나 소개 문구, 과정별 설명을 직접 눌러 바꿔 보세요. ‘체험에 공개’를 누르면 수업 문의 화면에서도 확인할 수 있어요.",
   "모집 상태를 ‘마감’으로 바꾸고 저장해 보세요. 성인은 대기 문의로, 유소년은 마감 안내로 바뀝니다.",
 ];
 export default function away(state = {}, t = createTour()) {
@@ -370,8 +365,6 @@ away.mount = function mount(stage, host) {
   function updateHome() {
     const p = pane(1), w = tour.work;
     const draft = same(w,tour.draft), published = same(w,tour.published);
-    const image = p.querySelector(".af-bg img");
-    if (image.getAttribute("src") !== cover(w.image)) image.src = cover(w.image);
     for (const el of p.querySelectorAll("[data-home]")) {
       const key = el.dataset.home;
       el.textContent = w[key].trim() || (key === "sub" ? "소개 문구 넣기" : homeSections[key] + " 입력");
@@ -395,7 +388,7 @@ away.mount = function mount(stage, host) {
     p.querySelector(".af-canvas").inert = on;
     const summary = p.querySelector("[data-af-summary]"), w = tour.work;
     summary.hidden = !on;
-    if (on) summary.textContent = [photoNames[w.image], w.title, w.sub,
+    if (on) summary.textContent = [w.title, w.sub,
       ...[2,0,1].map(i => courses[i] + " " + w["course"+i]), w.news ? "AWAY NEWS" : ""].filter(Boolean).join(" · ");
     p.querySelector("[data-af-guide]").textContent = on ? "고객 화면 미리보기" : "편집할 곳을 누르세요";
     target("inspect").textContent = on ? "이 페이지 편집" : "미리보기";
@@ -406,7 +399,7 @@ away.mount = function mount(stage, host) {
     const p = pane(1), fields = p.querySelector(".af-setting-body");
     fields.innerHTML = homeFields(tour);
     updateHome();
-    const field = key === "image" ? target("photo",tour.work.image) : fields.querySelector('[name="'+key+'"]');
+    const field = fields.querySelector('[name="'+key+'"]');
     const block = p.querySelector(".af-settings");
     focus(field);
     if (field.type === "text") field.select();
@@ -502,14 +495,6 @@ away.mount = function mount(stage, host) {
     if (op === "pick") return pickField(key);
     if (op === "inspect") return inspect(!scope(".af-settings").hidden);
     if (op === "back-home") return reveal(scope(".af-homeview"));
-    if (op === "photo") {
-      tour.field = "image";
-      tour.work.image = +key;
-      tour.notice = "";
-      for (const option of pane(1).querySelectorAll("[data-af=photo]"))
-        option.setAttribute("aria-pressed",String(option.dataset.key === key));
-      updateHome();
-    }
     if (op === "draft" || op === "publish") {
       const isPublic = op === "publish";
       const message = isPublic ? "체험에 공개했습니다. 수업 문의 탭에서 확인해 보세요." : "임시 저장했습니다. 공개 중인 홈페이지는 유지됩니다.";

@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/navigation.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/away.css?v=532de311">
+  <link rel="stylesheet" href="css/away.css?v=b1ede149">
   <link rel="stylesheet" href="css/away-review.css">
   <header hidden></header>
   <main class="away detail">
@@ -43,7 +43,7 @@
       view.title = "편집 체험 "+width;
       view.width = width;
       view.height = width < 760 ? 844 : 920;
-      view.src = location.pathname + "?width=" + width + "&rev=2#away-edit";
+      view.src = location.pathname + "?width=" + width + "&rev=3#away-edit";
       view.onload = () => {
         const body = view.contentDocument?.body;
         const sync = () => { label.textContent = width+"px · "+(body?.dataset.result || "진행 중"); };
@@ -54,7 +54,7 @@
       checks.append(row);
     }
   } else if (location.hash === "#away-edit") {
-    const {default:away} = await import(new URL("js/demos/away.js?v=b24249b1",document.baseURI));
+    const {default:away} = await import(new URL("js/demos/away.js?v=4f57949c",document.baseURI));
     checks.replaceWith(document.querySelector("#case").content.cloneNode(true));
     await Promise.all([...document.querySelectorAll('link[rel=stylesheet]')].map(el=>el.sheet ? null : new Promise(resolve=>{
       el.onload=el.onerror=resolve;
@@ -89,8 +89,8 @@
      check(!q(".af-heading em")&&q(".af-heading b").textContent==='이번 주 첫 수업 <em>"',"escaped");
      action("pick","sub");check(document.activeElement===field("sub"),"sub focus");
      fill("sub","같이 뛰어요");
-     action("pick","image"); check(document.activeElement===op("photo",0),"photo focus");
-     action("photo",1);check(q(".af-bg img").src.includes("away-indoor"),"image");
+     check(!op("pick","image") && !op("photo") && !q(".af-photos"),"no photo controls");
+     check(!q(".af-bg img").closest("button") && getComputedStyle(q(".af-bg")).pointerEvents==="none","static cover");
      action("draft"); action("mode",0);
      check(!q(".af-customer").textContent.includes("이번 주 첫 수업"),"unpublished");
      action("mode",1);action("revert");check(!field("title").value.includes("이번 주"),"revert");
@@ -105,7 +105,7 @@
      action("inspect");check(q(".af-settings").hidden&&q(".af-canvas").inert,"clean");bounds("preview");
      check(q("[data-af-summary]").textContent.includes("2027년 새 클래스 2"),"preview summary");
      action("inspect");action("publish");action("see-home");
-     check(q(".af-customer").textContent.includes('이번 주 첫 수업 <em>"')&&!op("news")&&q(".af-customer img").src.includes("away-indoor"),"publish");
+     check(q(".af-customer").textContent.includes('이번 주 첫 수업 <em>"')&&!op("news")&&q(".af-customer img").src.includes("away-field.webp"),"publish");
      for(const i of [0,1,2]) { action("course",i);check(q(".af-course-line").textContent.endsWith("클래스 "+i),"published intro "+i); }
      action("mode",2);action("closed",1);action("save");
      action("mode",0);check(op("ask").textContent.includes("대기 문의"),"schedule link");

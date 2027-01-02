@@ -332,10 +332,6 @@
 .af-meta b { color: #615a73; font-weight: 550; }
 .af-grid .af-inline { padding: 5px 0; font-size: .86rem; text-decoration: underline; text-underline-offset: 4px; color: #44346e; }
 .af-inline + .af-inline { margin-left: 20px; }
-.af-photos { margin: 15px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.af-photos button { display: grid; gap: 6px; text-align: center; border: 2px solid #e3e4eb; font-size: .86rem; }
-.af-photos img { border-radius: 5px; width: 100%; height: clamp(48px,5vw,75px); object-fit: cover; }
-.af-photos button[aria-pressed="true"] { background: #f5f1fd; border-color: #8169b1; color: #47336d; }
 .af-edit-grid label { margin-top: 12px; }
 .af-edit-grid input:not([type="checkbox"]) { display: block; width: 100%; border-radius: 8px; border: 1px solid #bfc4d0; padding: 11px; font-size: 1rem; margin-top: 6px; font-weight: 500; cursor: text; }
 .af-edit-grid .af-check { display: flex; align-items: center; margin: 6px 0 10px; min-height: 40px; gap: 7px; cursor: pointer; }
@@ -400,14 +396,13 @@
 .af-editbar .af-inspect { padding: 6px 14px; font-size: .88rem; background: #17161c; color: white; min-height: 38px; }
 .af-canvas .af-brand { padding: 12px 4%; border-bottom: 2px solid #ad90fa; letter-spacing: -.025em; }
 .af-canvas .af-brand small { color: #fff; font-weight: 660; }
-.af-hero-edit { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: start; justify-content: center; min-height: clamp(202px,38cqw,360px); padding: 18px 3% 26px; color: #fff; background: #101016; }
+.af-hero-edit { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: start; justify-content: center; min-height: clamp(202px,38cqw,360px); padding: 22px 3%; color: #fff; background: #101016; }
 .af-canvas .af-pick { text-align: left; position: relative; display: flex; align-items: center; gap: 8px; border-radius: 7px; line-height: 1.3; overflow-wrap: anywhere; }
 .af-pick svg { flex: none; opacity: .85; pointer-events: none; }
 .af-canvas .af-pick:hover { opacity: 1; }
-.af-canvas .af-bg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; padding: 0; }
+.af-canvas .af-bg { position: absolute; inset: 0; pointer-events: none; }
 .af-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
 .af-bg:before { content: ""; position: absolute; inset: 0; background: linear-gradient(95deg,#0009,#0001); }
-.af-bg span { position: absolute; bottom: 12px; right: 3%; font-size: .81rem; display: flex; align-items: center; gap: 5px; padding: 8px 10px; background: #11111ac9; border-radius: 8px; border: 1px solid #ffffff80; }
 .af-canvas .af-heading { max-width: 64%; font-size: clamp(1.45rem,6.35cqw,3.4rem); line-height: 1.15; letter-spacing: -.06em; }
 .af-heading b { font-weight: 900; text-wrap: balance; }
 .af-canvas .af-sub { max-width: 68%; font-size: clamp(.85rem,2.6cqw,1.25rem); font-weight: 560; margin-top: 5px; }
@@ -426,16 +421,12 @@
 .af-canvas .af-feed-label { color: #655886; font-size: .88rem; }
 .af-canvas .af-pick:is(:hover,:focus-visible,[aria-pressed="true"]) { outline: 2px solid #825bbc; outline-offset: -2px; background: #f3f0ff; }
 .af-hero-edit .af-pick:is(:hover,:focus-visible,[aria-pressed="true"]) { outline-color: #d1b6ff; background: #a38cd338; }
-.af-hero-edit .af-bg:is(:hover,:focus-visible,[aria-pressed="true"]) { outline-width: 3px; }
-.af-hero-edit .af-bg[aria-pressed="true"] span { color: #201239; background: #e4d6ff; }
 .af-canvas .af-pick:focus-visible { box-shadow: inset 0 0 0 4px #2861d6; }
 .af-settings { min-width: 0; align-self: stretch; background: #f7f6fb; padding: clamp(17px,2vw,28px); border-left: 1px solid #e1deed; }
 .af-settings .af-kicker { justify-content: space-between; color: #5f517b; font-size: .87rem; }
 .af-setting-body { margin-block: 18px; }
 .af-setting-body h3 { font-size: 1.2rem; margin-bottom: 12px; }
 .af-setting-body p { font-size: .9rem; line-height: 1.65; color: var(--af-mid); }
-.af-edit-grid .af-photos { margin: 10px 0; }
-.af-photos button { background: white; min-width: 0; }
 .af-edit-grid input:not([type="checkbox"]) { min-height: 44px; }
 .af-settings .af-actions { padding-right: 0; }
 .af-settings .af-copy-note { font-size: .86rem; margin-top: 9px; }
@@ -444,11 +435,10 @@
 .af-settings [data-af="see-home"] { font-weight: 680; color: #36205e; text-decoration: none; }
 .af-settings .af-return { display: none; }
 .af-inspecting { grid-template-columns: minmax(0,1fr); }
-.af-inspecting :is(.af-bg span,.af-pick svg,.af-empty-sub,.af-no-feed) { display: none; }
+.af-inspecting :is(.af-pick svg,.af-empty-sub,.af-no-feed) { display: none; }
 .af-inspecting .af-canvas .af-pick { outline: none; background: none; }
 .af-inspecting .af-feed { max-height: none; }
 @container (max-width: 475px) {
-  .af-canvas .af-hero-edit { padding-bottom: 52px; }
   .af-canvas .af-heading, .af-canvas .af-sub { max-width: 88%; }
   .af-classes { grid-template-columns: 1fr; margin-block: 6px; gap: 1px; }
   .af-classes .af-class { flex-direction: row; align-items: center; padding-right: 28px; gap: 12px; }
