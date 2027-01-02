@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/navigation.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/away.css">
+  <link rel="stylesheet" href="css/away.css?v=532de311">
   <link rel="stylesheet" href="css/away-review.css">
   <header hidden></header>
   <main class="away detail">
@@ -43,7 +43,7 @@
       view.title = "편집 체험 "+width;
       view.width = width;
       view.height = width < 760 ? 844 : 920;
-      view.src = location.pathname + "?width=" + width + "#away-edit";
+      view.src = location.pathname + "?width=" + width + "&rev=2#away-edit";
       view.onload = () => {
         const body = view.contentDocument?.body;
         const sync = () => { label.textContent = width+"px · "+(body?.dataset.result || "진행 중"); };
@@ -54,7 +54,7 @@
       checks.append(row);
     }
   } else if (location.hash === "#away-edit") {
-    const {default:away} = await import(new URL("js/demos/away.js",document.baseURI));
+    const {default:away} = await import(new URL("js/demos/away.js?v=b24249b1",document.baseURI));
     checks.replaceWith(document.querySelector("#case").content.cloneNode(true));
     await Promise.all([...document.querySelectorAll('link[rel=stylesheet]')].map(el=>el.sheet ? null : new Promise(resolve=>{
       el.onload=el.onerror=resolve;
@@ -103,6 +103,7 @@
      }
      action("pick","news");field("news").click();check(q(".af-feed").hidden,"hide news");
      action("inspect");check(q(".af-settings").hidden&&q(".af-canvas").inert,"clean");bounds("preview");
+     check(q("[data-af-summary]").textContent.includes("2027년 새 클래스 2"),"preview summary");
      action("inspect");action("publish");action("see-home");
      check(q(".af-customer").textContent.includes('이번 주 첫 수업 <em>"')&&!op("news")&&q(".af-customer img").src.includes("away-indoor"),"publish");
      for(const i of [0,1,2]) { action("course",i);check(q(".af-course-line").textContent.endsWith("클래스 "+i),"published intro "+i); }

@@ -280,6 +280,7 @@ function homeCanvas(t) {
       <b data-af-guide>편집할 곳을 누르세요</b>
       ${btn("inspect","미리보기",'class="af-inspect"')}
     </div>
+    <div class="sr-only" data-af-summary hidden></div>
     <div class="af-canvas">
       <div class="af-brand">AWAY FÚTBOL <small>홈</small></div>
       <div class="af-hero-edit">
@@ -322,7 +323,7 @@ function bannerPanel(t) {
       <div class="af-copy-note" role="status"></div>
       <div class="af-tools">${btn("restore","임시본 불러오기",'class="af-inline"')}${btn("revert","공개본 불러오기",'class="af-inline"')}</div>
       ${btn("see-home","수업 문의 화면에서 확인 →",'class="af-inline"')}
-      ${btn("back-home","↑ 홈페이지로 돌아가기",'class="af-return"')}
+      ${btn("back-home","↑ 수정한 화면 보기",'class="af-return"')}
     </div>
   </div>`;
 }
@@ -392,6 +393,10 @@ away.mount = function mount(stage, host) {
     p.querySelector(".af-edit-grid").classList.toggle("af-inspecting",on);
     p.querySelector(".af-settings").hidden = on;
     p.querySelector(".af-canvas").inert = on;
+    const summary = p.querySelector("[data-af-summary]"), w = tour.work;
+    summary.hidden = !on;
+    if (on) summary.textContent = [photoNames[w.image], w.title, w.sub,
+      ...[2,0,1].map(i => courses[i] + " " + w["course"+i]), w.news ? "AWAY NEWS" : ""].filter(Boolean).join(" · ");
     p.querySelector("[data-af-guide]").textContent = on ? "고객 화면 미리보기" : "편집할 곳을 누르세요";
     target("inspect").textContent = on ? "이 페이지 편집" : "미리보기";
     focus(target("inspect"));
@@ -406,8 +411,12 @@ away.mount = function mount(stage, host) {
     focus(field);
     if (field.type === "text") field.select();
     const rect = block.getBoundingClientRect();
-    if (matchMedia("(max-width:760px)").matches || rect.top < document.querySelector("header").offsetHeight || rect.top > innerHeight*.5)
-      block.scrollIntoView({block:"start",behavior:"instant"});
+    const narrow = matchMedia("(max-width:760px)").matches;
+    const top = document.querySelector("header").offsetHeight;
+    if (narrow || rect.top < top || rect.top > innerHeight*.5) {
+      const anchor = narrow && field.type === "text" ? field.closest("label") : block;
+      anchor.scrollIntoView({block:"start",behavior:"instant"});
+    }
   }
 
   function switchPage(index, navigate = true) {
